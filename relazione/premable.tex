@@ -15,8 +15,27 @@ sorting=ynt
 ]{biblatex}
 \addbibresource{bibliography.bib}
 
+% Palette colori coerente per grafici e tabelle
+\definecolor{sev0}{RGB}{149, 165, 166} % Grigio (0 - Non è un problema)
+\definecolor{sev1}{RGB}{52, 152, 219}  % Blu (1 - Cosmetico)
+\definecolor{sev2}{RGB}{241, 196, 15}  % Giallo/Ocra (2 - Minore)
+\definecolor{sev3}{RGB}{230, 126, 34}  % Arancione (3 - Maggiore)
+\definecolor{sev4}{RGB}{231, 76, 60}   % Rosso (4 - Catastrofico)
+
+\definecolor{barBlue}{RGB}{41, 128, 185}
+\definecolor{barTeal}{RGB}{22, 160, 133}
+\definecolor{cellFound}{RGB}{212, 230, 241}
+\definecolor{headerBg}{RGB}{235, 240, 245}
+
 \hypersetup{
 bookmarksopen=true,
+}
+
+\newcounter{contatoreproblema}
+\newcommand{\titoloproblema}{%
+    \stepcounter{contatoreproblema}% Incrementa il numero di 1
+    \vspace{1em}\noindent\textbf{\large Problema \thecontatoreproblema}
+    \vspace{0.5em}\par
 }
 
 \lstdefinestyle{myStyle}{

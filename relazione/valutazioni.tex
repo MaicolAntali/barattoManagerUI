@@ -1,0 +1,1673 @@
+\chapter{Valutazione predittiva di usabilità}
+
+\section{Valutazione Euristica}
+
+\subsection{Fase Preliminare}
+In questa fase i tre valutatori hanno individualmente (senza comunicare tra di loro per evitare polarizzazioni nell'osservazione) compilato la seguente tabella:
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.25\textwidth}|p{0.15\textwidth}|p{0.25\textwidth}|p{0.15\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.4\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.4\textwidth}|}{\textit{[Descrizione del problema]}} \\ \hline
+        \multicolumn{2}{|p{0.4\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.4\textwidth}|}{\textit{[Immagine]}}                 \\ \hline
+        \multicolumn{2}{|p{0.4\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.4\textwidth}|}{\textit{Principio X}}                \\ \hline
+    \end{tabular}
+\end{table}
+I campi individuati per la valutazione dei problemi sono i seguenti:
+\begin{itemize}
+    \item \textbf{Descrizione}: una breve descrizione volta a spiegare il problema riscontrato.
+    \item \textbf{Riferimento visivo}: immagine opzionale volta a mostrare sopra descritto.
+    \item \textbf{Principio violato}: elenco di uno o più principi euristici di Nielsen violati (si fa riferimento alla numerazione rielaborata da P. Mussio)
+\end{itemize}
+In media ogni valutatore ha speso circa 1 ora e mezza di tempo nella valutazione dell'applicazione.
+
+\subsection{Fase di debriefing}
+In questa fase i valutatori si sono riuniti e hanno confrontato e raggruppato tutte le informazioni raccolte nella prima fase nella seguente tabella:
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{\textit{[Descrizione del problema]}}                   \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\textit{[Immagine]}}                                   \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{Principio X}                                           \\ \hline
+        \textbf{Frequenza:}                                               &
+        *                                                                 & \textbf{Valutatori:} &
+        *                                                                                          \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{*}                                                     \\ \hline
+    \end{tabular}
+\end{table}
+In questa versione si sono aggiunti i seguenti campi:
+\begin{itemize}
+    \item \textbf{Frequenza}: il numero di valutatori che ha identificato il problema.
+    \item \textbf{Valutatori}: coloro che hanno identificato il problema, con le seguenti etichette:
+          \begin{itemize}
+              \item \textit{M}: Valutatore Maicol Antali
+              \item \textit{P}: Valutatore Paolo Formentelli
+              \item \textit{E}: Erjona Maxhaku
+          \end{itemize}
+    \item \textbf{Grado di Severità}: seguendo la scala di Nielsen, a seguito di una discussione che tiene conto anche della frequenza, ad ogni problema è stato attribuito un valore da 0 a 4.
+\end{itemize}
+
+\subsection{Risultati}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{La barra inferiore grigia occupa l'intera larghezza della finestra solo per esporre la dicitura tecnica "Versione: 5.0.0 ~ 2" } \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\includegraphics{figures/valutazioni/Problema1.png}}                                                                            \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{7}                                                                                                                              \\ \hline
+        \textbf{Frequenza:}                                               &
+        2                                                                 & \textbf{Valutatori:} &
+        M, P                                                                                                                                                                \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                                                              \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nella home non è presente alcun pulsante o icona per una schermata di aiuto}        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema2.png}} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{10}                                                                                 \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        M                                                                                                                       \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                  \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Premere il tasto “invio” (Enter) non fa partire la procedura di login. È necessario premere su “accedi” } \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema3.png}}                       \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{6}                                                                                                        \\ \hline
+        \textbf{Frequenza:}                                               &
+        3                                                                 & \textbf{Valutatori:} &
+        M, P, E                                                                                                                                       \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{3}                                                                                                        \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{La schermata di Login utilizza in mix tra italiano e inglese. “Login Utente”, “username” } \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema3.png}}        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2,4}                                                                                       \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        M                                                                                                                              \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2}                                                                                         \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Assenza di un bypass sicuro nella schermata di Login. Non è possibile recuperare la password in alcun modo. } \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema3.png}}                           \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{8}                                                                                                            \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        M                                                                                                                                                 \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{3}                                                                                                            \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Il pulsate nella schermata di Login presenta il testo “annulla” ma utilizza l’icona di una freccia per indicare l’azione “indietro” } \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema3.png}}                                                   \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                                                                                    \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        M                                                                                                                                                                         \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                                                                    \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Non poter visionare la password mentre lo si scrive}                                \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema3.png}} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{9}                                                                                  \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        E                                                                                                                       \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2}                                                                                  \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Messaggio di errore per password errata non chiaro.}                                \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema8.png}} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{9}                                                                                  \\ \hline
+        \textbf{Frequenza:}                                               &
+        2                                                                 & \textbf{Valutatori:} &
+        P, E                                                                                                                    \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2}                                                                                  \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Il flusso di registrazione costringe l'utente a un percorso inutilmente macchinoso.} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{6}                                                                                   \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        M                                                                                                                        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                                   \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nel pop-up per per cambiare la password non ci sono informazione e indicazioni sul formato e sul motivo di cambio password.} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema10.png}}                                         \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{8,10}                                                                                                                        \\ \hline
+        \textbf{Frequenza:}                                               &
+        2                                                                 & \textbf{Valutatori:} &
+        P, E                                                                                                                                                             \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                                                           \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nella finestra per cambiare la password manca il campo che chiede la conferma di essa.} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema10.png}}    \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{8}                                                                                      \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        M                                                                                                                           \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2}                                                                                      \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Una volta effettuato l'accesso non è presente alcun pulsante o comando di disconnessione ("Logout / Esci") } \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema12.png}}                         \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{3}                                                                                                           \\ \hline
+        \textbf{Frequenza:}                                               &
+        3                                                                 & \textbf{Valutatori:} &
+        M, P, E                                                                                                                                          \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                                                           \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Mancanza di un help o documentazione}                                                \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema12.png}} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{10}                                                                                  \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        P                                                                                                                        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                   \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Una volta effettuato l'accesso, l'interfaccia non fornisce alcun feedback su quale utente sia autenticato.} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema12.png}}                        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                                          \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        M                                                                                                                                               \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2}                                                                                                          \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Sulla home sono presenti un mix di italiano e inglese.}                              \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema12.png}} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2,4}                                                                                 \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        P                                                                                                                        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2}                                                                                   \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{I pulsanti della Home Fruitore utilizzano il verbo "Mostra" mentre le rispettive schermate si intitolano con il verbo "Visualizza". (analogo per "mostra categorie" e "mostra incontri")} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema16.png}}                                                                                                      \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                                                                                                                                        \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        M                                                                                                                                                                                                                             \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{3}                                                                                                                                                                                        \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Quando non sono presenti dati le schermate di "visualizza categorie", "visualizza incontri", "i miei articoli", "store articoli" e "i miei scambi" sono vuote ma i nodi radice restano selezionabili.} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema17.png}}                                                                                                                   \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1, 8}                                                                                                                                                                                                  \\ \hline
+        \textbf{Frequenza:}                                               &
+        2                                                                 & \textbf{Valutatori:} &
+        M, E                                                                                                                                                                                                                                       \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                                                                                                                                                     \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{"articoli" si scopre essere un pulsante solo una volta letto l'help oppure cliccandoci sopra perché è cambiato lo stile grafico. Anche leggendo l'help risulta difficile individuarlo (analogo nella pagina "i miei scambi" e "store articoli")} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema18.png}}                                                                                                                                                             \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4,5}                                                                                                                                                                                                                                             \\ \hline
+        \textbf{Frequenza:}                                               &
+        2                                                                 & \textbf{Valutatori:} &
+        P, E                                                                                                                                                                                                                                                                                 \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                                                                                                                                                                                               \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{In "mostra categorie", "store articoli", "i miei articoli" e "i miei scambi" vengono presentate all'utente informazioni di basso livello, non utili al fruitore.} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema19.png}}                                                                              \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{7}                                                                                                                                                                \\ \hline
+        \textbf{Frequenza:}                                               &
+        3                                                                 & \textbf{Valutatori:} &
+        M, P, E                                                                                                                                                                                               \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                                                                                                                \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{In "mostra categorie", "store articoli", "i miei articoli" e "i miei scambi" non sono presenti dei filtri per facilitare la ricerca di informazioni.} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema19.png}}                                                                  \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{6}                                                                                                                                                    \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        M                                                                                                                                                                                         \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2}                                                                                                                                                    \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nella schermata “I miei articoli” è possibile selezionare Articoli>“Cancella
+            Offerta” nonostante non ci siano articoli a disposizione.
+            Analogo nella schermata “Store articoli” è possibile selezionare
+            Scambi>“Scambi Articolo” nonostante non ci siano articoli a disposizione.
+            Analogo nella schermata “I miei scambi” è possibile selezionare
+            Scambi>“Accetta”/”Accetta ma riprogramma” nonostante non ci siano
+            scambi/incontri a disposizione.}          \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema21.png}} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{8}                                                                                   \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        E                                                                                                                        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2}                                                                                   \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Aggiungendo miei articoli, dopo un messaggio di errore che avverte che
+            non ci sono Categorie disponibili, appare una schermata non chiara che
+            richiede di compiere una selezione non possibile.
+            Selezionando “OK” appare un nuovo messaggio d’errore che non
+            era evitabile per l’utente.}                \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema22.png}} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{8}                                                                                   \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        E                                                                                                                        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{0}                                                                                   \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nel form di creazione di un nuovo articolo non è chiaro quali siano i campi obbligatori. } \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema23.png}}       \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4,8,10}                                                                                    \\ \hline
+        \textbf{Frequenza:}                                               &
+        2                                                                 & \textbf{Valutatori:} &
+        P, E                                                                                                                           \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{3}                                                                                         \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Manca di feedback dopo la creazione di un articolo e di uno scambio} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{--}                                                                  \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                   \\ \hline
+        \textbf{Frequenza:}                                               &
+        2                                                                 & \textbf{Valutatori:} &
+        P, E                                                                                                     \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                   \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Assenza di una schermata di riepilogo e conferma dell'operazione di baratto} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{--}                                                                          \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{8}                                                                           \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        M                                                                                                                \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                           \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Durante la compilazione del form di aggiunta di un nuovo articolo se non viene compilato un campo obbligatorio l'operazione viene eseguita inserendo l'articolo come "articolo cancellato" e non viene mostrato nessun errore} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema26.png}}                                                                                                                                           \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1,8,9}                                                                                                                                                                                                                         \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        P                                                                                                                                                                                                                                                                  \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                                                                                                                                                                             \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nel cancellare un articolo non è chiaro cosa selezione nell'albero. In caso di errore non è chiaro cosa fare. Analogo per Store articoli.} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema27.png}}                                                       \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4,5,7,9}                                                                                                                                   \\ \hline
+        \textbf{Frequenza:}                                               &
+        2                                                                 & \textbf{Valutatori:} &
+        P, E                                                                                                                                                                           \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                                                                                         \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nella home del configuratore manca una via di uscita chiara. Inoltre l'help si trova una posizione differente (perché si riferisce solo al JSON) e di conseguenza manca un help generale.} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema28.png}}                                                                                                       \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{3,4,7,10}                                                                                                                                                                                  \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        P                                                                                                                                                                                                                              \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                                                                                                                         \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Manca la consistenza nelle schermate tra configuratore (che usa bottoni) e fruitore (che usa menù)} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema29.png}}                \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                                                  \\ \hline
+        \textbf{Frequenza:}                                               &
+        2                                                                 & \textbf{Valutatori:} &
+        P, E                                                                                                                                    \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                                  \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nella pagina "Modifica Categorie" manca l'help perché l'albero delle categorie presenta campi non autoesplicativi} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema29.png}}                               \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{7,8,10}                                                                                                            \\ \hline
+        \textbf{Frequenza:}                                               &
+        2                                                                 & \textbf{Valutatori:} &
+        P, E                                                                                                                                                   \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                                                 \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nella schermata "Modifica Categorie" i pulsanti "Aggiungi Sotto-Categoria" e "Aggiungi Campo" risultano sempre attivi e cliccabili, anche quando non è stato selezionato alcun elemento nell'albero. } \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema29.png}}                                                                                                                   \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{8}                                                                                                                                                                                                     \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        M                                                                                                                                                                                                                                          \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                                                                                                                                     \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nella schemata di "modifica categorie" del configuratore non è chiaro cosa selezionare per aggiungere una sotto-categoria o un campo. Inoltre l'errore non è chiaro} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema32.png}}                                                                                 \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4,7,9}                                                                                                                                                               \\ \hline
+        \textbf{Frequenza:}                                               &
+        2                                                                 & \textbf{Valutatori:} &
+        P, E                                                                                                                                                                                                     \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{4}                                                                                                                                                                   \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nella schemata di "modifica categorie" del configuratore manca un feedback per la creazione di una sotto-categoria e campo} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{--}                                                                                                                         \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                                                          \\ \hline
+        \textbf{Frequenza:}                                               &
+        3                                                                 & \textbf{Valutatori:} &
+        M, P, E                                                                                                                                                         \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{3}                                                                                                                          \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Durante la registrazione di un nuovo configuratore manca l'acceleratore e il bottone riporta il testo sbagliato "registrami"} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema34.png}}                                          \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2,6}                                                                                                                          \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        P                                                                                                                                                                 \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{1}                                                                                                                            \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nella schemata di caricamento JSON manca la ricerca dei file}                        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema35.png}} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{6}                                                                                   \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        P                                                                                                                        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{0}                                                                                   \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nei form del configuratore manca un help generale, acceleratori, in caso di errore i messaggi non sono chiari e non c'è un salvataggio (torna alla schermata iniziale)} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema36.jpg}}                                                                                    \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{6,8,9,10}                                                                                                                                                               \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        E                                                                                                                                                                                                           \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2}                                                                                                                                                                      \\ \hline
+    \end{tabular}
+\end{table}
+
+\titoloproblema
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.5}
+    \begin{tabular}{|p{0.2\textwidth}|p{0.24\textwidth}|p{0.2\textwidth}|p{0.24\textwidth}|}
+        \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Descrizione:}}       &
+        \multicolumn{2}{p{0.45\textwidth}|}{Nella schermata "Visualizza Offerte" manca un help e i campi non sono chiari}        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Riferimento visivo}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{\centering\includegraphics[width=0.4\textwidth]{figures/valutazioni/Problema37.png}} \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Principio violato:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2,10}                                                                                \\ \hline
+        \textbf{Frequenza:}                                               &
+        1                                                                 & \textbf{Valutatori:} &
+        P                                                                                                                        \\ \hline
+        \multicolumn{2}{|p{0.45\textwidth}|}{\textbf{Grado di Severità:}} &
+        \multicolumn{2}{p{0.45\textwidth}|}{2}                                                                                   \\ \hline
+    \end{tabular}
+\end{table}
+
+\subsection{Analisi statistica e grafici di distribuzione}
+
+In questa sezione vengono presentati il riepilogo statistico e i grafici di distribuzione relativi ai $37$ problemi di usabilit\`a individuati durante la valutazione euristica dell'applicazione. Tutti i dati riportati derivano dalle tabelle dei singoli problemi e ne sintetizzano la copertura tra i valutatori, la gravit\`a, la collocazione funzionale, l'aderenza al modello teorico di Nielsen e i principi euristici violati.
+
+\subsubsection{Tabella riassuntiva dei problemi individuati}
+
+La tabella sottostante riassume per ciascuno dei $37$ problemi emersi quali valutatori abbiano rilevato la criticit\`a, la frequenza di rilevazione ($1$--$3$) e il punteggio di severit\`a concordato ($0$--$4$).
+
+\begin{table}[H]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.6pt}
+\renewcommand{\arraystretch}{1.25}
+
+\vspace{4pt}
+\begin{tabular}{@{}l|*{19}{c}@{}}
+\toprule
+\rowcolor{headerBg}
+\textbf{Problema} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} & \textbf{6} & \textbf{7} & \textbf{8} & \textbf{9} & \textbf{10} & \textbf{11} & \textbf{12} & \textbf{13} & \textbf{14} & \textbf{15} & \textbf{16} & \textbf{17} & \textbf{18} & \textbf{19} \\
+\midrule
+\textbf{M} & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & -- & -- & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark \\
+\textbf{P} & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & -- & -- & -- & -- & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & -- & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark \\
+\textbf{E} & -- & -- & \cellcolor{cellFound}\checkmark & -- & -- & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & -- & -- & -- & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark \\
+\midrule
+\textbf{Frequenza} & 2 & 1 & 3 & 1 & 1 & 1 & 1 & 2 & 1 & 2 & 1 & 3 & 1 & 1 & 1 & 1 & 2 & 2 & 3 \\
+\textbf{Severit\`a} & 1 & 1 & 3 & 2 & 3 & 1 & 2 & 2 & 4 & 1 & 2 & 4 & 1 & 2 & 2 & 3 & 4 & 4 & 4 \\
+\bottomrule
+\end{tabular}
+
+\vspace{8pt}
+\begin{tabular}{@{}l|*{18}{c}}
+\toprule
+\rowcolor{headerBg}
+\textbf{Problema} & \textbf{20} & \textbf{21} & \textbf{22} & \textbf{23} & \textbf{24} & \textbf{25} & \textbf{26} & \textbf{27} & \textbf{28} & \textbf{29} & \textbf{30} & \textbf{31} & \textbf{32} & \textbf{33} & \textbf{34} & \textbf{35} & \textbf{36} & \textbf{37}  \\
+\midrule
+\textbf{M} & \cellcolor{cellFound}\checkmark & -- & -- & -- & -- & \cellcolor{cellFound}\checkmark & -- & -- & -- & -- & -- & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & -- & -- & -- & --  \\
+\textbf{P} & -- & -- & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark  \\
+\textbf{E} & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & -- & -- & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & -- & \cellcolor{cellFound}\checkmark & \cellcolor{cellFound}\checkmark & -- & -- & \cellcolor{cellFound}\checkmark & --  \\
+\midrule
+\textbf{Frequenza} & 1 & 1 & 1 & 2 & 2 & 1 & 1 & 2 & 1 & 2 & 2 & 1 & 2 & 3 & 1 & 1 & 1 & 1  \\
+\textbf{Severit\`a} & 2 & 2 & 0 & 3 & 4 & 4 & 4 & 4 & 1 & 1 & 1 & 1 & 4 & 3 & 1 & 0 & 2 & 2  \\
+\bottomrule
+\end{tabular}
+
+\caption{Matrice riassuntiva dei $37$ problemi individuati per valutatore, frequenza e severit\`a.}
+\end{table}
+
+\subsubsection{Distribuzione dei problemi per severit\`a}
+
+Analizzando i livelli di gravit\`a assegnati ai problemi , si osserva una distribuzione di questo tipo:
+\begin{itemize}
+    \item \textbf{Severit\`a 0 (Non \`e un problema):} $2$ occorrenze ($5{,}4\%$), relative a miglioramenti marginali o suggerimenti (Problemi 22 e 35).
+    \item \textbf{Severit\`a 1 (Problema cosmetico):} $10$ occorrenze ($27{,}0\%$), risolvibili con interventi grafici o testuali di lieve entit\`a.
+    \item \textbf{Severit\`a 2 (Problema minore):} $10$ occorrenze ($27{,}0\%$), che rallentano l'interazione senza impedirla.
+    \item \textbf{Severit\`a 3 (Problema maggiore):} $5$ occorrenze ($13{,}5\%$), che generano difficolt\`a rilevanti nell'esecuzione dei compiti.
+    \item \textbf{Severit\`a 4 (Catastrofico):} $10$ occorrenze ($27{,}0\%$), criticit\`a prioritarie che compromettono il facile utilizzo dell'applicazione.
+\end{itemize}
+Nel complesso, i problemi ad alta priorit\`a (severit\`a $3$ e $4$) ammontano a $15$ su $37$ ($40{,}5\%$), evidenziando la necessit\`a di interventi strutturali oltre al semplice affinamento estetico.
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9]
+    % Griglia orizzontale (scala: 1 unità = 0.35 cm, max 12 = 4.2 cm)
+    \draw[gray!30, thin] (0,0) grid[xstep=10, ystep=0.7] (5.5,4.2);
+    \draw[->] (0,0) -- (5.7,0) node[right] {\footnotesize Sev.};
+    \draw[->] (0,0) -- (0,4.5) node[above] {\footnotesize N. problemi};
+    % Tacche Y (0, 2, 4, 6, 8, 10, 12)
+    \foreach \y/\lbl in {0/0, 0.7/2, 1.4/4, 2.1/6, 2.8/8, 3.5/10, 4.2/12} {
+        \draw (0,\y) -- (-0.1,\y) node[left] {\scriptsize \lbl};
+    }
+    % Barre (valori: 2, 10, 10, 5, 10 -> *0.35)
+    \fill[sev0] (0.3,0) rectangle (1.0,0.70);
+    \node[above] at (0.65,0.70) {\scriptsize\textbf{2}};
+    \node[below] at (0.65,0) {\scriptsize 0};
+
+    \fill[sev1] (1.3,0) rectangle (2.0,3.50);
+    \node[above] at (1.65,3.50) {\scriptsize\textbf{10}};
+    \node[below] at (1.65,0) {\scriptsize 1};
+
+    \fill[sev2] (2.3,0) rectangle (3.0,3.50);
+    \node[above] at (2.65,3.50) {\scriptsize\textbf{10}};
+    \node[below] at (2.65,0) {\scriptsize 2};
+
+    \fill[sev3] (3.3,0) rectangle (4.0,1.75);
+    \node[above] at (3.65,1.75) {\scriptsize\textbf{5}};
+    \node[below] at (3.65,0) {\scriptsize 3};
+
+    \fill[sev4] (4.3,0) rectangle (5.0,3.50);
+    \node[above] at (4.65,3.50) {\scriptsize\textbf{10}};
+    \node[below] at (4.65,0) {\scriptsize 4};
+\end{tikzpicture}
+\caption{Distribuzione per severit\`a (valori assoluti).}
+\label{fig:sev-ass}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.9]
+    % Griglia orizzontale (scala: 10% = 1.2 cm, max 35% = 4.2 cm -> 1% = 0.12 cm)
+    \draw[gray!30, thin] (0,0) grid[xstep=10, ystep=1.2] (5.5,4.2);
+    \draw[->] (0,0) -- (5.7,0) node[right] {\footnotesize Sev.};
+    \draw[->] (0,0) -- (0,4.5) node[above] {\footnotesize \%};
+    % Tacche Y (0, 10, 20, 30)
+    \foreach \y/\lbl in {0/0\%, 1.2/10\%, 2.4/20\%, 3.6/30\%} {
+        \draw (0,\y) -- (-0.1,\y) node[left] {\scriptsize \lbl};
+    }
+    % Barre (5.4, 27.0, 27.0, 13.5, 27.0 -> *0.12)
+    \fill[sev0] (0.25,0) rectangle (0.85,0.65);
+    \node[above] at (0.55,0.65) {\tiny\textbf{5{,}4\%}};
+    \node[below] at (0.55,0) {\scriptsize 0};
+
+    \fill[sev1] (1.30,0) rectangle (1.90,3.24);
+    \node[above] at (1.60,3.24) {\tiny\textbf{27{,}0\%}};
+    \node[below] at (1.60,0) {\scriptsize 1};
+
+    \fill[sev2] (2.35,0) rectangle (2.95,3.24);
+    \node[above] at (2.65,3.24) {\tiny\textbf{27{,}0\%}};
+    \node[below] at (2.65,0) {\scriptsize 2};
+
+    \fill[sev3] (3.40,0) rectangle (4.00,1.62);
+    \node[above] at (3.70,1.62) {\tiny\textbf{13{,}5\%}};
+    \node[below] at (3.70,0) {\scriptsize 3};
+
+    \fill[sev4] (4.45,0) rectangle (5.05,3.24);
+    \node[above] at (4.75,3.24) {\tiny\textbf{27{,}0\%}};
+    \node[below] at (4.75,0) {\scriptsize 4};
+\end{tikzpicture}
+\caption{Distribuzione per severit\`a (valori percentuali).}
+\label{fig:sev-perc}
+\end{minipage}
+\end{figure}
+
+\subsubsection{Distribuzione dei problemi per valutatore e severit\`a}
+
+La Figura~\ref{fig:val-stacked} illustra il contributo di ciascun valutatore suddiviso per grado di severit\`a. Il carico di individuazione risulta ben bilanciato.
+Complessivamente, $15$ problemi su $37$ ($40{,}5\%$) sono stati individuati da almeno due valutatori.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=1.0]
+    % Scala: 1 problema = 0.20 cm, max 25 = 5.0 cm
+    \draw[gray!30, thin] (0,0) grid[xstep=10, ystep=1.0] (7.0,5.0);
+    \draw[->] (0,0) -- (7.2,0);
+    \draw[->] (0,0) -- (0,5.3) node[above] {\footnotesize N. problemi};
+    \foreach \y/\lbl in {0/0, 1.0/5, 2.0/10, 3.0/15, 4.0/20, 5.0/25} {
+        \draw (0,\y) -- (-0.1,\y) node[left] {\scriptsize \lbl};
+    }
+
+    % M: 0, 4, 4, 4, 5 (tot 17 -> 3.40 cm)
+    \fill[sev1] (0.8,0.00) rectangle (2.0,0.80); \node[white] at (1.4,0.40) {\scriptsize\textbf{4}};
+    \fill[sev2] (0.8,0.80) rectangle (2.0,1.60); \node[black] at (1.4,1.20) {\scriptsize\textbf{4}};
+    \fill[sev3] (0.8,1.60) rectangle (2.0,2.40); \node[white] at (1.4,2.00) {\scriptsize\textbf{4}};
+    \fill[sev4] (0.8,2.40) rectangle (2.0,3.40); \node[white] at (1.4,2.90) {\scriptsize\textbf{5}};
+    \node[above] at (1.4,3.40) {\footnotesize\textbf{17}};
+    \node[below] at (1.4,0) {\footnotesize \textbf{M} (Maicol)};
+
+    % P: 1, 7, 3, 3, 7 (tot 21 -> 4.20 cm)
+    \fill[sev0] (2.9,0.00) rectangle (4.1,0.20); \node[white] at (3.5,0.10) {\tiny 1};
+    \fill[sev1] (2.9,0.20) rectangle (4.1,1.60); \node[white] at (3.5,0.90) {\scriptsize\textbf{7}};
+    \fill[sev2] (2.9,1.60) rectangle (4.1,2.20); \node[black] at (3.5,1.90) {\scriptsize\textbf{3}};
+    \fill[sev3] (2.9,2.20) rectangle (4.1,2.80); \node[white] at (3.5,2.50) {\scriptsize\textbf{3}};
+    \fill[sev4] (2.9,2.80) rectangle (4.1,4.20); \node[white] at (3.5,3.50) {\scriptsize\textbf{7}};
+    \node[above] at (3.5,4.20) {\footnotesize\textbf{21}};
+    \node[below] at (3.5,0) {\footnotesize \textbf{P} (Paolo)};
+
+    % E: 1, 3, 4, 3, 7 (tot 18 -> 3.60 cm)
+    \fill[sev0] (5.0,0.00) rectangle (6.2,0.20); \node[white] at (5.6,0.10) {\tiny 1};
+    \fill[sev1] (5.0,0.20) rectangle (6.2,0.80); \node[white] at (5.6,0.50) {\scriptsize\textbf{3}};
+    \fill[sev2] (5.0,0.80) rectangle (6.2,1.60); \node[black] at (5.6,1.20) {\scriptsize\textbf{4}};
+    \fill[sev3] (5.0,1.60) rectangle (6.2,2.20); \node[white] at (5.6,1.90) {\scriptsize\textbf{3}};
+    \fill[sev4] (5.0,2.20) rectangle (6.2,3.60); \node[white] at (5.6,2.90) {\scriptsize\textbf{7}};
+    \node[above] at (5.6,3.60) {\footnotesize\textbf{18}};
+    \node[below] at (5.6,0) {\footnotesize \textbf{E} (Erjona)};
+
+    % Legenda a destra
+    \begin{scope}[shift={(7.5, 3.6)}]
+        \fill[sev4] (0,0.0) rectangle (0.35,0.28); \node[right] at (0.4,0.14) {\scriptsize Sev. 4 (Catastrofico)};
+        \fill[sev3] (0,-0.45) rectangle (0.35,-0.17); \node[right] at (0.4,-0.31) {\scriptsize Sev. 3 (Maggiore)};
+        \fill[sev2] (0,-0.90) rectangle (0.35,-0.62); \node[right] at (0.4,-0.76) {\scriptsize Sev. 2 (Minore)};
+        \fill[sev1] (0,-1.35) rectangle (0.35,-1.07); \node[right] at (0.4,-1.21) {\scriptsize Sev. 1 (Cosmetico)};
+        \fill[sev0] (0,-1.80) rectangle (0.35,-1.52); \node[right] at (0.4,-1.66) {\scriptsize Sev. 0 (Non problema)};
+    \end{scope}
+\end{tikzpicture}
+\caption{Distribuzione dei problemi per valutatore stratificata per severit\`a.}
+\label{fig:val-stacked}
+\end{figure}
+
+\subsubsection{Distribuzione dei problemi per sezione dell'applicazione}
+Raggruppando le $37$ segnalazioni nelle quattro macro-aree funzionali di \textit{BarattoManager}, emerge una diffusione equilibrata con una lieve prevalenza delle aree operative principali:
+\begin{itemize}
+    \item \textbf{Area Fruitore (Articoli e Scambi):} $11$ problemi ($29{,}7\%$ -- Problemi 17--27), corrispondenti ai flussi di inserimento articoli, ricerca e gestione delle proposte di scambio.
+    \item \textbf{Login e Registrazione:} $10$ problemi ($27{,}0\%$ -- Problemi 3--11, 34), legati a validazione dei campi, recupero credenziali e feedback sugli errori di accesso.
+    \item \textbf{Area Configuratore (Categorie e Offerte):} $8$ problemi ($21{,}6\%$ -- Problemi 28, 30--33, 35--37), relativi a creazione/modifica delle gerarchie e controllo delle regole di configurazione.
+    \item \textbf{Home Page e Navigazione:} $8$ problemi ($21{,}6\%$ -- Problemi 1, 2, 12--16, 29), inerenti all'orientamento generale e alla coerenza dei pulsanti di uscita.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.88]
+    % Scala: 1 problema = 0.30 cm, max 12 = 3.6 cm
+    \draw[gray!30, thin] (0,0) grid[xstep=0.6, ystep=10] (3.6,3.2);
+    \draw[->] (0,0) -- (3.9,0) node[right] {\scriptsize N.};
+    \draw[->] (0,0) -- (0,3.3);
+    \foreach \x/\lbl in {0/0, 0.6/2, 1.2/4, 1.8/6, 2.4/8, 3.0/10, 3.6/12} {
+        \draw (\x,0) -- (\x,-0.08) node[below] {\scriptsize \lbl};
+    }
+
+    \fill[barBlue] (0,2.45) rectangle (3.30,2.95);
+    \node[left] at (0,2.70) {\scriptsize Area Fruitore};
+    \node[right] at (3.30,2.70) {\scriptsize\textbf{11}};
+
+    \fill[barBlue] (0,1.70) rectangle (3.00,2.20);
+    \node[left] at (0,1.95) {\scriptsize Login e Reg.};
+    \node[right] at (3.00,1.95) {\scriptsize\textbf{10}};
+
+    \fill[barBlue] (0,0.95) rectangle (2.40,1.45);
+    \node[left] at (0,1.20) {\scriptsize Area Config.};
+    \node[right] at (2.40,1.20) {\scriptsize\textbf{8}};
+
+    \fill[barBlue] (0,0.20) rectangle (2.40,0.70);
+    \node[left] at (0,0.45) {\scriptsize Home e Nav.};
+    \node[right] at (2.40,0.45) {\scriptsize\textbf{8}};
+\end{tikzpicture}
+\caption{Problemi per sezione (valori assoluti).}
+\label{fig:sez-ass}
+\end{minipage}
+\hfill
+\begin{minipage}[t]{0.48\textwidth}
+\centering
+\begin{tikzpicture}[scale=0.88]
+    % Scala: 10% = 1.0 cm, max 35% = 3.5 cm
+    \draw[gray!30, thin] (0,0) grid[xstep=1.0, ystep=10] (3.5,3.2);
+    \draw[->] (0,0) -- (3.9,0) node[right] {\scriptsize \%};
+    \draw[->] (0,0) -- (0,3.3);
+    \foreach \x/\lbl in {0/0\%, 1.0/10\%, 2.0/20\%, 3.0/30\%} {
+        \draw (\x,0) -- (\x,-0.08) node[below] {\scriptsize \lbl};
+    }
+
+    \fill[barTeal] (0,2.45) rectangle (2.97,2.95);
+    \node[left] at (0,2.70) {\scriptsize Area Fruitore};
+    \node[right] at (2.97,2.70) {\scriptsize\textbf{29{,}7\%}};
+
+    \fill[barTeal] (0,1.70) rectangle (2.70,2.20);
+    \node[left] at (0,1.95) {\scriptsize Login e Reg.};
+    \node[right] at (2.70,1.95) {\scriptsize\textbf{27{,}0\%}};
+
+    \fill[barTeal] (0,0.95) rectangle (2.16,1.45);
+    \node[left] at (0,1.20) {\scriptsize Area Config.};
+    \node[right] at (2.16,1.20) {\scriptsize\textbf{21{,}6\%}};
+
+    \fill[barTeal] (0,0.20) rectangle (2.16,0.70);
+    \node[left] at (0,0.45) {\scriptsize Home e Nav.};
+    \node[right] at (2.16,0.45) {\scriptsize\textbf{21{,}6\%}};
+\end{tikzpicture}
+\caption{Problemi per sezione (valori percentuali).}
+\label{fig:sez-perc}
+\end{minipage}
+\end{figure}
+
+\subsubsection{Confronto con la curva di Nielsen}
+Secondo il modello formulato da Jakob Nielsen per la valutazione euristica, la frazione cumulata di problemi di usabilit\`a scoperti da $i$ valutatori indipendenti \`e data da:
+\begin{equation}
+    P(i) = 1 - (1 - \lambda)^i
+\end{equation}
+dove $\lambda$ rappresenta la proporzione media di problemi individuabili da un singolo valutatore (assunta pari al valore empirico standard $\lambda = 0{,}31$). Con il nostro gruppo composto da $i = 3$ valutatori, la copertura teorica attesa risulta:
+\begin{equation}
+    P(3) = 1 - (1 - 0{,}31)^3 = 1 - 0{,}69^3 \approx 0{,}6715 \quad (67{,}15\%).
+\end{equation}
+Rapportando i $37$ problemi unici effettivamente rilevati a tale percentuale attesa, il numero totale stimato di problemi presenti nell'interfaccia \`e:
+\begin{equation}
+    N_{\text{stimato}} = \frac{37}{0{,}6715} \approx 55{,}1 \approx 55 \text{ problemi}.
+\end{equation}
+Calcolando la media individuale delle segnalazioni raccolte dai tre valutatori, pari a $(17 + 21 + 18) / 3 = 18{,}67$ problemi ciascuno, si ottiene una copertura empirica media per singolo valutatore pari a $18{,}67 / 55 \approx 33{,}9\%$, valore leggermente superiore ma del tutto coerente con il benchmark teorico $\lambda = 31\%$. Come mostrato in Figura~\ref{fig:nielsen-curve}, l'impiego di $3$ valutatori si colloca nella fascia raccomandata da Nielsen ($3$--$5$ valutatori), massimizzando il compromesso tra costi di ispezione e percentuale di difetti intercettati prima che la curva inizi a saturare.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    % Assi: x da 0 a 10 (1 unità = 0.85 cm), y da 0% a 100% (100% = 4.5 cm -> 1% = 0.045 cm)
+    \draw[gray!25, thin] (0,0) grid[xstep=0.85, ystep=0.90] (8.5,4.5);
+    \draw[->] (0,0) -- (8.9,0) node[right] {\footnotesize Numero di valutatori ($i$)};
+    \draw[->] (0,0) -- (0,4.85) node[above] {\footnotesize Problemi individuati (\%)};
+
+    % Tacche X (0..10)
+    \foreach \x in {0,...,10} {
+        \draw (\x*0.85, 0) -- (\x*0.85, -0.08) node[below] {\scriptsize \x};
+    }
+    % Tacche Y (0..100%)
+    \foreach \p in {0,20,40,60,80,100} {
+        \draw (0, \p*0.045) -- (-0.1, \p*0.045) node[left] {\scriptsize \p\%};
+    }
+
+    % Curva teorica di Nielsen P(i) = 1 - 0.69^i (valori %: 0, 31.0, 52.39, 67.15, 77.33, 84.36, 89.21, 92.55, 94.86, 96.45, 97.55)
+    \draw[barBlue, very thick]
+        (0*0.85, 0.00*0.045) --
+        (1*0.85, 31.00*0.045) --
+        (2*0.85, 52.39*0.045) --
+        (3*0.85, 67.15*0.045) --
+        (4*0.85, 77.33*0.045) --
+        (5*0.85, 84.36*0.045) --
+        (6*0.85, 89.21*0.045) --
+        (7*0.85, 92.55*0.045) --
+        (8*0.85, 94.86*0.045) --
+        (9*0.85, 96.45*0.045) --
+        (10*0.85, 97.55*0.045);
+
+    % Punti sulla curva
+    \foreach \i/\val in {0/0, 1/31.00, 2/52.39, 3/67.15, 4/77.33, 5/84.36, 6/89.21, 7/92.55, 8/94.86, 9/96.45, 10/97.55} {
+        \fill[barBlue] (\i*0.85, \val*0.045) circle (1.8pt);
+    }
+
+    % Linea guida e punto del team (i=3, 67.15%)
+    \draw[sev4, dashed, thick] (3*0.85, 0) -- (3*0.85, 67.15*0.045) -- (0, 67.15*0.045);
+    \fill[sev4] (3*0.85, 67.15*0.045) circle (3.2pt);
+    \node[right, fill=white, inner sep=2pt] at (3*0.85 + 0.18, 67.15*0.045 - 0.15)
+        {\scriptsize \textcolor{sev4}{\textbf{Team ($i=3$): $37$ su $\approx 55$ ($67{,}15\%$)}}};
+
+    % Punto empirico medio singolo valutatore (i=1, 33.9%)
+    \fill[barTeal] (1*0.85, 33.9*0.045) circle (2.8pt);
+    \node[right, fill=white, inner sep=1.5pt] at (1*0.85 + 0.15, 33.9*0.045 - 0.15)
+        {\scriptsize \textcolor{barTeal}{Media empirica singolo: $33{,}9\%$}};
+\end{tikzpicture}
+\caption{Confronto tra la curva teorica di Nielsen ($\lambda = 31\%$) e i risultati empirici del team ($i = 3$).}
+\label{fig:nielsen-curve}
+\end{figure}
+
+\subsubsection{Distribuzione dei problemi per principio di Nielsen}
+
+Poich\'e un singolo problema pu\`o violare pi\`u euristiche contemporaneamente, i $37$ problemi individuati generano complessivamente \textbf{$61$ violazioni dei principi di Nielsen} Figure~\ref{fig:heur-ass} e~\ref{fig:heur-perc}. Le criticit\`a pi\`u frequenti riguardano:
+\begin{itemize}
+    \item \textbf{Principio 8 -- Prevenire gli errori:} $12$ violazioni ($19{,}7\%$), dovute alla mancanza di controlli preventivi sugli input, vincoli espliciti nei form o finestre di conferma prima di azioni irreversibili.
+    \item \textbf{Principio 4 -- Assicurare consistenza (nell'applicazione, sistema, ambiente):} $10$ violazioni ($16{,}4\%$), legate a etichette, pulsanti di navigazione o convenzioni grafiche non uniformi tra le diverse viste.
+    \item \textbf{Principio 10 -- Help e documentazione:} $8$ violazioni ($13{,}1\%$), causate dall'assenza di guide contestuali, tooltip o spiegazioni sui vincoli di compilazione.
+\end{itemize}
+Raggruppando le violazioni secondo le tre macro-categorie del modello emerge che:
+\begin{enumerate}
+    \item \textbf{Percezione (1--3):} $11$ violazioni ($18{,}0\%$);
+    \item \textbf{Cognizione (4--7):} $24$ violazioni ($39{,}3\%$);
+    \item \textbf{Errori (8--10):} $26$ violazioni ($42{,}6\%$).
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    % Scala: 1 violazione = 0.28 cm, max 14 = 3.92 cm
+    \draw[gray!25, thin] (0,0) grid[xstep=10, ystep=0.56] (10.5,3.92);
+    \draw[->] (0,0) -- (10.8,0) node[right] {\scriptsize Principio};
+    \draw[->] (0,0) -- (0,4.25) node[above] {\footnotesize N. violazioni (tot. 61)};
+    \foreach \y/\lbl in {0/0, 0.56/2, 1.12/4, 1.68/6, 2.24/8, 2.80/10, 3.36/12, 3.92/14} {
+        \draw (0,\y) -- (-0.1,\y) node[left] {\scriptsize \lbl};
+    }
+
+    % Dati: H1=5, H2=4, H3=2, H4=10, H5=2, H6=6, H7=6, H8=12, H9=6, H10=8
+    \foreach \idx/\cnt in {1/5, 2/4, 3/2, 4/10, 5/2, 6/6, 7/6, 8/12, 9/6, 10/8} {
+        \pgfmathsetmacro{\xleft}{(\idx-1)*1.0 + 0.25}
+        \pgfmathsetmacro{\xright}{\xleft + 0.60}
+        \pgfmathsetmacro{\xmid}{\xleft + 0.30}
+        \pgfmathsetmacro{\h}{\cnt * 0.28}
+        \fill[barBlue] (\xleft, 0) rectangle (\xright, \h);
+        \node[above] at (\xmid, \h) {\scriptsize\textbf{\cnt}};
+        \node[below] at (\xmid, 0) {\scriptsize \idx};
+    }
+\end{tikzpicture}
+\caption{Distribuzione delle $61$ violazioni per principio euristico di Nielsen (valori assoluti).}
+\label{fig:heur-ass}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[scale=0.95]
+    % Scala: 1% = 0.16 cm, max 25% = 4.0 cm
+    \draw[gray!25, thin] (0,0) grid[xstep=10, ystep=0.80] (10.5,4.0);
+    \draw[->] (0,0) -- (10.8,0) node[right] {\scriptsize Principio};
+    \draw[->] (0,0) -- (0,4.35) node[above] {\footnotesize Quota sul totale violazioni (\%)};
+    \foreach \y/\lbl in {0/0\%, 0.80/5\%, 1.60/10\%, 2.40/15\%, 3.20/20\%, 4.00/25\%} {
+        \draw (0,\y) -- (-0.1,\y) node[left] {\scriptsize \lbl};
+    }
+
+    % Dati % su 61: 8.2, 6.6, 3.3, 16.4, 3.3, 9.8, 9.8, 19.7, 9.8, 13.1
+    \foreach \idx/\pct/\lbl in {
+        1/8.2/8{,}2\%,
+        2/6.6/6{,}6\%,
+        3/3.3/3{,}3\%,
+        4/16.4/16{,}4\%,
+        5/3.3/3{,}3\%,
+        6/9.8/9{,}8\%,
+        7/9.8/9{,}8\%,
+        8/19.7/19{,}7\%,
+        9/9.8/9{,}8\%,
+        10/13.1/13{,}1\%
+    } {
+        \pgfmathsetmacro{\xleft}{(\idx-1)*1.0 + 0.25}
+        \pgfmathsetmacro{\xright}{\xleft + 0.60}
+        \pgfmathsetmacro{\xmid}{\xleft + 0.30}
+        \pgfmathsetmacro{\h}{\pct * 0.16}
+        \fill[barTeal] (\xleft, 0) rectangle (\xright, \h);
+        \node[above] at (\xmid, \h) {\tiny\textbf{\lbl}};
+        \node[below] at (\xmid, 0) {\scriptsize \idx};
+    }
+\end{tikzpicture}
+
+\vspace{6pt}
+\scriptsize
+\begin{tabular}{@{}ll@{}}
+\textbf{1:} Far vedere lo stato del sistema (feedback) & \textbf{6:} Flessibilit\`a ed efficienza d'uso (acceleratori) \\
+\textbf{2:} Adeguare il sistema al mondo reale & \textbf{7:} Informazioni necessarie (design minimalista) \\
+\textbf{3:} Controllo dell'utente e libert\`a & \textbf{8:} Prevenire gli errori \\
+\textbf{4:} Assicurare consistenza & \textbf{9:} Correggere gli errori e non solo rilevarli \\
+\textbf{5:} Riconoscimento invece della memoria & \textbf{10:} Help e documentazione \\
+\end{tabular}
+\caption{Distribuzione percentuale delle violazioni per principio di Nielsen (su $61$ violazioni totali).}
+\label{fig:heur-perc}
+\end{figure}
+
+\section{Walkthrough Cognitivo}
+
+\subsection{Fase Preliminare}
+Un componente del gruppo ha definito una lista completa delle azioni-reazioni richieste per completare 3 principali compiti dell'applicazione, di seguito riportati.
+
+\subsubsection{Compito \#1}
+\noindent\textbf{Obiettivo:} Aggiungere un articolo per poterlo poi scambiare.\\
+\textbf{Stato iniziale:} Home Page del fruitore
+
+\vspace{0.5em}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{c X X}
+        \toprule
+        \textbf{\#} & \textbf{Azione Utente (UA)}                            & \textbf{Risposta del Sistema (SD)}                                        \\
+        \midrule
+        1           & Entrare nel proprio catalogo degli articoli            & Il sistema mostra la schermata degli articoli.                            \\ \hline
+        2           & Aggiungere un nuovo articolo                           & Il sistema mostra la selezione delle categorie.                           \\ \hline
+        3           & Selezionare la categoria desiderata                    & Il sistema mostra la finestra per la compilazione dei dati dell'articolo. \\ \hline
+        4           & Inserire i campi obbligatori e confermare la creazione & Il sistema mostra la schermata degli articoli aggiornata.                 \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+
+\subsubsection{Compito \#2}
+\noindent\textbf{Obiettivo:} Scambiare un proprio articolo con quello di un altro utente.\\
+\textbf{Stato iniziale:} Home Page del fruitore
+
+\vspace{0.5em}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{c X X}
+        \toprule
+        \textbf{\#} & \textbf{Azione Utente (UA)}                                               & \textbf{Risposta del Sistema (SD)}                                                        \\
+        \midrule
+        1           & Accedere al catalogo degli articoli disponibili per lo scambio            & Il sistema mostra la schermata degli articoli disponibili.                                \\ \hline
+        2           & Selezionare la sezione delle offerte aperte                               & Il sistema mostra le categorie con articoli presenti.                                     \\ \hline
+        3           & Selezionare la categoria desiderata                                       & Il sistema mostra gli articoli presenti per la categoria scelta.                          \\ \hline
+        4           & Selezionare l'articolo a cui proporre un'offerta                          & Il sistema evidenzia l'articolo selezionato.                                              \\ \hline
+        5           & Avviare la proposta di scambio per l'articolo selezionato                 & Il sistema mostra la finestra per la selezione del proprio articolo da offrire in cambio. \\ \hline
+        6           & Selezionare il proprio articolo da barattare                              & Il sistema mostra la finestra di selezione di un appuntamento.                            \\ \hline
+        7           & Selezionare l'appuntamento desiderato e confermare la proposta di scambio & Il sistema registra la proposta e torna alla schermata degli articoli disponibili.        \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{Compito \#3}
+\noindent\textbf{Obiettivo:} Configurare una nuova categoria completa di tutti i campi per renderla disponibile negli scambi fra utenti.\\
+\textbf{Stato iniziale:} Home Page del configuratore
+
+\vspace{0.5em}
+\begin{table}[H]
+    \centering
+    \begin{tabularx}{\textwidth}{c X X}
+        \toprule
+        \textbf{\#} & \textbf{Azione Utente (UA)}                                            & \textbf{Risposta del Sistema (SD)}                                                      \\
+        \midrule
+        1           & Accedere alla sezione delle categorie                                  & Il sistema mostra la schermata delle categorie attuali.                                 \\ \hline
+        2           & Aggiungere una nuova categoria radice                                  & Il sistema mostra la finestra di inserimento della radice.                              \\ \hline
+        3           & Inserire nome e descrizione                                            & Il sistema mostra la schermata delle categorie aggiornata con la nuova radice.          \\ \hline
+        4           & Selezionare la categoria radice appena creata                          & Il sistema evidenzia la categoria radice selezionata.                                   \\ \hline
+        5           & Avviare l'aggiunta di una sotto-categoria                              & Il sistema mostra la finestra per l'inserimento dei dati della sotto-categoria.         \\ \hline
+        6           & Inserire nome e descrizione                                            & Il sistema mostra la schermata delle categorie aggiornata.                              \\ \hline
+        7           & Espandere la categoria radice per visualizzare le sotto-categorie      & Il sistema mostra le sotto-categorie appartenenti alla radice.                          \\ \hline
+        8           & Selezionare la sotto-categoria creata                                  & Il sistema evidenzia la sotto-categoria selezionata.                                    \\ \hline
+        9           & Avviare la procedura per aggiungere un nuovo campo                     & Il sistema mostra la finestra per la configurazione del campo.                          \\ \hline
+        10          & Inserire il nome del campo, specificare se è obbligatorio e confermare & Il sistema mostra la schermata delle categorie aggiornata con il nuovo campo associato. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Fase di Valutazione}
+Gli altri 2 componenti del gruppo hanno risposto per ogni azione di ogni compito a 4 domande:
+\begin{itemize}
+    \item[D1?] L'utente sa cosa deve ottenere con l'azione? (sa cosa deve fare?)
+    \item[D2?] L'utente può individuare lo strumento di interazione?
+    \item[D3?] L'utente può anche capire che quello è lo strumento giusto per fare ciò che vuol fare?
+    \item[D4?] Dopo che l'azione è eseguita, l'utente capisce la risposta che ottiene?
+\end{itemize}
+Di seguito vengono riportati i risultati di questa fase:
+
+\subsubsection{COMPITO \#1}
+\begin{table}[H]
+    \caption{Azione \#1}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Si, l'utente vuole aggiungere un nuovo articolo al suo catalogo.  \\ \hline
+        D2 & Si, l'utente trova facilitare il pulsante nel menù. \\ \hline
+        D3 & Si, è un pulsante. \\ \hline
+        D4 & Si, cambia schemata. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#2}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Si, l'utente vuole aggiungere un nuovo articolo al suo catalogo.  \\ \hline
+        D2 & No, non è chiaro che "Articoli" sia una menù. \\ \hline
+        D3 & No, finché non viene selezionato il bottone non appare la voce "Nuovo".\\ \hline
+        D4 & Si, si apre il form di inserimento dati. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#3}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Si, l'utente vuole selezionare la categoria.  \\ \hline
+        D2 & Si, il menu a tendina appare chiaramente. \\ \hline
+        D3 & Si \\ \hline
+        D4 & Si, si apre il form di inserimento dati.  \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#4}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Si, l'utente vuole creare il suo articolo inserendo i dati \\ \hline
+        D2 & Si, appare un form. \\ \hline
+        D3 & Si \\ \hline
+        D4 & No, il sistema non da un feedback dell'avvenuta creazione dell'articolo.  \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{COMPITO \#2}
+\begin{table}[H]
+    \caption{Azione \#1}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Si, l'utente vuole attuare uno scambio.  \\ \hline
+        D2 & Si e No, "store" è un termine inglese che può non essere capito. \\ \hline
+        D3 & Si, è un bottone \\ \hline
+        D4 & Si, cambia schermata  \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#2}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & L'utente vuole vedere le offerte aperte \\ \hline
+        D2 & Si e No, l'utente deve essere consapevole di come funzioni una struttura da albero \\ \hline
+        D3 & Si \\ \hline
+        D4 & Si, vede la categorie  \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#3}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & L'utente vuole selezionare una categoria \\ \hline
+        D2 & Si e No, l'utente deve essere consapevole di come funzioni una struttura da albero  \\ \hline
+        D3 & Si \\ \hline
+        D4 & Si, vede l'elenco di prodotti \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#4}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & L'utente vuole selezionare un prodotto da scambiare. \\ \hline
+        D2 & Si e No, l'utente deve essere consapevole di come funzioni una struttura da albero.  \\ \hline
+        D3 & Si \\ \hline
+        D4 & Si, vede i dettagli dei singoli prodotti. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#5}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & L'utente è interessato ad un prodotto e vuole effettuare uno scambio. \\ \hline
+        D2 & No, l'utente non capisce che deve usate il menu "scambi" in alto a sinistra. \\ \hline
+        D3 & No \\ \hline
+        D4 & Si, si apre il menu a tendina. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#6}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & L'utente vuole proporre il proprio articolo da scambiare. \\ \hline
+        D2 & Si si apre un pop-up che chiede all'utente si selezionare il prodotto da scambiare \\ \hline
+        D3 & Si \\ \hline
+        D4 & Si, si apre il menu per selezionare un incontro. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#7}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & L'utente vuole scegliere l'incontro per finalizzare lo scambio. \\ \hline
+        D2 & Si si apre un pop-up che chiede all'utente si selezionare un incontro \\ \hline
+        D3 & Si \\ \hline
+        D4 & No, non c'è nessun feedback. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsubsection{COMPITO \#3}
+\begin{table}[H]
+    \caption{Azione \#1}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Il configuratore vuole creare una categoria per gli articoli. \\ \hline
+        D2 & Si, c'è un bottone "Configura Categorie" \\ \hline
+        D3 & Si \\ \hline
+        D4 & Si, si apre la finestra di configurazione.\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#2}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Il configuratore vuole creare una categoria per gli articoli. \\ \hline
+        D2 & Si, c'è un bottone "Aggiungi Categoria Categorie" \\ \hline
+        D3 & Si \\ \hline
+        D4 & Si, si apre un pop-up che chiede i dati\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#3}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Il configuratore vuole creare una categoria radice. \\ \hline
+        D2 & Si, vede i cambi vuoti da riempire. \\ \hline
+        D3 & Si, ci sono le etichette. \\ \hline
+        D4 & Si e No, non c'è una conferma.\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#4}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Il configuratore vuole selezionare la categoria appena creata \\ \hline
+        D2 & Si e No, non appare come un bottone ma deve selezionare il nodo \\ \hline
+        D3 & Si \\ \hline
+        D4 & Si, vede i dettagli della categoria radice.\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#5}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Il configuratore vuole creare una sotto-categoria \\ \hline
+        D2 & Si, c'è il bottone "aggiungi sotto-categoria" \\ \hline
+        D3 & Si \\ \hline
+        D4 & Si, si appare un pop-up che chiede i dati\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#6}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Il configuratore vuole inserire i dettagli\\ \hline
+        D2 & Si, ci sono i campi di testo. \\ \hline
+        D3 & Si \\ \hline
+        D4 & No, non c'è nessuna conferma di creazione. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#7}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Il configuratore vuole vedere la sotto-categoria appena aggiunta.\\ \hline
+        D2 & Si e No, deve aprire la categoria radice dell'albero.  \\ \hline
+        D3 & Si. \\ \hline
+        D4 & Si, visualizza i dettagli.\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#8}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Il configuratore vuole selezionare la sotto-categoria appena aggiunta.\\ \hline
+        D2 & Si e No, si potrebbe confondere con le informazioni della categoria radice.  \\ \hline
+        D3 & Si è un nodo. \\ \hline
+        D4 & Si, visualizza i dettagli della sotto-categoria.\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#9}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Il configuratore vuole aggiungere un campo.\\ \hline
+        D2 & Si, c'è il bottone "aggiungi campo" \\ \hline
+        D3 & Si. \\ \hline
+        D4 & Si, vede il pop-up che chiede i dati.\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\begin{table}[H]
+    \caption{Azione \#10}
+    \centering
+    \begin{tabularx}{\textwidth}{p{0.2\textwidth}|p{0.65\textwidth}}
+        \toprule
+        \textbf{Domanda} & \textbf{Risposta} \\
+        \midrule
+        D1 & Il configuratore vuole aggiungere un campo.\\ \hline
+        D2 & Si, vede i campi da compilare. \\ \hline
+        D3 & Si. \\ \hline
+        D4 & No, non c'è nessuna conferma.\\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\subsection{Fase di Debriefing e Relazione di Sintesi}
+
+Al termine della valutazione individuale condotta sulle $21$ azioni elementari dei tre compiti selezionati, i valutatori si sono riuniti nella fase di \emph{debriefing} per confrontare le risposte fornite alle quattro domande, consolidare le criticità emerse ed esaminare l'impatto dei problemi rispetto al profilo utente e al modello dell'interazione di Hutchins, Hollan e Norman.
+
+\subsubsection{Rapporto e classificazione dei problemi riscontrati}
+
+Dalla fase di debriefing sono emersi \textbf{9 problemi principali}, catalogati nella Tabella~\ref{tab:walkthrough-problemi} con riferimento al compito, all'azione, alla domanda del walkthrough fallita, alla gravità (stimata sulla scala di Nielsen da $0$ a $4$) e alla componente del modello dell'azione coinvolta (Golfo dell'Esecuzione o della Valutazione).
+
+\begin{table}[H]
+    \centering
+    \small
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabularx}{\textwidth}{c c c X c c}
+        \toprule
+        \rowcolor{headerBg}
+        \textbf{ID} & \textbf{Compito} & \textbf{Dom.} & \textbf{Descrizione della Criticità} & \textbf{Golfo} & \textbf{Sev.} \\
+        \midrule
+        \textbf{W1} & C1 - A2 & D2, D3 & La voce "Articoli" non ha l'affordance visiva di un menu a discesa; il comando "Nuovo" rimane nascosto finché non viene cliccato. & Esecuzione & 3 \\
+        \rowcolor{cellFound!40}
+        \textbf{W2} & C1 - A4 & D4 & Assenza di feedback al salvataggio dell'articolo: l'utente non riceve alcuna conferma dell'avvenuta creazione. & Valutazione & 3 \\
+        \textbf{W3} & C2 - A1 & D2 & Terminologia non nativa ("Store") che crea ambiguità semantica rispetto alle aspettative del fruitore in lingua italiana. & Esecuzione & 1 \\
+        \rowcolor{cellFound!40}
+        \textbf{W4} & C2 - A2..A4 & D2 & L'esplorazione e la selezione delle offerte impongono la navigazione di una struttura ad albero (JTree) poco intuitiva per il fruitore. & Esecuzione & 2 \\
+        \textbf{W5} & C2 - A5 & D2, D3 & Grave disaccoppiamento: l'azione di scambio per l'articolo selezionato non è contestuale, ma relegata al menu globale "Scambi" in alto. & Esecuzione & 4 \\
+        \rowcolor{cellFound!40}
+        \textbf{W6} & C2 - A7 & D4 & Mancanza totale di feedback e di schermata di riepilogo al termine della proposta di scambio: l'esito dell'operazione è ignoto. & Valutazione & 4 \\
+        \textbf{W7} & C3 - A3 & D4 & Creazione della categoria radice senza messaggio di notifica esplicita di avvenuta registrazione. & Valutazione & 2 \\
+        \rowcolor{cellFound!40}
+        \textbf{W8} & C3 - A4,7,8 & D2 & I nodi dell'albero gerarchico hanno scarsa affordance selettiva; mancata auto-espansione della gerarchia dopo l'inserimento. & Esecuzione & 2 \\
+        \textbf{W9} & C3 - A6,10 & D4 & Assenza di notifica di conferma sia per l'aggiunta di una sotto-categoria che per l'inserimento di un nuovo campo descrittivo. & Valutazione & 2 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Rapporto di debriefing dei problemi riscontrati nel Walkthrough Cognitivo.}
+    \label{tab:walkthrough-problemi}
+\end{table}
+
+\subsubsection{Analisi sintetica per compito operativo}
+
+L'analisi walkthrough ha messo in evidenza comportamenti ed ostacoli differenti a seconda del compito e dell'utente target:
+
+\begin{itemize}
+    \item \textbf{Compito \#1 -- Aggiunta di un articolo (Fruitore):} Il compito si articola su $4$ passi. Mentre la determinazione dell'intenzione (D1) e la compilazione del modulo (A3) risultano immediate, il processo presenta due gravi colli di bottiglia: l'avvio della procedura (A2), penalizzato dalla scarsa visibilità dell'azione di creazione mascherata da etichetta statica, e la conclusione (A4), in cui l'utente viene riportato alla vista precedente senza alcun segnale visivo o messaggio che attesti l'avvenuto salvataggio (problema W2, severità 3).
+
+    \item \textbf{Compito \#2 -- Proposta di baratto (Fruitore):} È il compito con il più alto tasso di criticità ($5$ azioni problematiche su $7$, con due problemi di severità catastrofica 4). Il fruitore, che presenta competenze informatiche ordinarie, si scontra con una curva di apprendimento ripida causata dalla struttura ad albero JTree (W4) e dalla terminologia ibrida (W3). La falla più critica risiede nell'Azione 5 (W5): l'utente seleziona l'oggetto desiderato nell'albero e si aspetta un pulsante di azione contestuale (es. "Proponi Scambio"); dover invece deviare lo sguardo verso la barra dei menu superiore cliccando su "Scambi" genera una rottura totale del modello mentale. L'assenza finale di un riepilogo e di una ricevuta di invio (W6) completa un'esperienza fortemente disorientante.
+
+    \item \textbf{Compito \#3 -- Configurazione categorie e campi (Configuratore):} Benché il profilo del configuratore possieda un'alfabetizzazione informatica elevata e una predisposizione al pensiero astratto/gerarchico, il walkthrough ha rilevato problemi ricorrenti sul fronte del \emph{feedback} (D4). In tutte le fasi di creazione (radice in A3, sotto-categoria in A6, campi in A10), il sistema non fornisce alcuna notifica di conferma (W7, W9). Inoltre, l'interfaccia obbliga l'amministratore a riespandere manualmente i rami dell'albero per verificare se il nodo sia stato effettivamente memorizzato (W8).
+\end{itemize}

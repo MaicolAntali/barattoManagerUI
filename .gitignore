@@ -1,4 +1,9 @@
+# IntelliJ
 .idea
 out
-users.json
+
+# Config files
+*.json
+
+# MacOS
 .DS_Store
