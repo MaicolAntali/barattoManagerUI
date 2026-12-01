@@ -1,5 +1,9 @@
 \usepackage[english,italian]{babel}
-\usepackage{amsmath, amssymb, pifont, geometry, tikz, hyperref, newlfont, graphicx, caption, tabularx, pdfpages}
+\usepackage{amsmath, amssymb, pifont, tikz, hyperref, newlfont, graphicx, caption, tabularx, pdfpages, titlesec}
+\usepackage[a4paper, top=2.5cm, bottom=2.2cm, left=2.5cm, right=2.5cm, footskip=20pt]{geometry}
+\titleformat{\chapter}[display]
+  {\normalfont\huge\bfseries}{\chaptertitlename\ \thechapter}{12pt}{\Huge}
+\titlespacing*{\chapter}{0pt}{12pt}{22pt}
 \usepackage{listings}
 \usepackage{booktabs}
 \usepackage{array}
@@ -36,6 +40,12 @@ bookmarksopen=true,
     \stepcounter{contatoreproblema}% Incrementa il numero di 1
     \vspace{1em}\noindent\textbf{\large Problema \thecontatoreproblema}
     \vspace{0.5em}\par
+}
+
+\newcommand{\imgproblema}[1]{%
+    \vspace*{3pt}%
+    {\centering\includegraphics[width=0.4\textwidth,height=8cm,keepaspectratio]{#1}\par}%
+    \vspace{3pt}%
 }
 
 \lstdefinestyle{myStyle}{
