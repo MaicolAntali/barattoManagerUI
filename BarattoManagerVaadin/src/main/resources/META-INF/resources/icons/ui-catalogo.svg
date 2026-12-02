@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <!-- Magnifier Lens -->
+  <circle cx="10.5" cy="10.5" r="6.5" fill="#EBF2FF" stroke="#0055FE" stroke-width="1.8"/>
+  <!-- Handle -->
+  <path d="M15.5 15.5L20 20" stroke="#0055FE" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Storefront / Tag icon inside lens -->
+  <path d="M8 9H13M8 11.5H11" stroke="#0055FE" stroke-width="1.4" stroke-linecap="round"/>
+  <circle cx="12.5" cy="11.5" r="0.8" fill="#0055FE"/>
+</svg>

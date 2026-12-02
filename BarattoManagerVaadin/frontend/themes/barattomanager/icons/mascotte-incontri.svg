@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <!-- Red/Coral Map Pin on left -->
+  <g transform="translate(2, 6)">
+    <path d="M6 0C2.7 0 0 2.7 0 6C0 10.5 6 17 6 17C6 17 12 10.5 12 6C12 2.7 9.3 0 6 0Z" fill="#FF4B4B"/>
+    <circle cx="6" cy="6" r="2.5" fill="white"/>
+  </g>
+  <!-- Mascot waving on right -->
+  <g transform="translate(14, 5)">
+    <!-- Head -->
+    <circle cx="8" cy="7" r="6" fill="#0055FE"/>
+    <!-- Smiling Eyes -->
+    <path d="M5.5 6.5C5.5 5.5 6.7 5.5 7 6.5" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+    <path d="M9 6.5C9 5.5 10.2 5.5 10.5 6.5" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+    <!-- Body -->
+    <path d="M8 13C5 13 3.5 15 3.5 19C3.5 21 5 22 8 22C11 22 12.5 21 12.5 19C12.5 15 11 13 8 13Z" fill="#0055FE"/>
+    <!-- Waving Arm -->
+    <path d="M13 14C14.5 12 15.5 9 15 8C14.5 7 13.5 7.5 12.5 9" stroke="#0055FE" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Motion waves -->
+    <path d="M16.5 6C17 7 17 8 16.5 9" stroke="#38B6FF" stroke-width="1.2" stroke-linecap="round"/>
+  </g>
+</svg>

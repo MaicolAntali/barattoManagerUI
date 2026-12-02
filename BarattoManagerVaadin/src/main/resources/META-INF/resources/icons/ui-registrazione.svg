@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <!-- New User Profile -->
+  <circle cx="9" cy="8" r="4" fill="#EBF2FF" stroke="#0055FE" stroke-width="1.8"/>
+  <path d="M3 19C3 15.5 6 14 9 14C10.5 14 11.8 14.3 12.8 15" stroke="#0055FE" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Plus Badge '+' -->
+  <circle cx="17.5" cy="15.5" r="4" fill="#0055FE"/>
+  <path d="M17.5 13.5V17.5M15.5 15.5H19.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+</svg>

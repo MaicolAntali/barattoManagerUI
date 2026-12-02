@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <!-- User Profile Circle -->
+  <circle cx="10" cy="8" r="4" fill="#EBF2FF" stroke="#0055FE" stroke-width="1.8"/>
+  <path d="M3.5 19C3.5 15.5 6.5 14 10 14C11.5 14 12.8 14.3 13.8 15" stroke="#0055FE" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Key Badge -->
+  <circle cx="17.5" cy="15.5" r="2.5" fill="#0055FE"/>
+  <path d="M17.5 18V21M17.5 19.5H19" stroke="#0055FE" stroke-width="1.8" stroke-linecap="round"/>
+  <circle cx="17.5" cy="15.5" r="0.9" fill="white"/>
+</svg>

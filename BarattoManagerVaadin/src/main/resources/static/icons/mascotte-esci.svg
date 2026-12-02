@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <!-- Exit Door -->
+  <path d="M15 4H8C6.9 4 6 4.9 6 6V26C6 27.1 6.9 28 8 28H15" stroke="#FF5A5F" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Exit Arrow -->
+  <path d="M12 16H25M25 16L20 11M25 16L20 21" stroke="#FF5A5F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Mini mascot head peeking goodbye -->
+  <circle cx="11" cy="10" r="2.5" fill="#FF5A5F"/>
+</svg>

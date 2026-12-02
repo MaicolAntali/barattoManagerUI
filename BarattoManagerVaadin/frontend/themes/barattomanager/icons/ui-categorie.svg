@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24" fill="none">
+  <!-- Root Node -->
+  <rect x="8" y="2.5" width="8" height="6" rx="2" fill="#EBF2FF" stroke="#0055FE" stroke-width="1.8"/>
+  <circle cx="12" cy="5.5" r="1.2" fill="#0055FE"/>
+  <!-- Tree Branches -->
+  <path d="M12 8.5V13M5.5 13H18.5M5.5 13V15.5M18.5 13V15.5" stroke="#0055FE" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sub-nodes (Nodi Figli) -->
+  <rect x="2" y="15.5" width="7" height="5.5" rx="1.8" fill="#EBF2FF" stroke="#0055FE" stroke-width="1.8"/>
+  <rect x="15" y="15.5" width="7" height="5.5" rx="1.8" fill="#EBF2FF" stroke="#0055FE" stroke-width="1.8"/>
+</svg>

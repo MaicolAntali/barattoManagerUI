@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32" fill="none">
+  <!-- Mascot Head -->
+  <circle cx="11" cy="11" r="7.5" fill="#0055FE"/>
+  <!-- Smiling Eyes -->
+  <path d="M8 10.5C8 9.2 9.4 9.2 9.8 10.5" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M12.2 10.5C12.2 9.2 13.6 9.2 14 10.5" stroke="white" stroke-width="1.4" stroke-linecap="round"/>
+  <!-- Mascot Body -->
+  <path d="M11 18C7 18 5 21 5 26.5C5 29 7 30 11 30C13.5 30 15.5 29.5 17 28" fill="#0055FE"/>
+  <!-- Box held in hands -->
+  <g transform="translate(13, 13)">
+    <rect x="0" y="0" width="14" height="14" rx="3" fill="#38B6FF" stroke="#0055FE" stroke-width="1.2"/>
+    <!-- Box Tape -->
+    <path d="M7 0V14" stroke="#EBF2FF" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Mini Swap Arrows on Box -->
+    <path d="M4.5 6H9.5M9.5 6L8 4.5" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9.5 8.5H4.5M4.5 8.5L6 10" stroke="white" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <!-- Mascot Hand holding box -->
+  <path d="M11 22C11 22 13 22 14 20C14.5 19 14.5 18 13.5 17C12.5 16 11.5 17 11 18" fill="#0055FE" stroke="white" stroke-width="1"/>
+</svg>
