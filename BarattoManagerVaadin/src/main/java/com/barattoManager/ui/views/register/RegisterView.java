@@ -5,6 +5,7 @@ import com.barattoManager.exception.InvalidArgumentException;
 import com.barattoManager.services.user.UserManager;
 import com.barattoManager.ui.MainLayout;
 import com.barattoManager.ui.utils.NotificationHelper;
+import com.barattoManager.ui.utils.PasswordStrengthMeter;
 import com.barattoManager.ui.views.login.LoginView;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.UI;
@@ -17,7 +18,6 @@ import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 import com.vaadin.flow.router.PageTitle;
@@ -25,7 +25,7 @@ import com.vaadin.flow.router.Route;
 
 /**
  * Vista di Registrazione Fruitore (Figma Aura Redesign - screen-register):
- * - Nome utente, email, password con conferma e criteri di sicurezza
+ * - Nome utente, password con conferma e criteri di sicurezza
  */
 @PageTitle("Registrazione - Baratto Manager")
 @Route(value = "register", layout = MainLayout.class)
@@ -63,18 +63,13 @@ public class RegisterView extends VerticalLayout {
 		usernameField.setWidthFull();
 		usernameField.setPlaceholder("es. luca_bianchi");
 
-		EmailField emailField = new EmailField("Indirizzo Email *");
-		emailField.setWidthFull();
-		emailField.setPlaceholder("nome@esempio.it");
-		emailField.getStyle().set("margin-top", "14px");
-
 		PasswordField passwordField = new PasswordField("Password *");
 		passwordField.setWidthFull();
-		passwordField.setPlaceholder("Almeno 8 caratteri");
 		passwordField.getStyle().set("margin-top", "14px");
+		passwordField.setValueChangeMode(com.vaadin.flow.data.value.ValueChangeMode.EAGER);
 
-		Span pwdHelper = new Span("✓ Minimo 8 caratteri, una lettera e un numero");
-		pwdHelper.addClassName("form-helper");
+		PasswordStrengthMeter strengthMeter = new PasswordStrengthMeter(false);
+		passwordField.addValueChangeListener(e -> strengthMeter.update(e.getValue()));
 
 		PasswordField confirmPasswordField = new PasswordField("Conferma Password *");
 		confirmPasswordField.setWidthFull();
@@ -113,7 +108,6 @@ public class RegisterView extends VerticalLayout {
 
 		registerButton.addClickListener(e -> doRegister.run());
 		usernameField.addKeyDownListener(Key.ENTER, e -> doRegister.run());
-		emailField.addKeyDownListener(Key.ENTER, e -> doRegister.run());
 		passwordField.addKeyDownListener(Key.ENTER, e -> doRegister.run());
 		confirmPasswordField.addKeyDownListener(Key.ENTER, e -> doRegister.run());
 
@@ -124,7 +118,7 @@ public class RegisterView extends VerticalLayout {
 		loginAnchor.getStyle().set("color", "var(--aura-primary)").set("font-weight", "600").set("text-decoration", "none");
 		footerLink.add(alreadyUser, loginAnchor);
 
-		card.add(title, subtitle, usernameField, emailField, passwordField, pwdHelper, confirmPasswordField, registerButton, footerLink);
+		card.add(title, subtitle, usernameField, passwordField, strengthMeter, confirmPasswordField, registerButton, footerLink);
 		container.add(card);
 		add(container);
 	}

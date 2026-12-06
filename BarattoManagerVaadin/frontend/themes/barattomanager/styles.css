@@ -127,8 +127,8 @@ html {
     }
 
     .nav-tab img {
-      width: 22px;
-      height: 22px;
+      width: 32px;
+      height: 32px;
       object-fit: contain;
       flex-shrink: 0;
       vertical-align: middle;
@@ -171,8 +171,8 @@ html {
 
     .btn-help img,
     .btn-logout img {
-      width: 20px;
-      height: 20px;
+      width: 30px;
+      height: 30px;
       object-fit: contain;
       flex-shrink: 0;
       vertical-align: middle;
@@ -1144,9 +1144,10 @@ html {
 
     .password-requirements {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-top: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px 12px;
+      margin-top: 10px;
+      margin-bottom: 14px;
     }
 
     .password-requirement {
@@ -1383,10 +1384,14 @@ vaadin-notification-card[closing] {
 }
 
 vaadin-notification-card[theme~="success"] {
-  background: #ffffff !important;
-  color: var(--aura-text-main) !important;
-  border: 1px solid var(--aura-border-subtle) !important;
-  border-left: 5px solid var(--aura-success) !important;
+  background: #16A34A !important;
+  color: #FFFFFF !important;
+  border: 1px solid rgba(255, 255, 255, 0.25) !important;
+}
+
+vaadin-notification-card[theme~="success"]::part(overlay) {
+  background: #16A34A !important;
+  color: #FFFFFF !important;
 }
 
 vaadin-notification-card[theme~="error"] {
@@ -1408,6 +1413,12 @@ img[src*="logo"],
 .mascot-img {
   background: transparent !important;
   mix-blend-mode: multiply !important;
+}
+
+.aura-toast-success .mascot-img,
+img[src*="success-approval"] {
+  background: transparent !important;
+  mix-blend-mode: normal !important;
 }
 
 vaadin-notification-card[theme~="primary"] {
@@ -1560,3 +1571,101 @@ vaadin-grid::part(row):last-child [part~="body-cell"] {
   box-shadow: var(--aura-shadow-sm) !important;
 }
 
+
+
+/* ==========================================================================
+   PASSWORD: gruppi, etichette sempre visibili, strength meter
+   ========================================================================== */
+.password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.password-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.password-section-new {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--aura-border);
+}
+
+.password-section-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--aura-text-muted);
+  margin-bottom: 4px;
+}
+
+/* L'etichetta del campo resta sempre visibile, anche durante la digitazione */
+vaadin-password-field.password-field-labeled::part(label),
+vaadin-password-field.password-field-labeled[focused]::part(label),
+vaadin-password-field.password-field-labeled[has-value]::part(label) {
+  display: block !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  color: var(--aura-text-title) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+vaadin-password-field.password-field-labeled[focused]::part(label) {
+  color: var(--aura-primary) !important;
+}
+
+.pwd-meter {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 8px 0 4px 0;
+}
+
+.pwd-meter-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+}
+
+.pwd-meter-title {
+  color: var(--aura-text-muted);
+  font-weight: 600;
+}
+
+.pwd-meter-label {
+  font-weight: 700;
+  min-height: 14px;
+}
+
+.pwd-meter-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--aura-border);
+  overflow: hidden;
+}
+
+.pwd-meter-fill {
+  height: 100%;
+  width: 0;
+  border-radius: 999px;
+  transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.pwd-meter-fill.weak { background: var(--aura-danger); }
+.pwd-meter-fill.medium { background: var(--aura-warning); }
+.pwd-meter-fill.strong { background: var(--aura-success); }
+
+.pwd-meter-label.weak { color: var(--aura-danger); }
+.pwd-meter-label.medium { color: var(--aura-warning); }
+.pwd-meter-label.strong { color: var(--aura-success); }
+
+.password-match-status {
+  margin-top: 6px;
+  font-weight: 600;
+}

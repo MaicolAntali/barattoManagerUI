@@ -4,6 +4,7 @@ import com.barattoManager.exception.AlreadyExistException;
 import com.barattoManager.exception.InvalidArgumentException;
 import com.barattoManager.services.user.UserManager;
 import com.barattoManager.ui.utils.NotificationHelper;
+import com.barattoManager.ui.utils.PasswordStrengthMeter;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.button.Button;
 import com.vaadin.flow.component.dialog.Dialog;
@@ -13,7 +14,6 @@ import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.PasswordField;
 import com.vaadin.flow.component.textfield.TextField;
 
@@ -58,21 +58,20 @@ public class ConfiguratorRegistrationDialog extends Dialog {
 		usernameField.setPlaceholder("es. mverdi");
 		usernameField.setRequired(true);
 
-		EmailField emailField = new EmailField("Email *");
-		emailField.setWidthFull();
-		emailField.setPlaceholder("es. marco.verdi@barattomanager.it");
-
 		PasswordField passwordField = new PasswordField("Password di accesso *");
 		passwordField.setWidthFull();
-		passwordField.setPlaceholder("Minimo 8 caratteri");
 		passwordField.setRequired(true);
+		passwordField.setValueChangeMode(com.vaadin.flow.data.value.ValueChangeMode.EAGER);
+
+		PasswordStrengthMeter strengthMeter = new PasswordStrengthMeter(false);
+		passwordField.addValueChangeListener(e -> strengthMeter.update(e.getValue()));
 
 		PasswordField confirmPwdField = new PasswordField("Conferma password *");
 		confirmPwdField.setWidthFull();
 		confirmPwdField.setPlaceholder("Ripeti la password");
 		confirmPwdField.setRequired(true);
 
-		VerticalLayout form = new VerticalLayout(roleBox, fullNameField, usernameField, emailField, passwordField, confirmPwdField);
+		VerticalLayout form = new VerticalLayout(roleBox, fullNameField, usernameField, passwordField, strengthMeter, confirmPwdField);
 		form.setPadding(false);
 		form.setSpacing(true);
 		add(form);
@@ -115,7 +114,6 @@ public class ConfiguratorRegistrationDialog extends Dialog {
 
 		fullNameField.addKeyDownListener(Key.ENTER, e -> submitBtn.click());
 		usernameField.addKeyDownListener(Key.ENTER, e -> submitBtn.click());
-		emailField.addKeyDownListener(Key.ENTER, e -> submitBtn.click());
 		passwordField.addKeyDownListener(Key.ENTER, e -> submitBtn.click());
 		confirmPwdField.addKeyDownListener(Key.ENTER, e -> submitBtn.click());
 

@@ -13,7 +13,6 @@ import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
 import com.vaadin.flow.component.orderedlayout.VerticalLayout;
-import com.vaadin.flow.component.textfield.EmailField;
 import com.vaadin.flow.component.textfield.TextField;
 
 import java.util.function.Consumer;
@@ -75,11 +74,7 @@ public class ProfileEditDialog extends Dialog {
 		usernameField.setReadOnly(true);
 		usernameField.setHelperText("Il nome utente non può essere modificato.");
 
-		EmailField emailField = new EmailField("Email *");
-		emailField.setWidthFull();
-		emailField.setValue(uname.toLowerCase().replace(" ", ".") + "@barattomanager.it");
-
-		VerticalLayout form = new VerticalLayout(accountBox, fullNameField, usernameField, emailField);
+		VerticalLayout form = new VerticalLayout(accountBox, fullNameField, usernameField);
 		form.setPadding(false);
 		form.setSpacing(true);
 		add(form);
@@ -108,7 +103,6 @@ public class ProfileEditDialog extends Dialog {
 		saveBtn.addClickShortcut(Key.ENTER);
 
 		fullNameField.addKeyDownListener(Key.ENTER, e -> saveBtn.click());
-		emailField.addKeyDownListener(Key.ENTER, e -> saveBtn.click());
 
 		HorizontalLayout footer = new HorizontalLayout(cancelBtn, saveBtn);
 		footer.setWidthFull();

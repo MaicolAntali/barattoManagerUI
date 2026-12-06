@@ -52,6 +52,9 @@ public class ViewerYourArticlesView extends VerticalLayout {
 		this.articleManager = articleManager;
 		this.categoryManager = categoryManager;
 
+		// Allinea lo stato degli articoli agli scambi gia' conclusi
+		com.barattoManager.services.trade.TradeManagerFactory.getManager().syncClosedTradeArticles();
+
 		setWidthFull();
 		setPadding(false);
 		setSpacing(false);
@@ -155,7 +158,7 @@ public class ViewerYourArticlesView extends VerticalLayout {
 					badge.addClassName("pending");
 				}
 				case CLOSE_OFFER -> {
-					badge.setText("Chiuso");
+					badge.setText("Concluso");
 					badge.addClassName("closed");
 				}
 				case CANCELLED_OFFER -> {
@@ -256,7 +259,14 @@ public class ViewerYourArticlesView extends VerticalLayout {
 		Select<String> conditionSelect = new Select<>();
 		conditionSelect.setLabel("Stato d'uso (Campo Nativo) *");
 		conditionSelect.setWidthFull();
-		conditionSelect.setItems("Nuovo / Sigillato", "Pari al nuovo", "Usato in buone condizioni");
+		conditionSelect.setItems(
+				"Nuovo / Sigillato",
+				"Nuovo con etichetta",
+				"Pari al nuovo",
+				"Ottime condizioni",
+				"Usato in buone condizioni",
+				"Usato con segni d'uso",
+				"Da riparare / Per ricambi");
 		conditionSelect.setValue("Pari al nuovo");
 
 		VerticalLayout form = new VerticalLayout(mTitle, mSub, categoryComboBox, titleInput, descInput, conditionSelect);

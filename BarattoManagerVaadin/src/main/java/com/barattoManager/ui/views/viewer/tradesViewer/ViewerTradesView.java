@@ -56,7 +56,7 @@ public class ViewerTradesView extends VerticalLayout {
 		H2 title = new H2("I Miei Scambi e Proposte");
 		title.getStyle().set("font-size", "22px").set("font-weight", "700").set("color", "var(--aura-text-title)").set("margin", "0");
 
-		Paragraph subtitle = new Paragraph("Monitora e rispondi alle proposte di baratto");
+		Paragraph subtitle = new Paragraph("Qui trovi tutte le tue proposte di baratto, sia in corso sia concluse");
 		subtitle.getStyle().set("font-size", "13px").set("color", "var(--aura-text-muted)").set("margin", "4px 0 0 0");
 
 		header.add(title, subtitle);

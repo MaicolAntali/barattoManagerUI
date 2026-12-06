@@ -46,6 +46,9 @@ public class ViewerHomeView extends VerticalLayout {
 		User current = UserSession.getCurrentUser();
 		String username = current != null ? current.getUsername() : "Fruitore";
 
+		// Allinea lo stato degli articoli agli scambi gia' conclusi
+		tradeManager.syncClosedTradeArticles();
+
 		// Conteggi dinamici
 		long myActiveArticles = articleManager.getArticleMap().values().stream()
 				.filter(a -> a.getUserNameOwner().equalsIgnoreCase(username))
@@ -59,17 +62,31 @@ public class ViewerHomeView extends VerticalLayout {
 						a.getArticleState() == Article.State.SELECTED_OFFER)
 				.count();
 
-		long activeTrades = tradeManager.getTradeMap().values().stream()
-				.filter(t -> t.getTradeStatus() == TradeStatus.IN_PROGRESS)
+		long myClosedArticles = articleManager.getArticleMap().values().stream()
+				.filter(a -> a.getUserNameOwner().equalsIgnoreCase(username))
+				.filter(a -> a.getArticleState() == Article.State.CLOSE_OFFER)
+				.count();
+
+		List<Trade> myTrades = tradeManager.getTradeMap().values().stream()
 				.filter(t -> {
 					var a1 = articleManager.getArticleById(t.getArticleOneUuid());
 					var a2 = articleManager.getArticleById(t.getArticleTwoUuid());
 					return (a1.isPresent() && a1.get().getUserNameOwner().equalsIgnoreCase(username)) ||
 							(a2.isPresent() && a2.get().getUserNameOwner().equalsIgnoreCase(username));
 				})
+				.toList();
+
+		long activeTrades = myTrades.stream()
+				.filter(t -> t.getTradeStatus() == TradeStatus.IN_PROGRESS)
 				.count();
 
+		long completedTrades = myTrades.stream()
+				.filter(t -> t.getTradeStatus() == TradeStatus.CLOSED)
+				.count();
+
+		// Stesso criterio del Catalogo: solo offerte aperte di ALTRI utenti
 		long totalStoreOffers = articleManager.getArticleMap().values().stream()
+				.filter(a -> !a.getUserNameOwner().equalsIgnoreCase(username))
 				.filter(a -> a.getArticleState() == Article.State.OPEN_OFFER)
 				.count();
 
@@ -127,7 +144,7 @@ public class ViewerHomeView extends VerticalLayout {
 				"icons/3d/64px/icon_3d_articoli.png",
 				"I MIEI ARTICOLI",
 				myActiveArticles + (myActiveArticles == 1 ? " Disponibile" : " Disponibili"),
-				myInTradeArticles + (myInTradeArticles == 1 ? " attualmente in trattativa" : " attualmente in trattativa"),
+				myInTradeArticles + " in trattativa · " + myClosedArticles + (myClosedArticles == 1 ? " concluso" : " conclusi"),
 				"Gestisci Articoli →",
 				() -> UI.getCurrent().navigate(ViewerYourArticlesView.class)
 		);
@@ -137,8 +154,8 @@ public class ViewerHomeView extends VerticalLayout {
 				"icons/3d/64px/icon_3d_scambi.png",
 				"PROPOSTE DI SCAMBIO",
 				activeTrades + " In Corso",
-				"Monitora risposte e scadenze",
-				"Esamina Proposte →",
+				completedTrades + (completedTrades == 1 ? " conclusa" : " concluse") + " · il pulsante mostra tutte le proposte",
+				"Vedi tutte le proposte →",
 				() -> UI.getCurrent().navigate(ViewerTradesView.class)
 		);
 
@@ -147,7 +164,7 @@ public class ViewerHomeView extends VerticalLayout {
 				"icons/3d/64px/icon_3d_catalogo.png",
 				"CATALOGO",
 				totalStoreOffers + (totalStoreOffers == 1 ? " Offerta" : " Offerte"),
-				"Scopri nuovi oggetti disponibili",
+				"Offerte di altri utenti che puoi richiedere",
 				"Esplora Catalogo →",
 				() -> UI.getCurrent().navigate(ViewerStoreArticlesView.class)
 		);
@@ -165,7 +182,19 @@ public class ViewerHomeView extends VerticalLayout {
 		activityList.getStyle().set("display", "flex").set("flex-direction", "column").set("gap", "12px");
 
 		// Elementi di notifica
-		Div item1 = createActivityItem("icons/3d/32px/icon_3d_scambi.png", "Hai visualizzato le proposte per i tuoi beni", "In Corso", "pending");
+		Div item1;
+		if (activeTrades > 0) {
+			item1 = createActivityItem("icons/3d/32px/icon_3d_scambi.png",
+					"Hai " + activeTrades + (activeTrades == 1 ? " proposta di scambio in attesa di risposta" : " proposte di scambio in attesa di risposta"),
+					"In Corso", "pending");
+		} else if (completedTrades > 0) {
+			item1 = createActivityItem("icons/3d/32px/icon_3d_scambi.png",
+					"Hai concluso " + completedTrades + (completedTrades == 1 ? " scambio" : " scambi") + ", nessuna proposta in corso",
+					"Concluso", "closed");
+		} else {
+			item1 = createActivityItem("icons/3d/32px/icon_3d_scambi.png",
+					"Nessuna proposta di scambio al momento", "Nessuna", "info");
+		}
 		Div item2 = createActivityItem("icons/3d/32px/icon_3d_incontri.png", "Luoghi pubblici di scambio presidiati e verificati", "Attivo", "available");
 		activityList.add(item1, item2);
 

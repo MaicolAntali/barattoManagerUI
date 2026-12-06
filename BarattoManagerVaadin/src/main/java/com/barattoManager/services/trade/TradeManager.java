@@ -87,6 +87,16 @@ public class TradeManager {
 	}
 
 	/**
+	 * Method used to align the state of the articles with the trades already closed.<br/>
+	 * Every article involved in a closed trade must be in the state {@link Article.State#CLOSE_OFFER}
+	 */
+	public void syncClosedTradeArticles() {
+		this.tradeMap.values().stream()
+				.filter(trade -> trade.getTradeStatus() == TradeStatus.CLOSED)
+				.forEach(Trade::markArticlesAsClosed);
+	}
+
+	/**
 	 * Method used to save the data of the trades
 	 */
 	public void saveData() {

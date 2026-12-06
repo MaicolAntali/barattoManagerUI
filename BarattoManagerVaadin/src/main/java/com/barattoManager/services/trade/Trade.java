@@ -233,7 +233,30 @@ public class Trade {
 
 		history.add(new History("Trade Chiuso", TRADE_CLOSED));
 
+		markArticlesAsClosed();
+
 		TradeManagerFactory.getManager().saveData();
+	}
+
+	/**
+	 * Method used to set both articles of the trade as {@link com.barattoManager.services.article.Article.State#CLOSE_OFFER}
+	 */
+	public void markArticlesAsClosed() {
+		var articleManager = ArticleManagerFactory.getManager();
+		if (articleManager == null) {
+			return;
+		}
+		for (String articleUuid : new String[]{articleOneUuid, articleTwoUuid}) {
+			articleManager.getArticleById(articleUuid).ifPresent(article -> {
+				if (article.getArticleState() != com.barattoManager.services.article.Article.State.CLOSE_OFFER) {
+					try {
+						articleManager.changeArticleState(articleUuid, com.barattoManager.services.article.Article.State.CLOSE_OFFER);
+					} catch (com.barattoManager.exception.InvalidArgumentException e) {
+						throw new RuntimeException(e);
+					}
+				}
+			});
+		}
 	}
 
 }

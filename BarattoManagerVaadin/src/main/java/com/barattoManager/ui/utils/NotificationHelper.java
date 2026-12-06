@@ -22,7 +22,7 @@ public final class NotificationHelper {
 
 	public static Notification showSuccess(String message) {
 		Notification notification = new Notification();
-		notification.setDuration(3000);
+		notification.setDuration(3500);
 		notification.setPosition(Notification.Position.BOTTOM_END);
 		notification.addThemeVariants(NotificationVariant.LUMO_SUCCESS);
 		notification.addClassName("aura-toast");
@@ -36,14 +36,33 @@ public final class NotificationHelper {
 				.set("width", "380px")
 				.set("min-width", "380px")
 				.set("padding", "4px 2px")
-				.set("gap", "12px")
+				.set("gap", "14px")
 				.set("box-sizing", "border-box");
 
-		Span icon = new Span("✓");
-		icon.getStyle()
-				.set("font-weight", "800")
-				.set("font-size", "18px")
-				.set("color", "var(--aura-success)");
+		Image mascot = new Image("images/success-approval.gif", "Operazione riuscita");
+		mascot.addClassName("mascot-img");
+		mascot.setWidth("58px");
+		mascot.setHeight("58px");
+		mascot.getStyle()
+				.set("object-fit", "contain")
+				.set("flex-shrink", "0")
+				.set("background", "transparent")
+				.set("mix-blend-mode", "normal");
+
+		Div textBlock = new Div();
+		textBlock.getStyle()
+				.set("display", "flex")
+				.set("flex-direction", "column")
+				.set("gap", "2px")
+				.set("flex", "1 1 auto")
+				.set("min-width", "0");
+
+		Span title = new Span("Operazione riuscita");
+		title.getStyle()
+				.set("font-weight", "700")
+				.set("font-size", "14px")
+				.set("color", "#FFFFFF")
+				.set("letter-spacing", "0.01em");
 
 		String rawMsg = message != null ? message : "";
 		if (rawMsg.startsWith("✓ ")) {
@@ -52,10 +71,12 @@ public final class NotificationHelper {
 		Span text = new Span(rawMsg);
 		text.getStyle()
 				.set("font-size", "13px")
-				.set("font-weight", "600")
-				.set("color", "var(--aura-text-main)");
+				.set("font-weight", "500")
+				.set("color", "#DCFCE7")
+				.set("line-height", "1.35");
 
-		layout.add(icon, text);
+		textBlock.add(title, text);
+		layout.add(mascot, textBlock);
 		notification.add(layout);
 		notification.open();
 		return notification;

@@ -133,8 +133,8 @@ public class MainLayout extends VerticalLayout implements RouterLayout, AfterNav
 				.set("flex-shrink", "0");
 
 		Image helpIcon = new Image("icons/3d/64px/icon_3d_guida.png", "Guida");
-		helpIcon.setWidth("20px");
-		helpIcon.setHeight("20px");
+		helpIcon.setWidth("30px");
+		helpIcon.setHeight("30px");
 		helpIcon.getStyle()
 				.set("object-fit", "contain")
 				.set("margin-right", "8px")
@@ -206,8 +206,8 @@ public class MainLayout extends VerticalLayout implements RouterLayout, AfterNav
 
 		// Logout Button
 		Image exitIcon = new Image("icons/mascotte-esci.svg", "Esci");
-		exitIcon.setWidth("18px");
-		exitIcon.setHeight("18px");
+		exitIcon.setWidth("28px");
+		exitIcon.setHeight("28px");
 		exitIcon.getStyle()
 				.set("object-fit", "contain")
 				.set("margin-right", "6px")
@@ -272,8 +272,8 @@ public class MainLayout extends VerticalLayout implements RouterLayout, AfterNav
 
 	private void addTab(Nav parent, String iconPath, String text, Class<? extends Component> viewClass) {
 		Image tabIcon = new Image(iconPath, text);
-		tabIcon.setWidth("22px");
-		tabIcon.setHeight("22px");
+		tabIcon.setWidth("32px");
+		tabIcon.setHeight("32px");
 		tabIcon.getStyle()
 				.set("object-fit", "contain")
 				.set("margin-right", "8px")
@@ -347,7 +347,7 @@ public class MainLayout extends VerticalLayout implements RouterLayout, AfterNav
 		s1.getStyle().set("background", "var(--aura-surface-muted)").set("padding", "14px").set("border-radius", "8px").set("width", "100%");
 		H4 t1 = new H4("1. Come funziona il baratto?");
 		t1.getStyle().set("color", "var(--aura-primary)").set("margin", "0 0 4px 0");
-		Paragraph p1 = new Paragraph("Lo scambio è asincrono. Chi trova un oggetto interessante nel Catalogo seleziona uno dei propri articoli disponibili e un luogo/orario d'incontro autorizzato. La controparte riceve una notifica e può Accettare, Rifiutare o Riprogrammare.");
+		Paragraph p1 = new Paragraph("Lo scambio è asincrono. Chi trova un oggetto interessante nel Catalogo sceglie uno dei propri articoli da offrire in cambio. Il luogo e l'orario d'incontro sono proposti automaticamente dal sistema; se non ti vanno bene puoi selezionarne un altro tra quelli disponibili. La controparte riceve una notifica e può Accettare o Riprogrammare l'incontro.");
 		p1.getStyle().set("margin", "0");
 		s1.add(t1, p1);
 
@@ -355,15 +355,15 @@ public class MainLayout extends VerticalLayout implements RouterLayout, AfterNav
 		s2.getStyle().set("background", "var(--aura-surface-muted)").set("padding", "14px").set("border-radius", "8px").set("width", "100%");
 		H4 t2 = new H4("2. Luoghi e Orari Ufficiali di Scambio");
 		t2.getStyle().set("color", "var(--aura-primary)").set("margin", "0 0 4px 0");
-		Paragraph p2 = new Paragraph("Tutti gli scambi avvengono esclusivamente nei punti presidiati (es. Infopoint Garibaldi, Biblioteca Civica) negli orari stabiliti dalla configurazione di sistema per la massima sicurezza e trasparenza.");
+		Paragraph p2 = new Paragraph("Tutti gli scambi avvengono esclusivamente nei punti presidiati (es. Infopoint Garibaldi, Biblioteca Civica) e negli orari stabiliti dal sistema, per la massima sicurezza e trasparenza. Puoi scegliere solo tra i luoghi e gli orari ancora liberi.");
 		p2.getStyle().set("margin", "0");
 		s2.add(t2, p2);
 
 		Div s3 = new Div();
 		s3.getStyle().set("background", "var(--aura-surface-muted)").set("padding", "14px").set("border-radius", "8px").set("width", "100%");
-		H4 t3 = new H4("3. Tassonomia Categorie e Campi Nativi");
+		H4 t3 = new H4("3. Categorie e campi: come descrivere un articolo");
 		t3.getStyle().set("color", "var(--aura-primary)").set("margin", "0 0 4px 0");
-		Paragraph p3 = new Paragraph("Ogni categoria eredita le regole tassonomiche. I campi nativi descrivono le proprietà imprescindibili per la valutazione oggettiva del bene scambiato.");
+		Paragraph p3 = new Paragraph("Gli articoli sono raggruppati in categorie (es. Elettronica) e sottocategorie (es. Telefoni). Quando pubblichi un articolo scegli la categoria più adatta: il sito ti chiederà alcune informazioni standard su quell'oggetto, i «campi», come la descrizione e lo stato di conservazione. I campi segnati con * sono obbligatori: servono agli altri utenti per capire bene com'è l'oggetto prima di proporti uno scambio.");
 		p3.getStyle().set("margin", "0");
 		s3.add(t3, p3);
 

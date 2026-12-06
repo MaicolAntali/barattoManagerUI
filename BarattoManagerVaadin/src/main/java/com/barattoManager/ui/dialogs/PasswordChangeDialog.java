@@ -4,6 +4,7 @@ import com.barattoManager.services.user.User;
 import com.barattoManager.services.user.UserManagerFactory;
 import com.barattoManager.ui.session.UserSession;
 import com.barattoManager.ui.utils.NotificationHelper;
+import com.barattoManager.ui.utils.PasswordStrengthMeter;
 import com.barattoManager.utils.SHA256;
 import com.vaadin.flow.component.Key;
 import com.vaadin.flow.component.button.Button;
@@ -14,13 +15,17 @@ import com.vaadin.flow.component.html.Paragraph;
 import com.vaadin.flow.component.html.Span;
 import com.vaadin.flow.component.orderedlayout.FlexComponent;
 import com.vaadin.flow.component.orderedlayout.HorizontalLayout;
-import com.vaadin.flow.component.orderedlayout.VerticalLayout;
 import com.vaadin.flow.component.textfield.PasswordField;
+import com.vaadin.flow.data.value.ValueChangeMode;
 
 import java.util.Arrays;
 
 /**
- * Dialog Cambio Password conforme a passwordChangeModal del Design System Aura.
+ * Dialog Cambio Password.
+ * <p>
+ * Il form e' diviso in due gruppi distinti (principio di chiusura / prossimita'):
+ * 1) verifica della password attuale
+ * 2) scelta della nuova password con conferma, indicatore di robustezza e controllo di coincidenza.
  */
 public class PasswordChangeDialog extends Dialog {
 
@@ -30,9 +35,6 @@ public class PasswordChangeDialog extends Dialog {
 		setCloseOnEsc(true);
 
 		User current = UserSession.getCurrentUser();
-		String uname = current != null ? current.getUsername() : "Utente";
-		boolean isAdmin = current != null && current.isConfigurator();
-		String initial = uname.isEmpty() ? "U" : uname.substring(0, 1).toUpperCase();
 
 		// Header
 		Div header = new Div();
@@ -43,75 +45,65 @@ public class PasswordChangeDialog extends Dialog {
 		header.add(title, subtitle);
 		getHeader().add(header);
 
-		// Account summary box
-		Div accountBox = new Div();
-		accountBox.addClassName("password-account-box");
-
-		Div avatar = new Div();
-		avatar.addClassName("user-avatar");
-		avatar.setText(initial);
-
-		Div details = new Div();
-		details.addClassName("password-account-details");
-		Span nameSpan = new Span(uname);
-		nameSpan.getStyle().set("font-weight", "600").set("display", "block");
-		Span connectedSpan = new Span("Account attualmente connesso");
-		details.add(nameSpan, connectedSpan);
-
-		Span roleBadge = new Span(isAdmin ? "Configuratore" : "Fruitore");
-		roleBadge.addClassName("role-badge");
-		if (isAdmin) roleBadge.addClassName("admin");
-
-		accountBox.add(avatar, details, roleBadge);
-
-		// Form fields
-		PasswordField currentPwdField = new PasswordField("Password attuale *");
+		// ---------- Gruppo 1: password attuale ----------
+		PasswordField currentPwdField = new PasswordField("Password attuale");
+		currentPwdField.addClassName("password-field-labeled");
 		currentPwdField.setWidthFull();
-		currentPwdField.setPlaceholder("Inserisci la password attuale");
-		currentPwdField.setRequired(true);
+		currentPwdField.setRequiredIndicatorVisible(true);
 
-		PasswordField newPwdField = new PasswordField("Nuova password *");
+		Div currentSection = new Div(sectionTitle("1. Conferma la tua identità"), currentPwdField);
+		currentSection.addClassName("password-section");
+
+		// ---------- Gruppo 2: nuova password + conferma ----------
+		PasswordField newPwdField = new PasswordField("Nuova password");
+		newPwdField.addClassName("password-field-labeled");
 		newPwdField.setWidthFull();
-		newPwdField.setPlaceholder("Inserisci la nuova password (min. 8 caratteri)");
-		newPwdField.setRequired(true);
+		newPwdField.setRequiredIndicatorVisible(true);
+		newPwdField.setValueChangeMode(ValueChangeMode.EAGER);
 
-		PasswordField confirmPwdField = new PasswordField("Conferma nuova password *");
+		PasswordStrengthMeter meter = new PasswordStrengthMeter(true);
+
+		PasswordField confirmPwdField = new PasswordField("Conferma nuova password");
+		confirmPwdField.addClassName("password-field-labeled");
 		confirmPwdField.setWidthFull();
-		confirmPwdField.setPlaceholder("Ripeti la nuova password");
-		confirmPwdField.setRequired(true);
+		confirmPwdField.setRequiredIndicatorVisible(true);
+		confirmPwdField.setValueChangeMode(ValueChangeMode.EAGER);
 
-		// Password requirements visual indicators
-		Div reqContainer = new Div();
-		reqContainer.addClassName("password-requirements");
+		Span matchStatus = new Span();
+		matchStatus.addClassName("password-match-status");
 
-		Span reqLength = new Span("Minimo 8 caratteri");
-		reqLength.addClassName("password-requirement");
+		Div newSection = new Div(sectionTitle("2. Scegli la nuova password"), newPwdField, meter, confirmPwdField, matchStatus);
+		newSection.addClassName("password-section");
+		newSection.addClassName("password-section-new");
 
-		Span reqLetter = new Span("Almeno una lettera");
-		reqLetter.addClassName("password-requirement");
-
-		Span reqNumber = new Span("Almeno un numero");
-		reqNumber.addClassName("password-requirement");
-
-		reqContainer.add(reqLength, reqLetter, reqNumber);
+		Runnable refreshMatch = () -> {
+			String np = newPwdField.getValue() != null ? newPwdField.getValue() : "";
+			String cp = confirmPwdField.getValue() != null ? confirmPwdField.getValue() : "";
+			matchStatus.removeClassNames("valid", "invalid");
+			confirmPwdField.setInvalid(false);
+			if (cp.isEmpty()) {
+				matchStatus.setText("");
+			} else if (np.equals(cp)) {
+				matchStatus.setText("✓ Le password coincidono");
+				matchStatus.addClassName("valid");
+			} else {
+				matchStatus.setText("✕ Le password non coincidono");
+				matchStatus.addClassName("invalid");
+				confirmPwdField.setInvalid(true);
+			}
+		};
 
 		newPwdField.addValueChangeListener(e -> {
-			String pwd = e.getValue() != null ? e.getValue() : "";
-			boolean hasLen = pwd.length() >= 8;
-			boolean hasLet = pwd.matches(".*[a-zA-Z].*");
-			boolean hasNum = pwd.matches(".*\\d.*");
-
-			updateRequirementSpan(reqLength, hasLen);
-			updateRequirementSpan(reqLetter, hasLet);
-			updateRequirementSpan(reqNumber, hasNum);
+			meter.update(e.getValue());
+			refreshMatch.run();
 		});
+		confirmPwdField.addValueChangeListener(e -> refreshMatch.run());
 
-		VerticalLayout form = new VerticalLayout(accountBox, currentPwdField, newPwdField, reqContainer, confirmPwdField);
-		form.setPadding(false);
-		form.setSpacing(true);
+		Div form = new Div(currentSection, newSection);
+		form.addClassName("password-form");
 		add(form);
 
-		// Footer
+		// ---------- Footer ----------
 		Button cancelBtn = new Button("Annulla", e -> close());
 		cancelBtn.addClassName("btn");
 		cancelBtn.addClassName("btn-secondary");
@@ -129,6 +121,7 @@ public class PasswordChangeDialog extends Dialog {
 
 			if (currPwd == null || currPwd.isBlank()) {
 				NotificationHelper.showError("Inserisci la password attuale");
+				currentPwdField.focus();
 				return;
 			}
 
@@ -140,8 +133,8 @@ public class PasswordChangeDialog extends Dialog {
 			}
 
 			// Verifica requisiti nuova password
-			if (newPwd == null || newPwd.length() < 8 || !newPwd.matches(".*[a-zA-Z].*") || !newPwd.matches(".*\\d.*")) {
-				NotificationHelper.showError("La nuova password non rispetta tutti i requisiti minimi");
+			if (!PasswordStrengthMeter.meetsAllRequirements(newPwd)) {
+				NotificationHelper.showError("La nuova password non rispetta tutti i requisiti indicati");
 				newPwdField.focus();
 				return;
 			}
@@ -167,21 +160,15 @@ public class PasswordChangeDialog extends Dialog {
 		saveBtn.addClassName("btn-primary");
 		saveBtn.addClickShortcut(Key.ENTER);
 
-		currentPwdField.addKeyDownListener(Key.ENTER, e -> saveBtn.click());
-		newPwdField.addKeyDownListener(Key.ENTER, e -> saveBtn.click());
-		confirmPwdField.addKeyDownListener(Key.ENTER, e -> saveBtn.click());
-
 		HorizontalLayout footer = new HorizontalLayout(cancelBtn, saveBtn);
 		footer.setWidthFull();
 		footer.setJustifyContentMode(FlexComponent.JustifyContentMode.END);
 		getFooter().add(footer);
 	}
 
-	private void updateRequirementSpan(Span span, boolean met) {
-		if (met) {
-			span.addClassName("met");
-		} else {
-			span.removeClassName("met");
-		}
+	private Span sectionTitle(String text) {
+		Span span = new Span(text);
+		span.addClassName("password-section-title");
+		return span;
 	}
 }

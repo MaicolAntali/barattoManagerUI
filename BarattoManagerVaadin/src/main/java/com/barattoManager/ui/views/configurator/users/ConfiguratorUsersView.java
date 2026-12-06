@@ -75,9 +75,7 @@ public class ConfiguratorUsersView extends VerticalLayout {
 			cell.addClassName("configurator-identity");
 			Span name = new Span(user.getUsername());
 			name.getStyle().set("font-weight", "600").set("display", "block").set("color", "var(--aura-text-title)");
-			Span email = new Span(user.getUsername().toLowerCase().replace(" ", ".") + "@barattomanager.it");
-			email.getStyle().set("color", "var(--aura-text-muted)").set("font-size", "12px");
-			cell.add(name, email);
+			cell.add(name);
 			return cell;
 		}).setHeader("Configuratore").setWidth("320px").setFlexGrow(1);
 
