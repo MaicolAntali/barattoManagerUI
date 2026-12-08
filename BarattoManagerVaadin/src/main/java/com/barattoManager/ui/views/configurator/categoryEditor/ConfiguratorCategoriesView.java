@@ -45,7 +45,7 @@ public class ConfiguratorCategoriesView extends VerticalLayout {
 	private final H3 selectedTitle = new H3("Nessuna categoria selezionata");
 	private final Grid<Field> fieldsGrid = new Grid<>(Field.class, false);
 	private final Button btnAddSubcat = new Button("+ Sottocategoria");
-	private final Button btnAddField = new Button("+ Campo Nativo");
+	private final Button btnAddField = new Button("+ Campo");
 	private final Div validIndicator = new Div();
 
 	private Category currentSelected = null;
@@ -267,8 +267,6 @@ public class ConfiguratorCategoriesView extends VerticalLayout {
 		save.addClassName("btn-primary");
 		save.addClickShortcut(Key.ENTER);
 
-		nameField.addKeyDownListener(Key.ENTER, e -> save.click());
-		descField.addKeyDownListener(Key.ENTER, e -> save.click());
 
 		Button cancel = new Button("Annulla", ev -> dialog.close());
 		cancel.addClassName("btn");
@@ -354,7 +352,6 @@ public class ConfiguratorCategoriesView extends VerticalLayout {
 		save.addClassName("btn-primary");
 		save.addClickShortcut(Key.ENTER);
 
-		nameField.addKeyDownListener(Key.ENTER, e -> save.click());
 
 		Button cancel = new Button("Annulla", ev -> dialog.close());
 		cancel.addClassName("btn");
@@ -371,7 +368,7 @@ public class ConfiguratorCategoriesView extends VerticalLayout {
 		}
 
 		Dialog dialog = new Dialog();
-		dialog.setHeaderTitle("Nuovo Campo Nativo per: " + currentSelected.getName());
+		dialog.setHeaderTitle("Nuovo Campo per: " + currentSelected.getName());
 		dialog.setWidth("480px");
 
 		TextField nameField = new TextField("Nome Campo *");
@@ -406,7 +403,6 @@ public class ConfiguratorCategoriesView extends VerticalLayout {
 		save.addClassName("btn-primary");
 		save.addClickShortcut(Key.ENTER);
 
-		nameField.addKeyDownListener(Key.ENTER, e -> save.click());
 
 		Button cancel = new Button("Annulla", ev -> dialog.close());
 		cancel.addClassName("btn");

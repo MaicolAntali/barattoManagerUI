@@ -102,7 +102,6 @@ public class ProfileEditDialog extends Dialog {
 		saveBtn.addClassName("btn-primary");
 		saveBtn.addClickShortcut(Key.ENTER);
 
-		fullNameField.addKeyDownListener(Key.ENTER, e -> saveBtn.click());
 
 		HorizontalLayout footer = new HorizontalLayout(cancelBtn, saveBtn);
 		footer.setWidthFull();

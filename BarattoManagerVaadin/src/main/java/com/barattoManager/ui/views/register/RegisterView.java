@@ -107,9 +107,6 @@ public class RegisterView extends VerticalLayout {
 		};
 
 		registerButton.addClickListener(e -> doRegister.run());
-		usernameField.addKeyDownListener(Key.ENTER, e -> doRegister.run());
-		passwordField.addKeyDownListener(Key.ENTER, e -> doRegister.run());
-		confirmPasswordField.addKeyDownListener(Key.ENTER, e -> doRegister.run());
 
 		Div footerLink = new Div();
 		footerLink.getStyle().set("margin-top", "20px").set("text-align", "center").set("font-size", "13px").set("color", "var(--aura-text-muted)");

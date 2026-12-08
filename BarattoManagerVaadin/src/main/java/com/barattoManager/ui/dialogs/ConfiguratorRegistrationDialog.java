@@ -112,10 +112,6 @@ public class ConfiguratorRegistrationDialog extends Dialog {
 		submitBtn.addClassName("btn-primary");
 		submitBtn.addClickShortcut(Key.ENTER);
 
-		fullNameField.addKeyDownListener(Key.ENTER, e -> submitBtn.click());
-		usernameField.addKeyDownListener(Key.ENTER, e -> submitBtn.click());
-		passwordField.addKeyDownListener(Key.ENTER, e -> submitBtn.click());
-		confirmPwdField.addKeyDownListener(Key.ENTER, e -> submitBtn.click());
 
 		HorizontalLayout footer = new HorizontalLayout(cancelBtn, submitBtn);
 		footer.setWidthFull();

@@ -347,7 +347,7 @@ public class MainLayout extends VerticalLayout implements RouterLayout, AfterNav
 		s1.getStyle().set("background", "var(--aura-surface-muted)").set("padding", "14px").set("border-radius", "8px").set("width", "100%");
 		H4 t1 = new H4("1. Come funziona il baratto?");
 		t1.getStyle().set("color", "var(--aura-primary)").set("margin", "0 0 4px 0");
-		Paragraph p1 = new Paragraph("Lo scambio è asincrono. Chi trova un oggetto interessante nel Catalogo sceglie uno dei propri articoli da offrire in cambio. Il luogo e l'orario d'incontro sono proposti automaticamente dal sistema; se non ti vanno bene puoi selezionarne un altro tra quelli disponibili. La controparte riceve una notifica e può Accettare o Riprogrammare l'incontro.");
+		Paragraph p1 = new Paragraph("Lo scambio è asincrono. Chi trova un oggetto interessante nel Catalogo sceglie uno dei propri articoli da offrire in cambio. Il luogo e l'orario d'incontro sono proposti automaticamente dal sistema; se non ti vanno bene puoi selezionarne un altro tra quelli disponibili. La controparte riceve una notifica e può Accettare o Rifiutare la proposta di scambio.");
 		p1.getStyle().set("margin", "0");
 		s1.add(t1, p1);
 

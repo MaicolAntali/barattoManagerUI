@@ -44,6 +44,11 @@ public class PasswordStrengthMeter extends Div {
 		add(header, track);
 
 		if (showChecklist) {
+			Span hint = new Span("Consigli per una password più sicura (non obbligatori):");
+			hint.addClassName("pwd-meter-title");
+			hint.getStyle().set("margin-top", "6px");
+			add(hint);
+
 			Div list = new Div();
 			list.addClassName("password-requirements");
 			addRequirement(list, "Minimo 8 caratteri", p -> p.length() >= 8);

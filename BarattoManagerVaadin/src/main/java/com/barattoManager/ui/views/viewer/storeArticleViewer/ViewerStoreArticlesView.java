@@ -48,6 +48,9 @@ public class ViewerStoreArticlesView extends VerticalLayout {
 	private final MeetManager meetManager;
 	private final Div catalogGrid;
 	private final TextField searchInput;
+	private final com.vaadin.flow.component.select.Select<CategoryOption> categoryFilter;
+
+	private record CategoryOption(Category category, String label, int depth) {}
 
 	public ViewerStoreArticlesView(ArticleManager articleManager,
 								   CategoryManager categoryManager,
@@ -75,24 +78,50 @@ public class ViewerStoreArticlesView extends VerticalLayout {
 
 		header.add(title, subtitle);
 
-		// Barra di Ricerca
+		// Barra di Ricerca e Filtro Categorie Gerarchico
 		Div searchCard = new Div();
 		searchCard.addClassName("aura-card");
-		searchCard.getStyle().set("padding", "16px").set("margin-bottom", "20px").set("display", "flex").set("gap", "12px");
+		searchCard.getStyle()
+				.set("padding", "16px")
+				.set("margin-bottom", "20px")
+				.set("display", "flex")
+				.set("align-items", "center")
+				.set("gap", "12px");
 
 		searchInput = new TextField();
 		searchInput.setPlaceholder("🔍 Cerca articolo o descrizione...");
 		searchInput.getStyle().set("flex", "1");
 		searchInput.addValueChangeListener(e -> refreshCatalog());
 
+		categoryFilter = new com.vaadin.flow.component.select.Select<>();
+		categoryFilter.setPlaceholder("Tutte le Categorie");
+		categoryFilter.getStyle().set("width", "260px");
+		List<CategoryOption> options = buildCategoryOptions();
+		categoryFilter.setItems(options);
+		categoryFilter.setItemLabelGenerator(CategoryOption::label);
+		categoryFilter.setRenderer(new com.vaadin.flow.data.renderer.ComponentRenderer<>(opt -> {
+			Span item = new Span(opt.label());
+			if (opt.depth() > 0) {
+				item.getStyle()
+						.set("padding-left", (opt.depth() * 18) + "px")
+						.set("color", "var(--aura-text-body)");
+			} else {
+				item.getStyle()
+						.set("font-weight", "600")
+						.set("color", "var(--aura-text-title)");
+			}
+			return item;
+		}));
+		categoryFilter.setValue(options.get(0));
+		categoryFilter.addValueChangeListener(e -> refreshCatalog());
+
 		Button searchBtn = new Button("Cerca");
 		searchBtn.addClassName("btn");
 		searchBtn.addClassName("btn-primary");
 		searchBtn.addClickListener(e -> refreshCatalog());
 		searchBtn.addClickShortcut(Key.ENTER);
-		searchInput.addKeyDownListener(Key.ENTER, e -> searchBtn.click());
 
-		searchCard.add(searchInput, searchBtn);
+		searchCard.add(searchInput, categoryFilter, searchBtn);
 
 		// Griglia dei Prodotti
 		catalogGrid = new Div();
@@ -103,17 +132,59 @@ public class ViewerStoreArticlesView extends VerticalLayout {
 		add(header, searchCard, catalogGrid);
 	}
 
+	private List<CategoryOption> buildCategoryOptions() {
+		List<CategoryOption> options = new java.util.ArrayList<>();
+		options.add(new CategoryOption(null, "Tutte le Categorie", 0));
+		List<Category> roots = categoryManager.getRootCategoryMap().values().stream()
+				.sorted(java.util.Comparator.comparing(Category::getName, String.CASE_INSENSITIVE_ORDER))
+				.toList();
+		for (Category root : roots) {
+			appendCategoryTree(root, 0, options);
+		}
+		return options;
+	}
+
+	private void appendCategoryTree(Category node, int depth, List<CategoryOption> out) {
+		out.add(new CategoryOption(node, node.getName(), depth));
+		List<Category> subs = node.getSubCategory().values().stream()
+				.sorted(java.util.Comparator.comparing(Category::getName, String.CASE_INSENSITIVE_ORDER))
+				.toList();
+		for (Category sub : subs) {
+			appendCategoryTree(sub, depth + 1, out);
+		}
+	}
+
+	private boolean containsCategoryUuid(Category node, String targetUuid) {
+		if (node.getUuid().equals(targetUuid)) {
+			return true;
+		}
+		for (Category sub : node.getSubCategory().values()) {
+			if (containsCategoryUuid(sub, targetUuid)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
 	private void refreshCatalog() {
 		catalogGrid.removeAll();
 
 		User current = UserSession.getCurrentUser();
 		String currentUsername = current != null ? current.getUsername() : "";
 		String query = searchInput != null && searchInput.getValue() != null ? searchInput.getValue().trim().toLowerCase() : "";
+		CategoryOption selectedOpt = categoryFilter != null ? categoryFilter.getValue() : null;
+		Category selectedCategory = selectedOpt != null ? selectedOpt.category() : null;
 
 		List<Article> storeArticles = articleManager.getArticleMap().values().stream()
 				.filter(a -> !a.getUserNameOwner().equalsIgnoreCase(currentUsername))
 				.filter(a -> a.getArticleState() == Article.State.OPEN_OFFER)
-				.filter(a -> query.isEmpty() || a.getArticleName().toLowerCase().contains(query))
+				.filter(a -> selectedCategory == null || containsCategoryUuid(selectedCategory, a.getCategoryUuid()))
+				.filter(a -> {
+					if (query.isEmpty()) return true;
+					if (a.getArticleName().toLowerCase().contains(query)) return true;
+					return a.getFieldValueMap() != null && a.getFieldValueMap().values().stream()
+							.anyMatch(v -> v != null && v.toLowerCase().contains(query));
+				})
 				.toList();
 
 		if (storeArticles.isEmpty()) {
@@ -183,8 +254,28 @@ public class ViewerStoreArticlesView extends VerticalLayout {
 		owner.getStyle().set("font-size", "12px").set("color", "var(--aura-text-muted)").set("margin-bottom", "8px");
 		owner.setText("Proprietario: @" + article.getUserNameOwner());
 
-		Paragraph desc = new Paragraph("Disponibile allo scambio civico nei punti d'incontro verificati.");
-		desc.getStyle().set("font-size", "12px").set("color", "var(--aura-text-body)").set("margin-bottom", "16px").set("flex", "1");
+		Div desc = new Div();
+		desc.getStyle().set("display", "flex").set("flex-direction", "column").set("gap", "6px").set("margin-bottom", "16px").set("flex", "1");
+		java.util.List<java.util.Map.Entry<com.barattoManager.services.category.field.Field, String>> details = article.getFieldValueMap() == null
+				? java.util.List.of()
+				: article.getFieldValueMap().entrySet().stream()
+				.filter(en -> en.getValue() != null && !en.getValue().isBlank())
+				.sorted(java.util.Comparator.comparing((java.util.Map.Entry<com.barattoManager.services.category.field.Field, String> en) -> !en.getKey().name().toLowerCase().contains("descri"))
+						.thenComparing(en -> en.getKey().name()))
+				.toList();
+		if (details.isEmpty()) {
+			Span none = new Span("Nessuna descrizione fornita.");
+			none.getStyle().set("font-size", "12px").set("color", "var(--aura-text-muted)");
+			desc.add(none);
+		}
+		for (var en : details) {
+			Div row = new Div();
+			row.getStyle().set("font-size", "12px").set("color", "var(--aura-text-body)").set("line-height", "1.45").set("white-space", "pre-wrap").set("overflow-wrap", "anywhere");
+			Span label = new Span(en.getKey().name() + ": ");
+			label.getStyle().set("font-weight", "700").set("color", "var(--aura-text-title)");
+			row.add(label, new Span(en.getValue()));
+			desc.add(row);
+		}
 
 		Button tradeBtn = new Button("Proponi Scambio ⇄");
 		tradeBtn.addClassName("btn");

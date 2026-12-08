@@ -78,8 +78,6 @@ public class ConfiguratorRegisterView extends VerticalLayout {
 		};
 
 		registerButton.addClickListener(e -> doRegister.run());
-		usernameField.addKeyDownListener(Key.ENTER, e -> doRegister.run());
-		passwordField.addKeyDownListener(Key.ENTER, e -> doRegister.run());
 
 		Button backButton = new Button("← Torna al Pannello");
 		backButton.addClassName("aura-btn-secondary");

@@ -239,6 +239,49 @@ public class Trade {
 	}
 
 	/**
+	 * Method used to reject a trade proposal, reopening both articles and freeing the meet slot
+	 */
+	public void rejectTrade() {
+		cancelWithReason("Trade Rifiutato", "La proposta di scambio è stata rifiutata.");
+	}
+
+	/**
+	 * Method used by the proposer to cancel a pending trade proposal, reopening both articles and freeing the meet slot
+	 */
+	public void cancelTrade() {
+		cancelWithReason("Trade Annullato", "La proposta di scambio è stata annullata dal proponente.");
+	}
+
+	private void cancelWithReason(String title, String description) {
+		this.tradeStatus = TradeStatus.CANCELLED;
+		getAnswer().setWaitingUserAnswer(null);
+
+		history.add(new History(title, description));
+
+		var articleManager = ArticleManagerFactory.getManager();
+		if (articleManager != null) {
+			for (String articleUuid : new String[]{articleOneUuid, articleTwoUuid}) {
+				articleManager.getArticleById(articleUuid).ifPresent(article -> {
+					if (article.getArticleState() != com.barattoManager.services.article.Article.State.OPEN_OFFER) {
+						try {
+							articleManager.changeArticleState(articleUuid, com.barattoManager.services.article.Article.State.OPEN_OFFER);
+						} catch (com.barattoManager.exception.InvalidArgumentException e) {
+							throw new RuntimeException(e);
+						}
+					}
+				});
+			}
+		}
+
+		var meetManager = com.barattoManager.services.meet.MeetManagerFactory.getManager();
+		if (meetManager != null && meetUuid != null && !meetUuid.isBlank()) {
+			meetManager.unBookMeet(meetUuid);
+		}
+
+		TradeManagerFactory.getManager().saveData();
+	}
+
+	/**
 	 * Method used to set both articles of the trade as {@link com.barattoManager.services.article.Article.State#CLOSE_OFFER}
 	 */
 	public void markArticlesAsClosed() {

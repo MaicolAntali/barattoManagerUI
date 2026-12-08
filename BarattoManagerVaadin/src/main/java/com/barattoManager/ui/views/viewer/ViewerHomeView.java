@@ -131,7 +131,8 @@ public class ViewerHomeView extends VerticalLayout {
 		Button newArtBtn = new Button("+ Pubblica Nuovo Articolo");
 		newArtBtn.addClassName("btn");
 		newArtBtn.addClassName("btn-primary");
-		newArtBtn.addClickListener(e -> UI.getCurrent().navigate(ViewerYourArticlesView.class));
+		newArtBtn.addClickListener(e -> UI.getCurrent().navigate("viewer/your-articles",
+				com.vaadin.flow.router.QueryParameters.simple(java.util.Map.of("new", "1"))));
 
 		welcomeBanner.add(bannerLeft, newArtBtn);
 
@@ -195,8 +196,7 @@ public class ViewerHomeView extends VerticalLayout {
 			item1 = createActivityItem("icons/3d/32px/icon_3d_scambi.png",
 					"Nessuna proposta di scambio al momento", "Nessuna", "info");
 		}
-		Div item2 = createActivityItem("icons/3d/32px/icon_3d_incontri.png", "Luoghi pubblici di scambio presidiati e verificati", "Attivo", "available");
-		activityList.add(item1, item2);
+		activityList.add(item1);
 
 		activityCard.add(activityTitle, activityList);
 

@@ -40,13 +40,25 @@ import java.util.Map;
  */
 @PageTitle("I Miei Articoli - Baratto Manager")
 @Route(value = "viewer/your-articles", layout = MainLayout.class)
-public class ViewerYourArticlesView extends VerticalLayout {
+public class ViewerYourArticlesView extends VerticalLayout implements com.vaadin.flow.router.AfterNavigationObserver {
 
 	private final ArticleManager articleManager;
 	private final CategoryManager categoryManager;
 	private final Grid<Article> grid = new Grid<>(Article.class, false);
 	private final TextField searchInput = new TextField();
-	private final Select<String> categorySelect = new Select<>();
+	private final Select<CategoryFilterOption> categorySelect = new Select<>();
+
+	private record CategoryFilterOption(Category category, String label, int depth) {}
+
+	private static final String[] ARTICLE_CONDITIONS = {
+			"Nuovo / Sigillato",
+			"Nuovo con etichetta",
+			"Pari al nuovo",
+			"Ottime condizioni",
+			"Usato in buone condizioni",
+			"Usato con segni d'uso",
+			"Da riparare / Per ricambi"
+	};
 
 	public ViewerYourArticlesView(ArticleManager articleManager, CategoryManager categoryManager) {
 		this.articleManager = articleManager;
@@ -89,14 +101,24 @@ public class ViewerYourArticlesView extends VerticalLayout {
 		searchInput.addValueChangeListener(e -> refreshGrid());
 
 		categorySelect.setPlaceholder("Tutte le Categorie");
-		categorySelect.getStyle().set("width", "220px");
-		List<String> catOptions = new ArrayList<>();
-		catOptions.add("Tutte le Categorie");
-		for (Category cat : categoryManager.getRootCategoryMap().values()) {
-			catOptions.add(cat.getName());
-		}
+		categorySelect.getStyle().set("width", "260px");
+		List<CategoryFilterOption> catOptions = buildCategoryFilterOptions();
 		categorySelect.setItems(catOptions);
-		categorySelect.setValue("Tutte le Categorie");
+		categorySelect.setItemLabelGenerator(CategoryFilterOption::label);
+		categorySelect.setRenderer(new com.vaadin.flow.data.renderer.ComponentRenderer<>(opt -> {
+			Span item = new Span(opt.label());
+			if (opt.depth() > 0) {
+				item.getStyle()
+						.set("padding-left", (opt.depth() * 18) + "px")
+						.set("color", "var(--aura-text-body)");
+			} else {
+				item.getStyle()
+						.set("font-weight", "600")
+						.set("color", "var(--aura-text-title)");
+			}
+			return item;
+		}));
+		categorySelect.setValue(catOptions.get(0));
 		categorySelect.addValueChangeListener(e -> refreshGrid());
 
 		filterCard.add(searchInput, categorySelect);
@@ -141,7 +163,7 @@ public class ViewerYourArticlesView extends VerticalLayout {
 			}
 			cell.getStyle().set("font-size", "13px").set("color", "var(--aura-text-body)");
 			return cell;
-		}).setHeader("Campi Nativi").setWidth("340px").setFlexGrow(1);
+		}).setHeader("Campi").setWidth("340px").setFlexGrow(1);
 
 		// Colonna 3: Badge Stato
 		grid.addComponentColumn(article -> {
@@ -184,18 +206,10 @@ public class ViewerYourArticlesView extends VerticalLayout {
 				delBtn.addClassName("btn");
 				delBtn.addClassName("btn-danger-outline");
 				delBtn.getStyle().set("padding", "4px 8px").set("font-size", "12px");
-				delBtn.addClickListener(e -> {
-					try {
-						articleManager.changeArticleState(article.getUuid(), Article.State.CANCELLED_OFFER);
-						refreshGrid();
-						NotificationHelper.showSuccess("Articolo cancellato con successo");
-					} catch (Exception ex) {
-						NotificationHelper.showError(ex.getMessage());
-					}
-				});
+				delBtn.addClickListener(e -> openConfirmDeleteDialog(article));
 				actions.add(delBtn);
 			} else {
-				Span locked = new Span("In Trattativa (Bloccato)");
+				Span locked = new Span("—");
 				locked.getStyle().set("font-size", "12px").set("color", "var(--aura-text-muted)");
 				actions.add(locked);
 			}
@@ -208,23 +222,110 @@ public class ViewerYourArticlesView extends VerticalLayout {
 		add(header, filterCard, tableCard);
 	}
 
+	@Override
+	public void afterNavigation(com.vaadin.flow.router.AfterNavigationEvent event) {
+		if (event.getLocation().getQueryParameters().getParameters().containsKey("new")) {
+			openNewArticleModal();
+		}
+	}
+
 	private void refreshGrid() {
 		User current = UserSession.getCurrentUser();
 		String username = current != null ? current.getUsername() : "";
 		String query = searchInput.getValue() != null ? searchInput.getValue().trim().toLowerCase() : "";
-		String selectedCat = categorySelect.getValue();
+		CategoryFilterOption selectedOpt = categorySelect.getValue();
+		Category selectedCat = selectedOpt != null ? selectedOpt.category() : null;
 
 		List<Article> myArticles = articleManager.getArticleMap().values().stream()
 				.filter(a -> a.getUserNameOwner().equalsIgnoreCase(username))
 				.filter(a -> query.isEmpty() || a.getArticleName().toLowerCase().contains(query))
-				.filter(a -> {
-					if (selectedCat == null || selectedCat.equals("Tutte le Categorie")) return true;
-					return categoryManager.getCategoryByUuid(a.getCategoryUuid())
-							.map(c -> c.getName().equalsIgnoreCase(selectedCat)).orElse(false);
-				})
+				.filter(a -> selectedCat == null || containsCategoryUuid(selectedCat, a.getCategoryUuid()))
 				.toList();
 
 		grid.setItems(myArticles);
+	}
+
+	private List<CategoryFilterOption> buildCategoryFilterOptions() {
+		List<CategoryFilterOption> options = new ArrayList<>();
+		options.add(new CategoryFilterOption(null, "Tutte le Categorie", 0));
+		List<Category> roots = categoryManager.getRootCategoryMap().values().stream()
+				.sorted(java.util.Comparator.comparing(Category::getName, String.CASE_INSENSITIVE_ORDER))
+				.toList();
+		for (Category root : roots) {
+			appendFilterTree(root, 0, options);
+		}
+		return options;
+	}
+
+	private void appendFilterTree(Category node, int depth, List<CategoryFilterOption> out) {
+		out.add(new CategoryFilterOption(node, node.getName(), depth));
+		List<Category> subs = node.getSubCategory().values().stream()
+				.sorted(java.util.Comparator.comparing(Category::getName, String.CASE_INSENSITIVE_ORDER))
+				.toList();
+		for (Category sub : subs) {
+			appendFilterTree(sub, depth + 1, out);
+		}
+	}
+
+	private boolean containsCategoryUuid(Category node, String targetUuid) {
+		if (node.getUuid().equals(targetUuid)) {
+			return true;
+		}
+		for (Category sub : node.getSubCategory().values()) {
+			if (containsCategoryUuid(sub, targetUuid)) {
+				return true;
+			}
+		}
+		return false;
+	}
+
+	private void collectSubCategories(Category parent, String pathPrefix, List<Category> out, java.util.Map<String, String> labels) {
+		for (Category sub : parent.getSubCategory().values()) {
+			String fullLabel = pathPrefix + " › " + sub.getName();
+			out.add(sub);
+			labels.put(sub.getUuid(), fullLabel);
+			collectSubCategories(sub, fullLabel, out, labels);
+		}
+	}
+
+	private void openConfirmDeleteDialog(Article article) {
+		Dialog confirm = new Dialog();
+		confirm.setModal(true);
+		confirm.setCloseOnOutsideClick(true);
+		confirm.setCloseOnEsc(true);
+		confirm.setWidth("420px");
+		confirm.setHeaderTitle("Conferma eliminazione articolo");
+
+		Paragraph text = new Paragraph("Vuoi davvero eliminare l'articolo \"" + article.getArticleName() + "\"? Non sarà più visibile nel catalogo né scambiabile.");
+		text.getStyle()
+				.set("font-size", "13px")
+				.set("color", "var(--aura-text-body)")
+				.set("line-height", "1.5")
+				.set("margin", "4px 0 8px 0");
+		confirm.add(text);
+
+		Button cancelBtn = new Button("Annulla", e -> confirm.close());
+		cancelBtn.addClassName("btn");
+		cancelBtn.addClassName("btn-secondary");
+
+		Button confirmBtn = new Button("✕ Sì, Elimina", e -> {
+			confirm.close();
+			try {
+				articleManager.changeArticleState(article.getUuid(), Article.State.CANCELLED_OFFER);
+				refreshGrid();
+				NotificationHelper.showSuccess("Articolo cancellato con successo");
+			} catch (Exception ex) {
+				NotificationHelper.showError(ex.getMessage());
+			}
+		});
+		confirmBtn.addClassName("btn");
+		confirmBtn.addClassName("btn-danger");
+
+		HorizontalLayout footer = new HorizontalLayout(cancelBtn, confirmBtn);
+		footer.setWidthFull();
+		footer.setJustifyContentMode(FlexComponent.JustifyContentMode.END);
+		confirm.getFooter().add(footer);
+		confirm.open();
 	}
 
 	private void openNewArticleModal() {
@@ -237,39 +338,74 @@ public class ViewerYourArticlesView extends VerticalLayout {
 		Paragraph mSub = new Paragraph("I campi con * sono obbligatori");
 		mSub.getStyle().set("font-size", "12px").set("color", "var(--aura-text-muted)").set("margin-bottom", "16px");
 
-		ComboBox<Category> categoryComboBox = new ComboBox<>("Categoria Articolo *");
+		ComboBox<Category> categoryComboBox = new ComboBox<>("Sottocategoria Articolo *");
 		categoryComboBox.setWidthFull();
-		categoryComboBox.setItemLabelGenerator(Category::getName);
 
-		List<Category> allCategories = new ArrayList<>();
+		List<Category> subCategories = new ArrayList<>();
+		java.util.Map<String, String> categoryLabels = new java.util.HashMap<>();
 		for (Category root : categoryManager.getRootCategoryMap().values()) {
-			allCategories.add(root);
-			allCategories.addAll(root.getSubCategory().values());
+			collectSubCategories(root, root.getName(), subCategories, categoryLabels);
 		}
-		categoryComboBox.setItems(allCategories);
+		subCategories.sort(java.util.Comparator.comparing(c -> categoryLabels.getOrDefault(c.getUuid(), c.getName()), String.CASE_INSENSITIVE_ORDER));
+		categoryComboBox.setItemLabelGenerator(c -> categoryLabels.getOrDefault(c.getUuid(), c.getName()));
+		categoryComboBox.setItems(subCategories);
+		categoryComboBox.setPlaceholder(subCategories.isEmpty()
+				? "Nessuna sottocategoria disponibile"
+				: "Seleziona una sottocategoria...");
 
 		TextField titleInput = new TextField("Nome / Titolo Articolo *");
 		titleInput.setWidthFull();
 		titleInput.setPlaceholder("es. Monopattino Xiaomi, Chitarra acustica...");
 
-		TextArea descInput = new TextArea("Descrizione e Condizioni *");
-		descInput.setWidthFull();
-		descInput.setPlaceholder("Descrivi accessori inclusi, stato d'usura...");
+		// Campi nativi della categoria scelta: generati dinamicamente
+		Div dynamicFields = new Div();
+		dynamicFields.getStyle().set("display", "flex").set("flex-direction", "column").set("gap", "12px").set("width", "100%");
+		java.util.Map<Field, com.vaadin.flow.component.HasValue<?, String>> fieldInputs = new java.util.LinkedHashMap<>();
 
-		Select<String> conditionSelect = new Select<>();
-		conditionSelect.setLabel("Stato d'uso (Campo Nativo) *");
-		conditionSelect.setWidthFull();
-		conditionSelect.setItems(
-				"Nuovo / Sigillato",
-				"Nuovo con etichetta",
-				"Pari al nuovo",
-				"Ottime condizioni",
-				"Usato in buone condizioni",
-				"Usato con segni d'uso",
-				"Da riparare / Per ricambi");
-		conditionSelect.setValue("Pari al nuovo");
+		Runnable rebuildFields = () -> {
+			dynamicFields.removeAll();
+			fieldInputs.clear();
+			Category selected = categoryComboBox.getValue();
+			if (selected == null) {
+				Span hint = new Span(subCategories.isEmpty()
+						? "Nessuna sottocategoria presente: chiedi al configuratore di crearne una prima di pubblicare."
+						: "Scegli una sottocategoria per vedere i campi da compilare.");
+				hint.getStyle().set("font-size", "12px").set("color", "var(--aura-text-muted)");
+				dynamicFields.add(hint);
+				return;
+			}
+			List<Field> sortedFields = selected.getCategoryFields().values().stream()
+					.sorted(java.util.Comparator.comparing((Field f) -> !f.required()).thenComparing(Field::name))
+					.toList();
+			for (Field f : sortedFields) {
+				String label = f.name() + (f.required() ? " *" : "");
+				String lname = f.name().toLowerCase();
+				if (lname.contains("stato")) {
+					Select<String> sel = new Select<>();
+					sel.setLabel(label);
+					sel.setWidthFull();
+					sel.setItems(ARTICLE_CONDITIONS);
+					sel.setValue("Pari al nuovo");
+					dynamicFields.add(sel);
+					fieldInputs.put(f, sel);
+				} else if (lname.contains("descri")) {
+					TextArea area = new TextArea(label);
+					area.setWidthFull();
+					area.setPlaceholder("Descrivi accessori inclusi, stato d'usura...");
+					dynamicFields.add(area);
+					fieldInputs.put(f, area);
+				} else {
+					TextField tf = new TextField(label);
+					tf.setWidthFull();
+					dynamicFields.add(tf);
+					fieldInputs.put(f, tf);
+				}
+			}
+		};
+		categoryComboBox.addValueChangeListener(e -> rebuildFields.run());
+		rebuildFields.run();
 
-		VerticalLayout form = new VerticalLayout(mTitle, mSub, categoryComboBox, titleInput, descInput, conditionSelect);
+		VerticalLayout form = new VerticalLayout(mTitle, mSub, categoryComboBox, titleInput, dynamicFields);
 		form.setPadding(false);
 		form.setSpacing(true);
 		modal.add(form);
@@ -291,17 +427,18 @@ public class ViewerYourArticlesView extends VerticalLayout {
 			ArrayList<Field> fieldsList = new ArrayList<>();
 			ArrayList<String> valuesList = new ArrayList<>();
 
-			for (Field f : cat.getCategoryFields().values()) {
-				fieldsList.add(f);
-				if (f.name().toLowerCase().contains("stato")) {
-					valuesList.add(conditionSelect.getValue());
-				} else {
-					valuesList.add(descInput.getValue() != null ? descInput.getValue() : "");
+			for (var entry : fieldInputs.entrySet()) {
+				String value = entry.getValue().getValue();
+				if (entry.getKey().required() && (value == null || value.isBlank())) {
+					NotificationHelper.showError("Compila il campo obbligatorio: " + entry.getKey().name());
+					return;
 				}
+				fieldsList.add(entry.getKey());
+				valuesList.add(value != null ? value.trim() : "");
 			}
 
 			try {
-				articleManager.addNewArticle(name, current.getUsername(), cat.getUuid(), fieldsList, valuesList);
+				articleManager.addNewArticle(name.trim(), current.getUsername(), cat.getUuid(), fieldsList, valuesList);
 				refreshGrid();
 				modal.close();
 				NotificationHelper.showSuccess("Articolo pubblicato con successo!");
@@ -312,8 +449,6 @@ public class ViewerYourArticlesView extends VerticalLayout {
 		publishBtn.addClassName("btn");
 		publishBtn.addClassName("btn-primary");
 		publishBtn.addClickShortcut(Key.ENTER);
-
-		titleInput.addKeyDownListener(Key.ENTER, e -> publishBtn.click());
 
 		modal.getFooter().add(cancelBtn, publishBtn);
 		modal.open();

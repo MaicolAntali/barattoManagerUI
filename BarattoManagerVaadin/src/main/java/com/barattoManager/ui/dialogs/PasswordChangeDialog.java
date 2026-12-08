@@ -132,9 +132,9 @@ public class PasswordChangeDialog extends Dialog {
 				return;
 			}
 
-			// Verifica requisiti nuova password
-			if (!PasswordStrengthMeter.meetsAllRequirements(newPwd)) {
-				NotificationHelper.showError("La nuova password non rispetta tutti i requisiti indicati");
+			// I requisiti mostrati sono solo consigliati: basta una password non vuota
+			if (newPwd == null || newPwd.isBlank()) {
+				NotificationHelper.showError("Inserisci la nuova password");
 				newPwdField.focus();
 				return;
 			}

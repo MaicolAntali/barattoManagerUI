@@ -267,8 +267,6 @@ public class ConfiguratorMeetsView extends VerticalLayout {
 		saveBtn.addClassName("btn-primary");
 		saveBtn.addClickShortcut(Key.ENTER);
 
-		cityField.addKeyDownListener(Key.ENTER, e -> saveBtn.click());
-		squareField.addKeyDownListener(Key.ENTER, e -> saveBtn.click());
 
 		HorizontalLayout footer = new HorizontalLayout(cancelBtn, saveBtn);
 		footer.setWidthFull();

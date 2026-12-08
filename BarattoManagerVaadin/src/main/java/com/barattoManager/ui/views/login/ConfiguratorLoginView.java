@@ -116,8 +116,6 @@ public class ConfiguratorLoginView extends VerticalLayout {
 		};
 
 		loginButton.addClickListener(e -> doAdminLogin.run());
-		usernameField.addKeyDownListener(Key.ENTER, e -> doAdminLogin.run());
-		passwordField.addKeyDownListener(Key.ENTER, e -> doAdminLogin.run());
 
 		Button backButton = new Button("← Torna all'accesso Fruitore");
 		backButton.addClassName("btn");

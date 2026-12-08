@@ -28,7 +28,14 @@ class MeetManagerTest {
 	private static MeetManager meetManagerInstance;
 
 	@BeforeAll
-	static void setUp() {
+	static void setUp() throws java.io.IOException {
+		// Le date dei meet dipendono da "oggi": le riallineo al prossimo lunedi' cosi' il test non scade mai.
+		java.nio.file.Path meetsFile = java.nio.file.Path.of("test/json/meets.json");
+		String nextMonday = java.time.LocalDate.now().with(java.time.temporal.TemporalAdjusters.next(DayOfWeek.MONDAY)).toString();
+		String content = java.nio.file.Files.readString(meetsFile)
+				.replaceAll("\"date_of_meet\"\\s*:\\s*\"[0-9-]+\"", "\"date_of_meet\": \"" + nextMonday + "\"");
+		java.nio.file.Files.writeString(meetsFile, content);
+
 		meetManagerInstance = new MeetManager(
 				new JsonHandler<String, Meet>(
 						"test/json/meets.json",

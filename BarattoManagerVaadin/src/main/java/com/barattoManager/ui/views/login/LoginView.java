@@ -109,8 +109,6 @@ public class LoginView extends VerticalLayout {
 		};
 
 		loginButton.addClickListener(e -> doLogin.run());
-		usernameField.addKeyDownListener(Key.ENTER, e -> doLogin.run());
-		passwordField.addKeyDownListener(Key.ENTER, e -> doLogin.run());
 
 		Button adminLoginButton = new Button("Vai all'accesso Configuratore →");
 		adminLoginButton.addClassName("btn");
