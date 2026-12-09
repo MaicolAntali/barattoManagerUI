@@ -82,10 +82,25 @@ public class CategoryManager {
 	 * @throws NullObjectException      Is thrown if it cannot find the category in which to add the fields
 	 */
 	public void addNewSubCategory(ArrayList<String> pathOfSubcategory, String subCategoryName, String subCategoryDescription) throws AlreadyExistException, InvalidArgumentException, NullObjectException {
+		addNewSubCategory(pathOfSubcategory, subCategoryName, subCategoryDescription, null);
+	}
+
+	/**
+	 * Method used to add a new subcategory with an optional emoji
+	 *
+	 * @param pathOfSubcategory      {@link ArrayList} that contains the path where to add the sub-category
+	 * @param subCategoryName        Name of the new category
+	 * @param subCategoryDescription Description of new category
+	 * @param emoji                  Optional emoji representing the subcategory
+	 * @throws AlreadyExistException    Is thrown if the category that are trying to add already exist
+	 * @throws InvalidArgumentException Is thrown if the name is an empty string
+	 * @throws NullObjectException      Is thrown if it cannot find the category in which to add the fields
+	 */
+	public void addNewSubCategory(ArrayList<String> pathOfSubcategory, String subCategoryName, String subCategoryDescription, String emoji) throws AlreadyExistException, InvalidArgumentException, NullObjectException {
 		nameDescriptionChecker(subCategoryName, subCategoryDescription, ERROR_NAME_OR_DESCRIPTION_ARE_INVALID);
 
 		Optional<Category> fatherCategory = getCategoryFromPath(pathOfSubcategory);
-		var                newSubCategory = new Category(subCategoryName.trim(), subCategoryDescription);
+		var                newSubCategory = new Category(subCategoryName.trim(), subCategoryDescription, emoji);
 
 		if (fatherCategory.isEmpty())
 			throw new NullObjectException(ERROR_NO_CATEGORY_HAS_BEEN_SELECTED);

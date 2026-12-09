@@ -1,6 +1,8 @@
 package com.barattoManager.services.category;
 
 import com.barattoManager.services.category.field.Field;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.HashMap;
@@ -26,6 +28,9 @@ public class Category {
 	private final String name;
 	@JsonProperty("description")
 	private final String description;
+	@JsonProperty("emoji")
+	@JsonInclude(JsonInclude.Include.NON_NULL)
+	private final String emoji;
 	@JsonProperty("sub_categories")
 	private final HashMap<String, Category> subCategory;
 	@JsonProperty("fields")
@@ -39,12 +44,24 @@ public class Category {
 	 * @param description Description of the category
 	 */
 	public Category(String name, String description) {
+		this(name, description, null);
+	}
+
+	/**
+	 * Constructor of the class with optional emoji
+	 *
+	 * @param name        Name of the category
+	 * @param description Description of the category
+	 * @param emoji       Optional emoji representing the category
+	 */
+	public Category(String name, String description, String emoji) {
 		assert !name.isBlank() : PRE_CONDITION_CATEGORY_NAME_IS_BLANK;
 		assert !description.isBlank() : PRE_CONDITION_CATEGORY_DESCRIPTION_IS_BLANK;
 
 		this.uuid = UUID.randomUUID().toString();
 		this.name = name;
 		this.description = description;
+		this.emoji = (emoji != null && !emoji.isBlank()) ? emoji.trim() : null;
 		this.subCategory = new HashMap<>();
 		this.categoryFields = new HashMap<>();
 	}
@@ -55,13 +72,16 @@ public class Category {
 	 * @param uuid           Uuid of the category
 	 * @param name           Name of the category
 	 * @param description    Description of the category
+	 * @param emoji          Optional emoji of the category
 	 * @param subCategory    {@link HashMap} that contains each sub-category
 	 * @param categoryFields {@link HashMap} that contains the fields of teh category
 	 */
+	@JsonCreator
 	public Category(
 			@JsonProperty("uuid") String uuid,
 			@JsonProperty("name") String name,
 			@JsonProperty("description") String description,
+			@JsonProperty("emoji") String emoji,
 			@JsonProperty("sub_categories") HashMap<String, Category> subCategory,
 			@JsonProperty("fields") HashMap<String, Field> categoryFields
 	) {
@@ -71,6 +91,7 @@ public class Category {
 		this.uuid = uuid;
 		this.name = name;
 		this.description = description;
+		this.emoji = (emoji != null && !emoji.isBlank()) ? emoji.trim() : null;
 		this.subCategory = subCategory;
 		this.categoryFields = categoryFields;
 
@@ -139,6 +160,15 @@ public class Category {
 	 */
 	public String getDescription() {
 		return description;
+	}
+
+	/**
+	 * Method used to get the optional emoji of the category
+	 *
+	 * @return Emoji of the category, or null if not set
+	 */
+	public String getEmoji() {
+		return emoji;
 	}
 
 	/**

@@ -115,7 +115,10 @@ public class ConfiguratorCategoriesView extends VerticalLayout {
 					.set("width", "100%")
 					.set("box-sizing", "border-box");
 
-			Span name = new Span(cat.getName());
+			String displayName = (cat.getEmoji() != null && !cat.getEmoji().isBlank())
+					? cat.getEmoji() + " " + cat.getName()
+					: cat.getName();
+			Span name = new Span(displayName);
 			name.getStyle().set("font-weight", "500").set("color", "var(--aura-text-title)");
 
 			Button addSubBtn = new Button("+ Sottocategoria");
@@ -215,7 +218,10 @@ public class ConfiguratorCategoriesView extends VerticalLayout {
 
 	private void updateSelectedCategory() {
 		if (currentSelected != null) {
-			selectedTitle.setText("Categoria selezionata: " + currentSelected.getName());
+			String displayName = (currentSelected.getEmoji() != null && !currentSelected.getEmoji().isBlank())
+					? currentSelected.getEmoji() + " " + currentSelected.getName()
+					: currentSelected.getName();
+			selectedTitle.setText("Categoria selezionata: " + displayName);
 			btnAddSubcat.setEnabled(true);
 			btnAddField.setEnabled(true);
 			validIndicator.setText("✓ Categoria valida selezionata: azioni di inserimento abilitate.");
@@ -321,13 +327,44 @@ public class ConfiguratorCategoriesView extends VerticalLayout {
 		nameField.setWidthFull();
 		nameField.setPlaceholder("es. Strumenti a corda");
 
+		TextField emojiField = new TextField("Emoji (opzionale)");
+		emojiField.setWidthFull();
+		emojiField.setPlaceholder("es. 🎸, 💻, 📚...");
+		emojiField.setMaxLength(8);
+		emojiField.setHelperText("Verrà mostrata nelle card del catalogo. Puoi scriverne una o sceglierla qui sotto.");
+
+		Div emojiPicker = new Div();
+		emojiPicker.getStyle()
+				.set("display", "flex")
+				.set("flex-wrap", "wrap")
+				.set("gap", "6px")
+				.set("width", "100%");
+		String[] quickEmojis = {
+				"💻", "📱", "📷", "🎧", "📚", "📖", "🚲", "🏋️", "⚽", "🎸",
+				"💿", "✏️", "🔌", "🎲", "🏠", "👕", "🎨", "☕", "🎒", "📦"
+		};
+		for (String em : quickEmojis) {
+			Button emBtn = new Button(em, e -> emojiField.setValue(em));
+			emBtn.getStyle()
+					.set("min-width", "34px")
+					.set("width", "34px")
+					.set("height", "34px")
+					.set("padding", "0")
+					.set("font-size", "17px")
+					.set("border-radius", "8px")
+					.set("border", "1px solid var(--aura-border)")
+					.set("background", "var(--aura-bg-subtle)")
+					.set("cursor", "pointer");
+			emojiPicker.add(emBtn);
+		}
+
 		TextArea descField = new TextArea("Descrizione");
 		descField.setWidthFull();
 		descField.setPlaceholder("Specifica il contenuto e l'ambito della sottocategoria");
 		descField.setMaxLength(240);
 		descField.setHelperText("Massimo 240 caratteri.");
 
-		VerticalLayout form = new VerticalLayout(subtitle, nameField, descField);
+		VerticalLayout form = new VerticalLayout(subtitle, nameField, emojiField, emojiPicker, descField);
 		form.setPadding(false);
 		form.setSpacing(true);
 		dialog.add(form);
@@ -340,7 +377,13 @@ public class ConfiguratorCategoriesView extends VerticalLayout {
 			}
 			try {
 				List<String> path = getCategoryPath(parent);
-				categoryManager.addNewSubCategory(new ArrayList<>(path), name.trim(), descField.getValue() != null ? descField.getValue().trim() : "");
+				String emoji = emojiField.getValue() != null ? emojiField.getValue().trim() : "";
+				categoryManager.addNewSubCategory(
+						new ArrayList<>(path),
+						name.trim(),
+						descField.getValue() != null ? descField.getValue().trim() : "",
+						emoji
+				);
 				refreshTree();
 				dialog.close();
 				NotificationHelper.showSuccess("Sottocategoria '" + name.trim() + "' aggiunta con successo!");

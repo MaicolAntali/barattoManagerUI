@@ -1,1 +1,379 @@
-{"51a660db-baa7-4582-96c2-e4c1ac584949":{"uuid":"51a660db-baa7-4582-96c2-e4c1ac584949","name":"Cartoleria","description":"articoli per la scuola","sub_categories":{"45c31b71-da63-4b49-9430-1146d04e7969":{"uuid":"45c31b71-da63-4b49-9430-1146d04e7969","name":"penne","description":"cancellabili","sub_categories":{},"fields":{"stato di conservazione":{"name":"Stato di conservazione","required":true},"a":{"name":"a","required":true},"descrizione":{"name":"Descrizione","required":true}}}},"fields":{"descrizione":{"name":"Descrizione","required":true},"stato di conservazione":{"name":"Stato di conservazione","required":true}}},"78c93f65-77b6-4b3e-b81c-b59fcca90bf6":{"uuid":"78c93f65-77b6-4b3e-b81c-b59fcca90bf6","name":"Elettronica","description":"prodotti tec.      ","sub_categories":{"964120d7-0868-460c-8163-1f86dc8fd741":{"uuid":"964120d7-0868-460c-8163-1f86dc8fd741","name":"Computer","description":"PC","sub_categories":{},"fields":{"marca":{"name":"Marca","required":true},"descrizione":{"name":"Descrizione","required":true},"stato di conservazione":{"name":"Stato di conservazione","required":true},"colore":{"name":"Colore","required":false},"modello":{"name":"Modello","required":true}}}},"fields":{"descrizione":{"name":"Descrizione","required":true},"stato di conservazione":{"name":"Stato di conservazione","required":true}}},"b2c88fb6-3727-487f-8751-bfa3b1325488":{"uuid":"b2c88fb6-3727-487f-8751-bfa3b1325488","name":"Libri","description":"libri e riviste","sub_categories":{},"fields":{"descrizione":{"name":"Descrizione","required":true},"stato di conservazione":{"name":"Stato di conservazione","required":true}}}}
+{
+  "af4ef7c3-f4e6-57d2-86f7-52f06f830f6a": {
+    "uuid": "af4ef7c3-f4e6-57d2-86f7-52f06f830f6a",
+    "name": "Elettronica",
+    "description": "Dispositivi elettronici, informatica e fotografia",
+    "sub_categories": {
+      "1f1a60e9-bae0-5b06-9851-27df20f389ac": {
+        "uuid": "1f1a60e9-bae0-5b06-9851-27df20f389ac",
+        "name": "Computer",
+        "description": "Notebook, PC fissi e accessori informatici",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "marca": {
+            "name": "Marca",
+            "required": true
+          },
+          "modello": {
+            "name": "Modello",
+            "required": true
+          },
+          "colore": {
+            "name": "Colore",
+            "required": false
+          }
+        }
+      },
+      "1c60cca0-5418-5f69-80b5-da8bff93f9b6": {
+        "uuid": "1c60cca0-5418-5f69-80b5-da8bff93f9b6",
+        "name": "Smartphone e Tablet",
+        "description": "Telefoni, tablet ed e-reader",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "marca": {
+            "name": "Marca",
+            "required": true
+          },
+          "modello": {
+            "name": "Modello",
+            "required": true
+          },
+          "memoria": {
+            "name": "Memoria",
+            "required": false
+          }
+        }
+      },
+      "87fbc545-05a8-504f-ae17-6d9b0e684d07": {
+        "uuid": "87fbc545-05a8-504f-ae17-6d9b0e684d07",
+        "name": "Audio e Fotografia",
+        "description": "Cuffie, casse bluetooth e fotocamere",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "marca": {
+            "name": "Marca",
+            "required": true
+          },
+          "modello": {
+            "name": "Modello",
+            "required": true
+          }
+        }
+      }
+    },
+    "fields": {
+      "descrizione": {
+        "name": "Descrizione",
+        "required": true
+      },
+      "stato di conservazione": {
+        "name": "Stato di conservazione",
+        "required": true
+      }
+    }
+  },
+  "d4eb927b-16d6-521a-aeeb-f5b21113f7f2": {
+    "uuid": "d4eb927b-16d6-521a-aeeb-f5b21113f7f2",
+    "name": "Libri e Studio",
+    "description": "Libri universitari, narrativa e fumetti",
+    "sub_categories": {
+      "461c5b33-4e89-5490-8893-a72f9365ca78": {
+        "uuid": "461c5b33-4e89-5490-8893-a72f9365ca78",
+        "name": "Libri Universitari",
+        "description": "Manuali, testi di studio e appunti",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "autore": {
+            "name": "Autore",
+            "required": true
+          },
+          "materia": {
+            "name": "Materia",
+            "required": false
+          }
+        }
+      },
+      "7cea48cd-0a7f-56d3-878c-4658062d524b": {
+        "uuid": "7cea48cd-0a7f-56d3-878c-4658062d524b",
+        "name": "Romanzi e Fumetti",
+        "description": "Narrativa, saggi e fumetti",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "autore": {
+            "name": "Autore",
+            "required": true
+          },
+          "genere": {
+            "name": "Genere",
+            "required": false
+          }
+        }
+      }
+    },
+    "fields": {
+      "descrizione": {
+        "name": "Descrizione",
+        "required": true
+      },
+      "stato di conservazione": {
+        "name": "Stato di conservazione",
+        "required": true
+      }
+    }
+  },
+  "c42bb1f5-0977-5f1a-99e2-4dab25331f5e": {
+    "uuid": "c42bb1f5-0977-5f1a-99e2-4dab25331f5e",
+    "name": "Sport e Tempo Libero",
+    "description": "Mobilità urbana, fitness e attività all'aperto",
+    "sub_categories": {
+      "a5358b6b-e2c6-5552-a77f-0fb3a046006c": {
+        "uuid": "a5358b6b-e2c6-5552-a77f-0fb3a046006c",
+        "name": "Ciclismo e Mobilità",
+        "description": "Biciclette, monopattini e accessori",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "marca": {
+            "name": "Marca",
+            "required": true
+          },
+          "taglia / misura": {
+            "name": "Taglia / Misura",
+            "required": false
+          }
+        }
+      },
+      "91b980c8-906e-5a27-a76a-61e8057f6b49": {
+        "uuid": "91b980c8-906e-5a27-a76a-61e8057f6b49",
+        "name": "Fitness e Outdoor",
+        "description": "Attrezzatura sportiva e campeggio",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "marca": {
+            "name": "Marca",
+            "required": false
+          }
+        }
+      }
+    },
+    "fields": {
+      "descrizione": {
+        "name": "Descrizione",
+        "required": true
+      },
+      "stato di conservazione": {
+        "name": "Stato di conservazione",
+        "required": true
+      }
+    }
+  },
+  "ba9acc62-a20f-595a-98cc-6a26e05526c2": {
+    "uuid": "ba9acc62-a20f-595a-98cc-6a26e05526c2",
+    "name": "Musica",
+    "description": "Strumenti musicali, vinili e CD",
+    "sub_categories": {
+      "4ef60bb5-f065-575e-83ef-1c44d888827f": {
+        "uuid": "4ef60bb5-f065-575e-83ef-1c44d888827f",
+        "name": "Strumenti Musicali",
+        "description": "Chitarre, tastiere e accessori musicali",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "marca": {
+            "name": "Marca",
+            "required": true
+          },
+          "modello": {
+            "name": "Modello",
+            "required": false
+          }
+        }
+      },
+      "812dd818-21c0-582f-b4a2-5a670bdfe078": {
+        "uuid": "812dd818-21c0-582f-b4a2-5a670bdfe078",
+        "name": "Vinili e CD",
+        "description": "Dischi in vinile, CD e collezioni musicali",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "artista": {
+            "name": "Artista",
+            "required": true
+          },
+          "anno": {
+            "name": "Anno",
+            "required": false
+          }
+        }
+      }
+    },
+    "fields": {
+      "descrizione": {
+        "name": "Descrizione",
+        "required": true
+      },
+      "stato di conservazione": {
+        "name": "Stato di conservazione",
+        "required": true
+      }
+    }
+  },
+  "aee63985-0bf8-5c3d-ae76-015052b14422": {
+    "uuid": "aee63985-0bf8-5c3d-ae76-015052b14422",
+    "name": "Casa e Cartoleria",
+    "description": "Oggetti per casa, studio e giochi da tavolo",
+    "sub_categories": {
+      "25051852-7056-5729-8118-f9772adf584c": {
+        "uuid": "25051852-7056-5729-8118-f9772adf584c",
+        "name": "Cartoleria e Ufficio",
+        "description": "Penne, zaini, lampade e materiale da scrivania",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "marca": {
+            "name": "Marca",
+            "required": false
+          },
+          "colore": {
+            "name": "Colore",
+            "required": false
+          }
+        }
+      },
+      "ca9ca27c-7b5e-52ac-832f-187b2bb3b7bf": {
+        "uuid": "ca9ca27c-7b5e-52ac-832f-187b2bb3b7bf",
+        "name": "Piccoli Elettrodomestici",
+        "description": "Macchine da caffè, frullatori e cucina",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "marca": {
+            "name": "Marca",
+            "required": true
+          },
+          "modello": {
+            "name": "Modello",
+            "required": false
+          }
+        }
+      },
+      "9ccb6f0a-4218-5bb2-b2eb-28edd27fcf12": {
+        "uuid": "9ccb6f0a-4218-5bb2-b2eb-28edd27fcf12",
+        "name": "Giochi da Tavolo",
+        "description": "Giochi di società, carte e puzzle",
+        "sub_categories": {},
+        "fields": {
+          "descrizione": {
+            "name": "Descrizione",
+            "required": true
+          },
+          "stato di conservazione": {
+            "name": "Stato di conservazione",
+            "required": true
+          },
+          "giocatori": {
+            "name": "Giocatori",
+            "required": false
+          },
+          "età consigliata": {
+            "name": "Età consigliata",
+            "required": false
+          }
+        }
+      }
+    },
+    "fields": {
+      "descrizione": {
+        "name": "Descrizione",
+        "required": true
+      },
+      "stato di conservazione": {
+        "name": "Stato di conservazione",
+        "required": true
+      }
+    }
+  }
+}

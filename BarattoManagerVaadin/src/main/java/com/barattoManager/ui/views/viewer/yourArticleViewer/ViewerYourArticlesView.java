@@ -98,6 +98,7 @@ public class ViewerYourArticlesView extends VerticalLayout implements com.vaadin
 
 		searchInput.setPlaceholder("🔍 Cerca tra i tuoi articoli...");
 		searchInput.getStyle().set("flex", "1");
+		searchInput.setValueChangeMode(com.vaadin.flow.data.value.ValueChangeMode.EAGER);
 		searchInput.addValueChangeListener(e -> refreshGrid());
 
 		categorySelect.setPlaceholder("Tutte le Categorie");
@@ -238,11 +239,40 @@ public class ViewerYourArticlesView extends VerticalLayout implements com.vaadin
 
 		List<Article> myArticles = articleManager.getArticleMap().values().stream()
 				.filter(a -> a.getUserNameOwner().equalsIgnoreCase(username))
-				.filter(a -> query.isEmpty() || a.getArticleName().toLowerCase().contains(query))
+				.filter(a -> {
+					if (query.isEmpty()) return true;
+					if (a.getArticleName().toLowerCase().contains(query)) return true;
+					if (getCategorySearchText(a.getCategoryUuid()).contains(query)) return true;
+					return a.getFieldValueMap() != null && a.getFieldValueMap().values().stream()
+							.anyMatch(v -> v != null && v.toLowerCase().contains(query));
+				})
 				.filter(a -> selectedCat == null || containsCategoryUuid(selectedCat, a.getCategoryUuid()))
 				.toList();
 
 		grid.setItems(myArticles);
+	}
+
+	private String getCategorySearchText(String targetUuid) {
+		for (Category root : categoryManager.getRootCategoryMap().values()) {
+			String path = findCategoryPathText(root, targetUuid, root.getName());
+			if (path != null) {
+				return path.toLowerCase();
+			}
+		}
+		return "";
+	}
+
+	private String findCategoryPathText(Category node, String targetUuid, String acc) {
+		if (node.getUuid().equals(targetUuid)) {
+			return acc;
+		}
+		for (Category sub : node.getSubCategory().values()) {
+			String found = findCategoryPathText(sub, targetUuid, acc + " " + sub.getName());
+			if (found != null) {
+				return found;
+			}
+		}
+		return null;
 	}
 
 	private List<CategoryFilterOption> buildCategoryFilterOptions() {

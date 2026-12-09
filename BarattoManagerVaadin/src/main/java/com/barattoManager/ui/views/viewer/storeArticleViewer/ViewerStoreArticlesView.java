@@ -89,8 +89,9 @@ public class ViewerStoreArticlesView extends VerticalLayout {
 				.set("gap", "12px");
 
 		searchInput = new TextField();
-		searchInput.setPlaceholder("🔍 Cerca articolo o descrizione...");
+		searchInput.setPlaceholder("🔍 Cerca articolo, categoria o descrizione...");
 		searchInput.getStyle().set("flex", "1");
+		searchInput.setValueChangeMode(com.vaadin.flow.data.value.ValueChangeMode.EAGER);
 		searchInput.addValueChangeListener(e -> refreshCatalog());
 
 		categoryFilter = new com.vaadin.flow.component.select.Select<>();
@@ -166,6 +167,29 @@ public class ViewerStoreArticlesView extends VerticalLayout {
 		return false;
 	}
 
+	private String getCategorySearchText(String targetUuid) {
+		for (Category root : categoryManager.getRootCategoryMap().values()) {
+			String path = findCategoryPathText(root, targetUuid, root.getName());
+			if (path != null) {
+				return path.toLowerCase();
+			}
+		}
+		return "";
+	}
+
+	private String findCategoryPathText(Category node, String targetUuid, String acc) {
+		if (node.getUuid().equals(targetUuid)) {
+			return acc;
+		}
+		for (Category sub : node.getSubCategory().values()) {
+			String found = findCategoryPathText(sub, targetUuid, acc + " " + sub.getName());
+			if (found != null) {
+				return found;
+			}
+		}
+		return null;
+	}
+
 	private void refreshCatalog() {
 		catalogGrid.removeAll();
 
@@ -182,6 +206,7 @@ public class ViewerStoreArticlesView extends VerticalLayout {
 				.filter(a -> {
 					if (query.isEmpty()) return true;
 					if (a.getArticleName().toLowerCase().contains(query)) return true;
+					if (getCategorySearchText(a.getCategoryUuid()).contains(query)) return true;
 					return a.getFieldValueMap() != null && a.getFieldValueMap().values().stream()
 							.anyMatch(v -> v != null && v.toLowerCase().contains(query));
 				})
@@ -234,7 +259,7 @@ public class ViewerStoreArticlesView extends VerticalLayout {
 		// Immagine / Icona
 		Div image = new Div();
 		image.addClassName("product-image");
-		image.setText(getIconForCategory(article.getCategoryUuid()));
+		image.setText(getIconForArticle(article));
 
 		// Body della card
 		Div body = new Div();
@@ -288,17 +313,62 @@ public class ViewerStoreArticlesView extends VerticalLayout {
 		return card;
 	}
 
-	private String getIconForCategory(String catUuid) {
-		return categoryManager.getCategoryByUuid(catUuid).map(cat -> {
-			String name = cat.getName().toLowerCase();
-			if (name.contains("veicol") || name.contains("bici") || name.contains("auto")) return "🚲";
-			if (name.contains("musica") || name.contains("chitarra") || name.contains("strument")) return "🎸";
-			if (name.contains("foto") || name.contains("reflex") || name.contains("ottica")) return "📷";
-			if (name.contains("computer") || name.contains("elettronica") || name.contains("telef")) return "💻";
-			if (name.contains("libro") || name.contains("manual") || name.contains("corso")) return "📚";
-			if (name.contains("sport") || name.contains("fitness") || name.contains("surf")) return "🏄";
-			return "📦";
-		}).orElse("📦");
+	private String getIconForArticle(Article article) {
+		// Se il configuratore ha assegnato una emoji specifica alla sottocategoria, usala
+		String configuredEmoji = categoryManager.getCategoryByUuid(article.getCategoryUuid())
+				.map(Category::getEmoji)
+				.filter(em -> em != null && !em.isBlank())
+				.orElse(null);
+		if (configuredEmoji != null) {
+			return configuredEmoji;
+		}
+
+		String title = article.getArticleName() != null ? article.getArticleName().toLowerCase() : "";
+		String catPath = getCategorySearchText(article.getCategoryUuid());
+
+		// Match specifici sull'articolo
+		if (title.contains("mouse")) return "🖱️";
+		if (title.contains("midi") || title.contains("piano") || (title.contains("tastier") && catPath.contains("music"))) return "🎹";
+		if (title.contains("tastier")) return "⌨️";
+		if (title.contains("cuffi") || title.contains("auricolar") || title.contains("airpod")) return "🎧";
+		if (title.contains("cassa") || title.contains("speaker") || title.contains("jbl")) return "🔊";
+		if (title.contains("fotocamer") || title.contains("instax") || title.contains("reflex") || title.contains("camera")) return "📷";
+		if (title.contains("monopattin")) return "🛴";
+		if (title.contains("casco")) return "🪖";
+		if (title.contains("tenda") || title.contains("campegg")) return "⛺";
+		if (title.contains("manubr") || title.contains("pesi") || title.contains("bilancier")) return "🏋️";
+		if (title.contains("chitarr") || title.contains("basso") || title.contains("ukulele")) return "🎸";
+		if (title.contains("vinil") || title.contains("disco") || title.contains("cd")) return "💿";
+		if (title.contains("penn") || title.contains("stilogra") || title.contains("matit")) return "🖋️";
+		if (title.contains("zain") || title.contains("borsa")) return "🎒";
+		if (title.contains("lampad")) return "💡";
+		if (title.contains("caff") || title.contains("nespresso") || title.contains("moka")) return "☕";
+		if (title.contains("catan") || title.contains("puzzle") || title.contains("scacchi") || title.contains("gioc")) return "🎲";
+		if (title.contains("ipad") || title.contains("tablet") || title.contains("kindle") || title.contains("iphone") || title.contains("smartphone")) return "📱";
+		if (title.contains("macbook") || title.contains("thinkpad") || title.contains("notebook") || title.contains("laptop") || title.contains("pc")) return "💻";
+		if (title.contains("fumett") || title.contains("zerocalcar") || title.contains("manga")) return "🎨";
+		if (title.contains("romanz") || title.contains("dune")) return "📖";
+
+		// Fallback sulla gerarchia di categoria (sottocategoria + radice)
+		if (catPath.contains("computer")) return "💻";
+		if (catPath.contains("smartphone") || catPath.contains("tablet") || catPath.contains("telef")) return "📱";
+		if (catPath.contains("fotograf") || catPath.contains("ottica")) return "📷";
+		if (catPath.contains("audio")) return "🎧";
+		if (catPath.contains("universit") || catPath.contains("studio")) return "📚";
+		if (catPath.contains("romanz") || catPath.contains("fumett") || catPath.contains("libr")) return "📖";
+		if (catPath.contains("ciclism") || catPath.contains("bici") || catPath.contains("mobilit") || catPath.contains("veicol")) return "🚲";
+		if (catPath.contains("fitness") || catPath.contains("outdoor")) return "🏋️";
+		if (catPath.contains("sport")) return "⚽";
+		if (catPath.contains("strument")) return "🎸";
+		if (catPath.contains("vinil") || catPath.contains("cd")) return "💿";
+		if (catPath.contains("music")) return "🎵";
+		if (catPath.contains("cartoler") || catPath.contains("ufficio")) return "✏️";
+		if (catPath.contains("elettrodomest") || catPath.contains("cucina")) return "🔌";
+		if (catPath.contains("gioch")) return "🎲";
+		if (catPath.contains("casa")) return "🏠";
+		if (catPath.contains("elettronic")) return "⚡";
+		if (catPath.contains("abbigliament") || catPath.contains("vestit")) return "👕";
+		return "📦";
 	}
 
 	private void openTradeWizard(Article targetArticle) {

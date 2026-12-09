@@ -1,1 +1,816 @@
-{"7126d8ea-86e0-444b-97f1-1230dad7f1f0":{"uuid":"7126d8ea-86e0-444b-97f1-1230dad7f1f0","name":"MacBook Pro ","owner":"Mario Rossi","category_uuid":"964120d7-0868-460c-8163-1f86dc8fd741","fields":{"Field[name=Colore, required=false]":"Grigio","Field[name=Stato di conservazione, required=false]":"Ottimo","Field[name=Marca, required=false]":"Apple","Field[name=Descrizione, required=false]":"Processore M1","Field[name=Modello, required=false]":"Pro 13''"},"log":[{"date_time":"2026-10-07T12:55:04.857919","name":"Article Created","description":"Article has just been created by the viewer Mario Rossi"},{"date_time":"2026-10-07T12:55:04.872155","name":"Article Validated","description":"Article is valid and properly initialized"},{"date_time":"2026-10-07T12:55:04.872253","name":"State Update","description":"The article state is updated from Non validato to Offerta Aperta"},{"date_time":"2026-10-07T13:05:43.27804","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta accoppiata"},{"date_time":"2026-10-07T13:13:40.12849","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta chiusa"}],"state":"CLOSE_OFFER"},"0801f68a-00ab-4072-b984-cff8c7dc7ee4":{"uuid":"0801f68a-00ab-4072-b984-cff8c7dc7ee4","name":"b","owner":"Paolo Formentelli","category_uuid":"964120d7-0868-460c-8163-1f86dc8fd741","fields":{"Field[name=Colore, required=false]":"","Field[name=Stato di conservazione, required=false]":"Pari al nuovo","Field[name=Marca, required=false]":"b","Field[name=Descrizione, required=false]":"b","Field[name=Modello, required=false]":"b"},"log":[{"date_time":"2026-12-08T10:18:53.311044","name":"Article Created","description":"Article has just been created by the viewer Paolo Formentelli"},{"date_time":"2026-12-08T10:18:53.311411","name":"Article Validated","description":"Article is valid and properly initialized"},{"date_time":"2026-12-08T10:18:53.311435","name":"State Update","description":"The article state is updated from Non validato to Offerta Aperta"},{"date_time":"2026-12-08T10:19:06.973366","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta selezionata"},{"date_time":"2026-12-08T10:19:06.981782","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta accoppiata"},{"date_time":"2026-12-08T10:19:17.393347","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta Aperta"},{"date_time":"2026-12-08T10:20:10.17994","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta selezionata"},{"date_time":"2026-12-08T10:20:10.182714","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta accoppiata"},{"date_time":"2026-12-08T10:20:19.042777","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta Aperta"},{"date_time":"2026-12-08T10:21:33.749212","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta selezionata"},{"date_time":"2026-12-08T10:21:33.761745","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta accoppiata"},{"date_time":"2026-12-08T10:21:40.359067","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta Aperta"}],"state":"OPEN_OFFER"},"b5fdc2ad-c794-4134-910c-1e7998bc9e4c":{"uuid":"b5fdc2ad-c794-4134-910c-1e7998bc9e4c","name":"Apple Macbook","owner":"Paol","category_uuid":"964120d7-0868-460c-8163-1f86dc8fd741","fields":{"Field[name=Colore, required=false]":"","Field[name=Stato di conservazione, required=false]":"ottimo","Field[name=Marca, required=false]":"Apple","Field[name=Descrizione, required=false]":"computer ","Field[name=Modello, required=false]":""},"log":[{"date_time":"2026-11-02T16:35:20.178034","name":"Article Created","description":"Article has just been created by the viewer Paol"},{"date_time":"2026-11-02T16:35:20.179519","error":"Not Valid fields","description":"One or more required fields have not been properly initialized"},{"date_time":"2026-11-02T16:35:20.179563","name":"State Update","description":"The article state is updated from Non validato to Offerta Cancellata"}],"state":"CANCELLED_OFFER"},"c5c2b741-5b95-4d45-8c81-f13afdfc65d8":{"uuid":"c5c2b741-5b95-4d45-8c81-f13afdfc65d8","name":"Mac ","owner":"Paolo Formentelli","category_uuid":"964120d7-0868-460c-8163-1f86dc8fd741","fields":{"Field[name=Colore, required=false]":"","Field[name=Stato di conservazione, required=false]":"Buono","Field[name=Marca, required=false]":"Apple","Field[name=Descrizione, required=false]":"offerta imperdibile","Field[name=Modello, required=false]":"MacBook Pro 13\""},"log":[{"date_time":"2026-11-05T10:26:08.004093","name":"Article Created","description":"Article has just been created by the viewer Paolo Formentelli"},{"date_time":"2026-11-05T10:26:08.006492","name":"Article Validated","description":"Article is valid and properly initialized"},{"date_time":"2026-11-05T10:26:08.006534","name":"State Update","description":"The article state is updated from Non validato to Offerta Aperta"},{"date_time":"2026-11-05T10:50:31.682536","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta selezionata"},{"date_time":"2026-11-18T12:10:30.058731","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta Aperta"},{"date_time":"2026-11-25T16:57:16.860012","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta selezionata"},{"date_time":"2026-11-25T16:57:16.87197","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta accoppiata"},{"date_time":"2026-12-06T15:58:01.824921","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta chiusa"}],"state":"CLOSE_OFFER"},"1f2dda1f-e9f2-4f6a-89a3-7caa53b5e27b":{"uuid":"1f2dda1f-e9f2-4f6a-89a3-7caa53b5e27b","name":"MacBook Pro","owner":"Paolo Formentelli","category_uuid":"964120d7-0868-460c-8163-1f86dc8fd741","fields":{"Field[name=Colore, required=false]":"","Field[name=Stato di conservazione, required=false]":"Ottimo","Field[name=Marca, required=false]":"Apple","Field[name=Descrizione, required=false]":"PC ","Field[name=Modello, required=false]":"MacBook Pro 16\""},"log":[{"date_time":"2026-11-02T16:46:19.790139","name":"Article Created","description":"Article has just been created by the viewer Paolo Formentelli"},{"date_time":"2026-11-02T16:46:19.791618","name":"Article Validated","description":"Article is valid and properly initialized"},{"date_time":"2026-11-02T16:46:19.791668","name":"State Update","description":"The article state is updated from Non validato to Offerta Aperta"},{"date_time":"2026-11-02T17:14:57.749237","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta selezionata"},{"date_time":"2026-11-18T12:10:30.067805","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta Aperta"},{"date_time":"2026-11-25T16:57:53.955492","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta selezionata"},{"date_time":"2026-11-25T16:57:53.960162","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta accoppiata"},{"date_time":"2026-12-06T15:58:01.816972","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta chiusa"}],"state":"CLOSE_OFFER"},"8862c12f-c778-4d49-b7cd-6e2e6a92652c":{"uuid":"8862c12f-c778-4d49-b7cd-6e2e6a92652c","name":"a","owner":"Paol","category_uuid":"964120d7-0868-460c-8163-1f86dc8fd741","fields":{"Field[name=Colore, required=false]":"","Field[name=Stato di conservazione, required=false]":"Da riparare / Per ricambi","Field[name=Marca, required=false]":"a","Field[name=Descrizione, required=false]":"a","Field[name=Modello, required=false]":"a"},"log":[{"date_time":"2026-12-08T09:51:44.841583","name":"Article Created","description":"Article has just been created by the viewer Paol"},{"date_time":"2026-12-08T09:51:44.841701","name":"Article Validated","description":"Article is valid and properly initialized"},{"date_time":"2026-12-08T09:51:44.841718","name":"State Update","description":"The article state is updated from Non validato to Offerta Aperta"},{"date_time":"2026-12-08T09:51:59.576882","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta selezionata"},{"date_time":"2026-12-08T09:51:59.587186","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta accoppiata"},{"date_time":"2026-12-08T10:05:56.046894","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta Aperta"},{"date_time":"2026-12-08T10:08:59.862706","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta selezionata"},{"date_time":"2026-12-08T10:08:59.874766","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta accoppiata"},{"date_time":"2026-12-08T10:14:50.889684","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta Aperta"},{"date_time":"2026-12-08T10:19:06.968415","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta accoppiata"},{"date_time":"2026-12-08T10:19:06.980452","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta selezionata"},{"date_time":"2026-12-08T10:19:17.39206","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta Aperta"},{"date_time":"2026-12-08T10:20:10.178904","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta accoppiata"},{"date_time":"2026-12-08T10:20:10.182013","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta selezionata"},{"date_time":"2026-12-08T10:20:19.041875","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta Aperta"},{"date_time":"2026-12-08T10:21:33.73601","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta accoppiata"},{"date_time":"2026-12-08T10:21:33.759895","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta selezionata"},{"date_time":"2026-12-08T10:21:40.35702","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta Aperta"}],"state":"OPEN_OFFER"},"56483243-c937-44c6-8286-8eb15de94499":{"uuid":"56483243-c937-44c6-8286-8eb15de94499","name":"a","owner":"Paol","category_uuid":"964120d7-0868-460c-8163-1f86dc8fd741","fields":{"Field[name=Colore, required=false]":"","Field[name=Stato di conservazione, required=false]":"a","Field[name=Marca, required=false]":"a","Field[name=Descrizione, required=false]":"a","Field[name=Modello, required=false]":"a"},"log":[{"date_time":"2026-11-05T10:47:34.739491","name":"Article Created","description":"Article has just been created by the viewer Paol"},{"date_time":"2026-11-05T10:47:34.741262","name":"Article Validated","description":"Article is valid and properly initialized"},{"date_time":"2026-11-05T10:47:34.741312","name":"State Update","description":"The article state is updated from Non validato to Offerta Aperta"},{"date_time":"2026-11-05T10:50:31.674405","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta accoppiata"},{"date_time":"2026-11-18T12:10:30.050081","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta Aperta"},{"date_time":"2026-11-25T16:57:16.84629","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta accoppiata"},{"date_time":"2026-11-25T16:57:16.869097","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta selezionata"},{"date_time":"2026-12-06T15:58:01.819565","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta chiusa"}],"state":"CLOSE_OFFER"},"f3d4d683-9e38-47fa-9223-cc3715a30986":{"uuid":"f3d4d683-9e38-47fa-9223-cc3715a30986","name":"Lenovo LOQ","owner":"Luigi Bianchi","category_uuid":"964120d7-0868-460c-8163-1f86dc8fd741","fields":{"Field[name=Colore, required=false]":"","Field[name=Stato di conservazione, required=false]":"Buono","Field[name=Marca, required=false]":"Lenovo","Field[name=Descrizione, required=false]":"Notebook Gaming","Field[name=Modello, required=false]":"LOQ 15''"},"log":[{"date_time":"2026-10-07T13:01:53.089545","name":"Article Created","description":"Article has just been created by the viewer Luigi Bianchi"},{"date_time":"2026-10-07T13:01:53.091116","name":"Article Validated","description":"Article is valid and properly initialized"},{"date_time":"2026-10-07T13:01:53.091168","name":"State Update","description":"The article state is updated from Non validato to Offerta Aperta"},{"date_time":"2026-10-07T13:05:43.308062","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta selezionata"},{"date_time":"2026-10-07T13:13:40.136086","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta chiusa"}],"state":"CLOSE_OFFER"},"0310ac5c-2ab5-4fa1-91d5-99a3983d1006":{"uuid":"0310ac5c-2ab5-4fa1-91d5-99a3983d1006","name":"Macbook","owner":"Paolo Formentelli","category_uuid":"964120d7-0868-460c-8163-1f86dc8fd741","fields":{"Field[name=Colore, required=false]":"","Field[name=Stato di conservazione, required=false]":"Usato in buone condizioni","Field[name=Marca, required=false]":"Apple","Field[name=Descrizione, required=false]":"mac","Field[name=Modello, required=false]":"13 Pro"},"log":[{"date_time":"2026-12-08T09:49:09.99009","name":"Article Created","description":"Article has just been created by the viewer Paolo Formentelli"},{"date_time":"2026-12-08T09:49:09.990462","name":"Article Validated","description":"Article is valid and properly initialized"},{"date_time":"2026-12-08T09:49:09.990485","name":"State Update","description":"The article state is updated from Non validato to Offerta Aperta"},{"date_time":"2026-12-08T09:51:59.575086","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta accoppiata"},{"date_time":"2026-12-08T09:51:59.585358","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta selezionata"},{"date_time":"2026-12-08T10:05:56.031002","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta Aperta"},{"date_time":"2026-12-08T10:08:59.848174","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta accoppiata"},{"date_time":"2026-12-08T10:08:59.872677","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta selezionata"},{"date_time":"2026-12-08T10:14:50.874772","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta Aperta"},{"date_time":"2026-12-08T10:15:09.506325","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta Cancellata"}],"state":"CANCELLED_OFFER"},"f509e524-8fa0-4812-8d55-8be5727d1705":{"uuid":"f509e524-8fa0-4812-8d55-8be5727d1705","name":"PC Lenovo","owner":"Paol","category_uuid":"964120d7-0868-460c-8163-1f86dc8fd741","fields":{"Field[name=Colore, required=false]":"nero","Field[name=Stato di conservazione, required=false]":"Buono","Field[name=Marca, required=false]":"Lenovo ","Field[name=Descrizione, required=false]":"PC Lenovo","Field[name=Modello, required=false]":"Thinkpad 15\""},"log":[{"date_time":"2026-11-02T17:13:10.590494","name":"Article Created","description":"Article has just been created by the viewer Paol"},{"date_time":"2026-11-02T17:13:10.592268","name":"Article Validated","description":"Article is valid and properly initialized"},{"date_time":"2026-11-02T17:13:10.592316","name":"State Update","description":"The article state is updated from Non validato to Offerta Aperta"},{"date_time":"2026-11-02T17:14:57.742237","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta accoppiata"},{"date_time":"2026-11-18T12:10:30.065419","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta Aperta"},{"date_time":"2026-11-25T16:57:53.933307","name":"State Update","description":"The article state is updated from Offerta Aperta to Offerta accoppiata"},{"date_time":"2026-11-25T16:57:53.959162","name":"State Update","description":"The article state is updated from Offerta accoppiata to Offerta selezionata"},{"date_time":"2026-12-06T15:58:01.797824","name":"State Update","description":"The article state is updated from Offerta selezionata to Offerta chiusa"}],"state":"CLOSE_OFFER"}}
+{
+  "aefd3372-f0f6-5052-ade9-e1434ed5792c": {
+    "uuid": "aefd3372-f0f6-5052-ade9-e1434ed5792c",
+    "name": "MacBook Air M1 13\"",
+    "owner": "Mario Rossi",
+    "category_uuid": "1f1a60e9-bae0-5b06-9851-27df20f389ac",
+    "fields": {
+      "Field[name=Marca, required=false]": "Apple",
+      "Field[name=Modello, required=false]": "MacBook Air M1 256GB",
+      "Field[name=Colore, required=false]": "Grigio Siderale",
+      "Field[name=Stato di conservazione, required=false]": "Ottime condizioni",
+      "Field[name=Descrizione, required=false]": "8GB RAM, 256GB SSD, batteria al 91%, completo di caricatore USB-C originale e custodia imbottita."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-01T10:15:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Mario Rossi"
+      },
+      {
+        "date_time": "2026-12-01T10:15:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-01T10:15:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "40d50d4f-cb0e-55e3-93dd-370630b40a56": {
+    "uuid": "40d50d4f-cb0e-55e3-93dd-370630b40a56",
+    "name": "Lenovo ThinkPad T14",
+    "owner": "Luca Verdi",
+    "category_uuid": "1f1a60e9-bae0-5b06-9851-27df20f389ac",
+    "fields": {
+      "Field[name=Marca, required=false]": "Lenovo",
+      "Field[name=Modello, required=false]": "ThinkPad T14 Gen 2",
+      "Field[name=Colore, required=false]": "Nero",
+      "Field[name=Stato di conservazione, required=false]": "Usato in buone condizioni",
+      "Field[name=Descrizione, required=false]": "Intel Core i5, 16GB RAM, 512GB NVMe, tastiera italiana retroilluminata. Perfetto per università e programmazione."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-02T14:20:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Luca Verdi"
+      },
+      {
+        "date_time": "2026-12-02T14:20:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-02T14:20:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "8a52e76a-b362-506b-ab0d-b0fa3268f935": {
+    "uuid": "8a52e76a-b362-506b-ab0d-b0fa3268f935",
+    "name": "Mouse Logitech MX Master 3S",
+    "owner": "Matteo Neri",
+    "category_uuid": "1f1a60e9-bae0-5b06-9851-27df20f389ac",
+    "fields": {
+      "Field[name=Marca, required=false]": "Logitech",
+      "Field[name=Modello, required=false]": "MX Master 3S",
+      "Field[name=Colore, required=false]": "Grafite",
+      "Field[name=Stato di conservazione, required=false]": "Pari al nuovo",
+      "Field[name=Descrizione, required=false]": "Usato pochissimo, silenzioso, con ricevitore Logi Bolt e cavo USB-C inclusi nella scatola originale."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-03T09:40:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Matteo Neri"
+      },
+      {
+        "date_time": "2026-12-03T09:40:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-03T09:40:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "a5c05c56-8f36-5197-a116-cfb3ecb916e6": {
+    "uuid": "a5c05c56-8f36-5197-a116-cfb3ecb916e6",
+    "name": "iPad Air 5ª generazione 64GB",
+    "owner": "Giulia Bianchi",
+    "category_uuid": "1c60cca0-5418-5f69-80b5-da8bff93f9b6",
+    "fields": {
+      "Field[name=Marca, required=false]": "Apple",
+      "Field[name=Modello, required=false]": "iPad Air M1 Wi-Fi",
+      "Field[name=Memoria, required=false]": "64GB",
+      "Field[name=Stato di conservazione, required=false]": "Ottime condizioni",
+      "Field[name=Descrizione, required=false]": "Sempre usato con pellicola effetto carta e cover magnetica (incluse). Ideale per prendere appunti."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-02T11:30:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Giulia Bianchi"
+      },
+      {
+        "date_time": "2026-12-02T11:30:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-02T11:30:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "1001c62b-245c-559c-ba43-d87941982b31": {
+    "uuid": "1001c62b-245c-559c-ba43-d87941982b31",
+    "name": "Samsung Galaxy Tab S6 Lite",
+    "owner": "Sara Conti",
+    "category_uuid": "1c60cca0-5418-5f69-80b5-da8bff93f9b6",
+    "fields": {
+      "Field[name=Marca, required=false]": "Samsung",
+      "Field[name=Modello, required=false]": "Tab S6 Lite 2022",
+      "Field[name=Memoria, required=false]": "64GB espandibile",
+      "Field[name=Stato di conservazione, required=false]": "Usato in buone condizioni",
+      "Field[name=Descrizione, required=false]": "Inclusa S-Pen originale senza bisogno di ricarica e custodia a libro grigia."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-04T16:10:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Sara Conti"
+      },
+      {
+        "date_time": "2026-12-04T16:10:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-04T16:10:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "33fe6f11-7b05-5a64-8ac4-24d4c4039762": {
+    "uuid": "33fe6f11-7b05-5a64-8ac4-24d4c4039762",
+    "name": "Cassa Bluetooth JBL Flip 6",
+    "owner": "Elena Ferrari",
+    "category_uuid": "87fbc545-05a8-504f-ae17-6d9b0e684d07",
+    "fields": {
+      "Field[name=Marca, required=false]": "JBL",
+      "Field[name=Modello, required=false]": "Flip 6 Blu",
+      "Field[name=Stato di conservazione, required=false]": "Pari al nuovo",
+      "Field[name=Descrizione, required=false]": "Impermeabile IP67, autonomia 12 ore, audio potente. Usata solo due volte in vacanza."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-03T18:05:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Elena Ferrari"
+      },
+      {
+        "date_time": "2026-12-03T18:05:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-03T18:05:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "6f84bef2-c4e1-5acd-8a12-6c27484e0e21": {
+    "uuid": "6f84bef2-c4e1-5acd-8a12-6c27484e0e21",
+    "name": "Fotocamera Fujifilm Instax Mini 11",
+    "owner": "Sara Conti",
+    "category_uuid": "87fbc545-05a8-504f-ae17-6d9b0e684d07",
+    "fields": {
+      "Field[name=Marca, required=false]": "Fujifilm",
+      "Field[name=Modello, required=false]": "Instax Mini 11 Bianco Ghiaccio",
+      "Field[name=Stato di conservazione, required=false]": "Ottime condizioni",
+      "Field[name=Descrizione, required=false]": "Fotocamera istantanea con laccetto da polso e una confezione da 10 pellicole sigillate inclusa."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-05T12:00:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Sara Conti"
+      },
+      {
+        "date_time": "2026-12-05T12:00:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-05T12:00:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "51888847-42cd-5142-9d6e-1617053607eb": {
+    "uuid": "51888847-42cd-5142-9d6e-1617053607eb",
+    "name": "Introduzione agli algoritmi e strutture dati",
+    "owner": "Luca Verdi",
+    "category_uuid": "461c5b33-4e89-5490-8893-a72f9365ca78",
+    "fields": {
+      "Field[name=Autore, required=false]": "T. H. Cormen, C. E. Leiserson",
+      "Field[name=Materia, required=false]": "Informatica / Algoritmi",
+      "Field[name=Stato di conservazione, required=false]": "Usato in buone condizioni",
+      "Field[name=Descrizione, required=false]": "Terza edizione italiana McGraw-Hill. Qualche sottolineatura leggera a matita nei primi tre capitoli."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-01T16:45:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Luca Verdi"
+      },
+      {
+        "date_time": "2026-12-01T16:45:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-01T16:45:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "bd0521ae-0fba-530c-8855-07b8cd9e7657": {
+    "uuid": "bd0521ae-0fba-530c-8855-07b8cd9e7657",
+    "name": "La caffettiera del masochista",
+    "owner": "Giulia Bianchi",
+    "category_uuid": "461c5b33-4e89-5490-8893-a72f9365ca78",
+    "fields": {
+      "Field[name=Autore, required=false]": "Donald A. Norman",
+      "Field[name=Materia, required=false]": "Interazione Persona-Calcolatore / UX",
+      "Field[name=Stato di conservazione, required=false]": "Pari al nuovo",
+      "Field[name=Descrizione, required=false]": "Edizione Giunti aggiornata, copertina flessibile integra, nessuna sottolineatura."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-06T10:20:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Giulia Bianchi"
+      },
+      {
+        "date_time": "2026-12-06T10:20:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-06T10:20:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "c2f4b8e1-7a93-5c4d-9e12-8b3a6d5f4e10": {
+    "uuid": "c2f4b8e1-7a93-5c4d-9e12-8b3a6d5f4e10",
+    "name": "Designing Interfaces — Patterns for Effective Interaction Design",
+    "owner": "Elena Ferrari",
+    "category_uuid": "461c5b33-4e89-5490-8893-a72f9365ca78",
+    "fields": {
+      "Field[name=Autore, required=false]": "Jenifer Tidwell, Charles Brewer, Aynne Valencia",
+      "Field[name=Materia, required=false]": "Interazione Persona-Calcolatore / UI Design",
+      "Field[name=Stato di conservazione, required=false]": "Pari al nuovo",
+      "Field[name=Descrizione, required=false]": "Terza edizione O'Reilly a colori, completo di tutti i pattern di progettazione delle interfacce. Ottimo per esame e progetti di UX/UI."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-07T09:30:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Elena Ferrari"
+      },
+      {
+        "date_time": "2026-12-07T09:30:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-07T09:30:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "ed457ec6-8795-5690-ba9b-4d387322e502": {
+    "uuid": "ed457ec6-8795-5690-ba9b-4d387322e502",
+    "name": "Dune — Edizione rilegata",
+    "owner": "Matteo Neri",
+    "category_uuid": "7cea48cd-0a7f-56d3-878c-4658062d524b",
+    "fields": {
+      "Field[name=Autore, required=false]": "Frank Herbert",
+      "Field[name=Genere, required=false]": "Fantascienza",
+      "Field[name=Stato di conservazione, required=false]": "Ottime condizioni",
+      "Field[name=Descrizione, required=false]": "Edizione Fanucci con copertina rigida e sovraccoperta illustrata, letto una sola volta."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-04T19:15:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Matteo Neri"
+      },
+      {
+        "date_time": "2026-12-04T19:15:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-04T19:15:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "f65049ec-ac95-525f-bcaf-02ca4ab8f89f": {
+    "uuid": "f65049ec-ac95-525f-bcaf-02ca4ab8f89f",
+    "name": "Cofanetto Zerocalcare (3 volumi)",
+    "owner": "Elena Ferrari",
+    "category_uuid": "7cea48cd-0a7f-56d3-878c-4658062d524b",
+    "fields": {
+      "Field[name=Autore, required=false]": "Zerocalcare",
+      "Field[name=Genere, required=false]": "Graphic Novel / Fumetti",
+      "Field[name=Stato di conservazione, required=false]": "Pari al nuovo",
+      "Field[name=Descrizione, required=false]": "Include La profezia dell'armadillo, Kobane Calling e Dimentica il mio nome. Edizioni Bao Publishing."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-06T15:30:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Elena Ferrari"
+      },
+      {
+        "date_time": "2026-12-06T15:30:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-06T15:30:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "0a7829d6-8c21-5f52-913a-d80d256f9cc4": {
+    "uuid": "0a7829d6-8c21-5f52-913a-d80d256f9cc4",
+    "name": "Monopattino Elettrico Xiaomi Mi 3",
+    "owner": "Mario Rossi",
+    "category_uuid": "a5358b6b-e2c6-5552-a77f-0fb3a046006c",
+    "fields": {
+      "Field[name=Marca, required=false]": "Xiaomi",
+      "Field[name=Taglia / Misura, required=false]": "Ruote 8,5\"",
+      "Field[name=Stato di conservazione, required=false]": "Usato in buone condizioni",
+      "Field[name=Descrizione, required=false]": "Autonomia reale circa 25 km, pieghevole, freni appena regolati. Incluso caricabatterie e lucchetto."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-02T09:10:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Mario Rossi"
+      },
+      {
+        "date_time": "2026-12-02T09:10:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-02T09:10:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "b96d0875-5653-5992-856b-ab2dd4f20563": {
+    "uuid": "b96d0875-5653-5992-856b-ab2dd4f20563",
+    "name": "Casco Bici Urbano Abus Hyban 2.0",
+    "owner": "Matteo Neri",
+    "category_uuid": "a5358b6b-e2c6-5552-a77f-0fb3a046006c",
+    "fields": {
+      "Field[name=Marca, required=false]": "Abus",
+      "Field[name=Taglia / Misura, required=false]": "M (52–58 cm)",
+      "Field[name=Stato di conservazione, required=false]": "Nuovo con etichetta",
+      "Field[name=Descrizione, required=false]": "Con luce LED posteriore integrata e visiera rimovibile, mai usato perché taglia sbagliata."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-05T17:40:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Matteo Neri"
+      },
+      {
+        "date_time": "2026-12-05T17:40:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-05T17:40:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "72b72aa4-620d-5c56-a606-4007879d8824": {
+    "uuid": "72b72aa4-620d-5c56-a606-4007879d8824",
+    "name": "Tenda da Campeggio Quechua 2 Seconds",
+    "owner": "Luca Verdi",
+    "category_uuid": "91b980c8-906e-5a27-a76a-61e8057f6b49",
+    "fields": {
+      "Field[name=Marca, required=false]": "Quechua (Decathlon)",
+      "Field[name=Stato di conservazione, required=false]": "Usato in buone condizioni",
+      "Field[name=Descrizione, required=false]": "Tenda istantanea 2 posti Fresh&Black, completa di picchetti, tiranti e sacca originale."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-03T13:25:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Luca Verdi"
+      },
+      {
+        "date_time": "2026-12-03T13:25:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-03T13:25:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "9c82b1b9-bbeb-5ef1-8f91-f722d95f7d14": {
+    "uuid": "9c82b1b9-bbeb-5ef1-8f91-f722d95f7d14",
+    "name": "Set Manubri Componibili 20 kg",
+    "owner": "Elena Ferrari",
+    "category_uuid": "91b980c8-906e-5a27-a76a-61e8057f6b49",
+    "fields": {
+      "Field[name=Marca, required=false]": "Domyos",
+      "Field[name=Stato di conservazione, required=false]": "Usato con segni d'uso",
+      "Field[name=Descrizione, required=false]": "Valigetta con 2 bilancieri corti, dischi in ghisa da 1 kg e 2 kg e 4 blocchi a stella."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-06T11:50:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Elena Ferrari"
+      },
+      {
+        "date_time": "2026-12-06T11:50:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-06T11:50:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "70e9c05e-fd46-53e7-839d-b4271eae6a4a": {
+    "uuid": "70e9c05e-fd46-53e7-839d-b4271eae6a4a",
+    "name": "Chitarra Acustica Yamaha F310",
+    "owner": "Mario Rossi",
+    "category_uuid": "4ef60bb5-f065-575e-83ef-1c44d888827f",
+    "fields": {
+      "Field[name=Marca, required=false]": "Yamaha",
+      "Field[name=Modello, required=false]": "F310 Natural",
+      "Field[name=Stato di conservazione, required=false]": "Ottime condizioni",
+      "Field[name=Descrizione, required=false]": "Suono caldo, corde Elixir sostituite da poco. Includo custodia morbida imbottita e capotasto."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-01T12:30:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Mario Rossi"
+      },
+      {
+        "date_time": "2026-12-01T12:30:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-01T12:30:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "2ce1ada0-6494-5ec6-aa0b-18c7b057a8a0": {
+    "uuid": "2ce1ada0-6494-5ec6-aa0b-18c7b057a8a0",
+    "name": "Tastiera MIDI Akai MPK Mini MK3",
+    "owner": "Matteo Neri",
+    "category_uuid": "4ef60bb5-f065-575e-83ef-1c44d888827f",
+    "fields": {
+      "Field[name=Marca, required=false]": "Akai Professional",
+      "Field[name=Modello, required=false]": "MPK Mini MK3",
+      "Field[name=Stato di conservazione, required=false]": "Pari al nuovo",
+      "Field[name=Descrizione, required=false]": "25 tasti mini, 8 pad MPC retroilluminati, cavo USB incluso. Ideale per produzione musicale in mobilità."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-07T10:05:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Matteo Neri"
+      },
+      {
+        "date_time": "2026-12-07T10:05:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-07T10:05:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "db531cc5-bb10-5965-8809-5092f6d5759e": {
+    "uuid": "db531cc5-bb10-5965-8809-5092f6d5759e",
+    "name": "Vinile The Dark Side of the Moon",
+    "owner": "Giulia Bianchi",
+    "category_uuid": "812dd818-21c0-582f-b4a2-5a670bdfe078",
+    "fields": {
+      "Field[name=Artista, required=false]": "Pink Floyd",
+      "Field[name=Anno, required=false]": "Ristampa 180g (2016)",
+      "Field[name=Stato di conservazione, required=false]": "Pari al nuovo",
+      "Field[name=Descrizione, required=false]": "LP 180 grammi con poster e adesivi originali all'interno della copertina apribile."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-05T14:15:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Giulia Bianchi"
+      },
+      {
+        "date_time": "2026-12-05T14:15:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-05T14:15:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "61bb0bd0-b4f2-5b5a-9ca8-5f51d9ad2e10": {
+    "uuid": "61bb0bd0-b4f2-5b5a-9ca8-5f51d9ad2e10",
+    "name": "Penna Stilografica Lamy Safari",
+    "owner": "Sara Conti",
+    "category_uuid": "25051852-7056-5729-8118-f9772adf584c",
+    "fields": {
+      "Field[name=Marca, required=false]": "Lamy",
+      "Field[name=Colore, required=false]": "Giallo",
+      "Field[name=Stato di conservazione, required=false]": "Nuovo / Sigillato",
+      "Field[name=Descrizione, required=false]": "Pennino misura M in acciaio, confezione regalo con cartuccia blu T10 inclusa."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-07T09:00:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Sara Conti"
+      },
+      {
+        "date_time": "2026-12-07T09:00:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-07T09:00:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "36750dd5-c9d5-5160-834e-de9522d83815": {
+    "uuid": "36750dd5-c9d5-5160-834e-de9522d83815",
+    "name": "Macchina Caffè Nespresso Essenza Mini",
+    "owner": "Elena Ferrari",
+    "category_uuid": "ca9ca27c-7b5e-52ac-832f-187b2bb3b7bf",
+    "fields": {
+      "Field[name=Marca, required=false]": "De'Longhi / Nespresso",
+      "Field[name=Modello, required=false]": "Essenza Mini Nera",
+      "Field[name=Stato di conservazione, required=false]": "Ottime condizioni",
+      "Field[name=Descrizione, required=false]": "Appena decalcificata, compatta e velocissima a scaldarsi. Regalo anche 20 capsule compatibili."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-06T18:20:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Elena Ferrari"
+      },
+      {
+        "date_time": "2026-12-06T18:20:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-06T18:20:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "b4633ce8-29ff-5718-b037-299dfac3c92c": {
+    "uuid": "b4633ce8-29ff-5718-b037-299dfac3c92c",
+    "name": "Gioco da Tavolo Catan — Edizione Base",
+    "owner": "Luca Verdi",
+    "category_uuid": "9ccb6f0a-4218-5bb2-b2eb-28edd27fcf12",
+    "fields": {
+      "Field[name=Giocatori, required=false]": "3–4 giocatori",
+      "Field[name=Età consigliata, required=false]": "10+ anni",
+      "Field[name=Stato di conservazione, required=false]": "Ottime condizioni",
+      "Field[name=Descrizione, required=false]": "Completo di tutti i segnalini, tessere esagonali, carte risorse e regolamento in italiano."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-07T16:40:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Luca Verdi"
+      },
+      {
+        "date_time": "2026-12-07T16:40:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-07T16:40:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      }
+    ],
+    "state": "OPEN_OFFER"
+  },
+  "36f5bcdb-1c22-52a5-a2e9-5482c904a909": {
+    "uuid": "36f5bcdb-1c22-52a5-a2e9-5482c904a909",
+    "name": "Kindle Paperwhite 11ª gen (8GB)",
+    "owner": "Mario Rossi",
+    "category_uuid": "1c60cca0-5418-5f69-80b5-da8bff93f9b6",
+    "fields": {
+      "Field[name=Marca, required=false]": "Amazon",
+      "Field[name=Modello, required=false]": "Paperwhite 6,8\" impermeabile",
+      "Field[name=Memoria, required=false]": "8GB",
+      "Field[name=Stato di conservazione, required=false]": "Pari al nuovo",
+      "Field[name=Descrizione, required=false]": "Luce calda regolabile, batteria che dura settimane, custodia in tessuto blu inclusa."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-04T10:00:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Mario Rossi"
+      },
+      {
+        "date_time": "2026-12-04T10:00:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-04T10:00:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      },
+      {
+        "date_time": "2026-12-08T15:30:00",
+        "name": "State Update",
+        "description": "The article state is updated from Offerta Aperta to Offerta selezionata"
+      }
+    ],
+    "state": "SELECTED_OFFER"
+  },
+  "84216fde-9c1d-5b00-b73f-8b4c9238822b": {
+    "uuid": "84216fde-9c1d-5b00-b73f-8b4c9238822b",
+    "name": "Cuffie Sony WH-1000XM4 ANC",
+    "owner": "Giulia Bianchi",
+    "category_uuid": "87fbc545-05a8-504f-ae17-6d9b0e684d07",
+    "fields": {
+      "Field[name=Marca, required=false]": "Sony",
+      "Field[name=Modello, required=false]": "WH-1000XM4 Nero",
+      "Field[name=Stato di conservazione, required=false]": "Ottime condizioni",
+      "Field[name=Descrizione, required=false]": "Cancellazione attiva del rumore eccellente, custodia rigida, cavo jack e adattatore aereo inclusi."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-04T11:20:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Giulia Bianchi"
+      },
+      {
+        "date_time": "2026-12-04T11:20:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-04T11:20:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      },
+      {
+        "date_time": "2026-12-08T15:30:00",
+        "name": "State Update",
+        "description": "The article state is updated from Offerta Aperta to Offerta accoppiata"
+      }
+    ],
+    "state": "LINKED_OFFER"
+  },
+  "f5dc0b16-af2b-5f30-8c1f-55048b00d2a4": {
+    "uuid": "f5dc0b16-af2b-5f30-8c1f-55048b00d2a4",
+    "name": "Zaino The North Face Borealis",
+    "owner": "Luca Verdi",
+    "category_uuid": "25051852-7056-5729-8118-f9772adf584c",
+    "fields": {
+      "Field[name=Marca, required=false]": "The North Face",
+      "Field[name=Colore, required=false]": "Nero",
+      "Field[name=Stato di conservazione, required=false]": "Ottime condizioni",
+      "Field[name=Descrizione, required=false]": "28 litri con scomparto imbottito per laptop fino a 15 pollici, cerniere perfette."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-01T09:00:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Luca Verdi"
+      },
+      {
+        "date_time": "2026-12-01T09:00:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-01T09:00:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      },
+      {
+        "date_time": "2026-12-03T11:00:00",
+        "name": "State Update",
+        "description": "The article state is updated from Offerta Aperta to Offerta selezionata"
+      },
+      {
+        "date_time": "2026-12-04T09:15:00",
+        "name": "State Update",
+        "description": "The article state is updated from Offerta selezionata to Offerta chiusa"
+      }
+    ],
+    "state": "CLOSE_OFFER"
+  },
+  "0cfabeb6-8ccc-581e-829b-a31f76b500a0": {
+    "uuid": "0cfabeb6-8ccc-581e-829b-a31f76b500a0",
+    "name": "Lampada da Scrivania LED Xiaomi",
+    "owner": "Sara Conti",
+    "category_uuid": "25051852-7056-5729-8118-f9772adf584c",
+    "fields": {
+      "Field[name=Marca, required=false]": "Xiaomi",
+      "Field[name=Colore, required=false]": "Bianco",
+      "Field[name=Stato di conservazione, required=false]": "Pari al nuovo",
+      "Field[name=Descrizione, required=false]": "Mi Smart LED Desk Lamp 1S regolabile in intensità e temperatura colore, compatibile app."
+    },
+    "log": [
+      {
+        "date_time": "2026-12-01T10:30:00",
+        "name": "Article Created",
+        "description": "Article has just been created by the viewer Sara Conti"
+      },
+      {
+        "date_time": "2026-12-01T10:30:00",
+        "name": "Article Validated",
+        "description": "Article is valid and properly initialized"
+      },
+      {
+        "date_time": "2026-12-01T10:30:00",
+        "name": "State Update",
+        "description": "The article state is updated from Non validato to Offerta Aperta"
+      },
+      {
+        "date_time": "2026-12-03T11:00:00",
+        "name": "State Update",
+        "description": "The article state is updated from Offerta Aperta to Offerta accoppiata"
+      },
+      {
+        "date_time": "2026-12-04T09:15:00",
+        "name": "State Update",
+        "description": "The article state is updated from Offerta accoppiata to Offerta chiusa"
+      }
+    ],
+    "state": "CLOSE_OFFER"
+  }
+}

@@ -118,11 +118,7 @@ public class ConfiguratorMeetsView extends VerticalLayout {
 		}).setHeader("Tempo di Conferma").setWidth("180px").setFlexGrow(0);
 
 		grid.addComponentColumn(meet -> {
-			Button deleteBtn = new Button("Elimina", ev -> {
-				meetManager.removeMeetByUuid(meet.getUuid());
-				NotificationHelper.showSuccess("Luogo d'incontro rimosso.");
-				refreshData();
-			});
+			Button deleteBtn = new Button("Elimina", ev -> openConfirmDeleteMeetDialog(meet));
 			deleteBtn.addClassName("btn");
 			deleteBtn.addClassName("btn-logout");
 			deleteBtn.getStyle().set("padding", "4px 8px").set("font-size", "12px").set("height", "28px").set("min-height", "28px");
@@ -138,6 +134,51 @@ public class ConfiguratorMeetsView extends VerticalLayout {
 
 	private void refreshData() {
 		grid.setItems(new ArrayList<>(meetManager.getMeets().values()));
+	}
+
+	private void openConfirmDeleteMeetDialog(Meet meet) {
+		Dialog confirm = new Dialog();
+		confirm.setModal(true);
+		confirm.setCloseOnOutsideClick(true);
+		confirm.setCloseOnEsc(true);
+		confirm.setWidth("420px");
+		confirm.setHeaderTitle("Conferma eliminazione incontro");
+
+		String dayName = meet.getDay().getDisplayName(TextStyle.FULL, Locale.ITALIAN);
+		dayName = dayName.substring(0, 1).toUpperCase() + dayName.substring(1);
+		DateTimeFormatter tf = DateTimeFormatter.ofPattern("HH:mm");
+		String timeRange = meet.getStartTime().format(tf) + "–" + meet.getEndTime().format(tf);
+
+		Paragraph text = new Paragraph(
+				"Vuoi davvero eliminare il punto di incontro \"" + meet.getSquare() + "\" (" + meet.getCity() + ") del "
+						+ dayName + " (" + timeRange + ")? Questa azione non può essere annullata."
+		);
+		text.getStyle()
+				.set("font-size", "13px")
+				.set("color", "var(--aura-text-body)")
+				.set("line-height", "1.5")
+				.set("margin", "4px 0 8px 0");
+		confirm.add(text);
+
+		Button cancelBtn = new Button("Annulla", e -> confirm.close());
+		cancelBtn.addClassName("btn");
+		cancelBtn.addClassName("btn-secondary");
+
+		Button confirmBtn = new Button("✕ Sì, Elimina", e -> {
+			confirm.close();
+			meetManager.removeMeetByUuid(meet.getUuid());
+			NotificationHelper.showSuccess("Luogo d'incontro rimosso.");
+			refreshData();
+		});
+		confirmBtn.addClassName("btn");
+		confirmBtn.addClassName("btn-danger");
+
+		HorizontalLayout footer = new HorizontalLayout(cancelBtn, confirmBtn);
+		footer.setWidthFull();
+		footer.setJustifyContentMode(FlexComponent.JustifyContentMode.END);
+		confirm.getFooter().add(footer);
+
+		confirm.open();
 	}
 
 	private void openNewMeetingDialog() {
