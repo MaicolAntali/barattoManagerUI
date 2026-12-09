@@ -1,0 +1,49 @@
+{
+  "9b04c2c9-cf3d-54e5-9d6e-f412823bb69d": {
+    "uuid": "9b04c2c9-cf3d-54e5-9d6e-f412823bb69d",
+    "trade_start_date_time": "2026-12-08T15:30:00",
+    "trade_end_date_time": "2027-01-15T18:00:00",
+    "article_one_uuid": "36f5bcdb-1c22-52a5-a2e9-5482c904a909",
+    "article_two_uuid": "84216fde-9c1d-5b00-b73f-8b4c9238822b",
+    "answer": {
+      "user_one": "Mario Rossi",
+      "user_two": "Giulia Bianchi",
+      "waiting_user": "Mario Rossi"
+    },
+    "meet_uuid": "3df2d83b-0081-5978-bbb0-a3b6a316b966",
+    "log": [
+      {
+        "date_time": "2026-12-08T15:30:00",
+        "name": "Scambio creato",
+        "description": "Creazione dello scambio avvenuta con successo"
+      }
+    ],
+    "trade_status": "IN_PROGRESS"
+  },
+  "a496f947-c2c2-5e7c-a008-4420df5b59bb": {
+    "uuid": "a496f947-c2c2-5e7c-a008-4420df5b59bb",
+    "trade_start_date_time": "2026-12-03T11:00:00",
+    "trade_end_date_time": "2026-12-07T11:00:00",
+    "article_one_uuid": "f5dc0b16-af2b-5f30-8c1f-55048b00d2a4",
+    "article_two_uuid": "0cfabeb6-8ccc-581e-829b-a31f76b500a0",
+    "answer": {
+      "user_one": "Luca Verdi",
+      "user_two": "Sara Conti",
+      "waiting_user": null
+    },
+    "meet_uuid": "9b93d0a0-df93-5577-9acf-f46c0c785064",
+    "log": [
+      {
+        "date_time": "2026-12-03T11:00:00",
+        "name": "Scambio creato",
+        "description": "Creazione dello scambio avvenuta con successo"
+      },
+      {
+        "date_time": "2026-12-04T09:15:00",
+        "name": "Trade Chiuso",
+        "description": "Il trade è stato accettato da entrambe le parti e quindi chiuso."
+      }
+    ],
+    "trade_status": "CLOSED"
+  }
+}
