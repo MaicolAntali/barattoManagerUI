@@ -1,0 +1,241 @@
+\chapter{Riprogettazione}
+
+\section{Introduzione}
+
+A valle della definizione dei profili utente e delle \textit{Persona} (Capitolo~2) e dell'analisi predittiva di usabilità condotta tramite \textbf{Valutazione Euristica} e \textbf{Walkthrough Cognitivo} (Capitolo~3), è stata avviata la fase di riprogettazione dell'interfaccia di \textit{BarattoManager}.
+
+Le ispezioni precedenti avevano evidenziato criticità profonde nella versione desktop originale in Java Swing: la valutazione euristica ha portato alla luce \textbf{$37$ problemi unici} corrispondenti a \textbf{$61$ violazioni} dei principi di Nielsen, di cui $15$ ad alta priorità ($10$ di severità catastrofica $4$ e $5$ di severità maggiore $3$). La distribuzione delle violazioni ha mostrato una concentrazione marcata nelle macro-aree della prevenzione degli errori (Principio~8: $12$ violazioni, $19{,}7\%$), della consistenza (Principio~4: $10$ violazioni, $16{,}4\%$) e dell'aiuto e documentazione (Principio~10: $8$ violazioni, $13{,}1\%$). Parallelamente, il Walkthrough Cognitivo ha individuato \textbf{$9$ criticità operative} (\textbf{W1}--\textbf{W9}) lungo i tre compiti principali, rilevando gravi fratture sia nel \emph{Golfo dell'Esecuzione} (comandi nascosti in menu globali, azioni non contestuali, scarsa affordance degli alberi \texttt{JTree}) sia nel \emph{Golfo della Valutazione} (assenza di conferme, riepiloghi e messaggi di stato).
+
+Per affrontare tali criticità in modo strutturato e ripetibile, la riprogettazione è stata svolta in \textbf{Figma} seguendo un processo incrementale in due fasi:
+\begin{enumerate}
+    \item \textbf{Creazione del mockup di riferimento (\emph{baseline}):} in una prima fase tutte le schermate dell'applicazione esistente sono state ricostruite in Figma per ottenere un modello completo dei flussi, della gerarchia visiva e delle interazioni di partenza, rendendo immediatamente evidenti le ridondanze e i punti di attrito.
+    \item \textbf{Riprogettazione tramite Design Pattern e Valutazioni Euristiche:} partendo dai problemi emersi dalla valutazione euristica e dal walkthrough cognitivo, e tenendo conto delle caratteristiche dei due profili target (il \emph{Fruitore} eterogeneo orientato a un paradigma \emph{walk-up-and-use} e il \emph{Configuratore} analitico orientato all'efficienza e al controllo dei dati), l'interfaccia è stata completamente ridisegnata applicando i \textbf{UI Design Pattern} catalogati sul portale di riferimento \href{https://ui-patterns.com/}{UI-Patterns.com}.
+\end{enumerate}
+
+L'adozione dei design pattern ha permesso di tradurre i principi euristici di Nielsen in soluzioni d'interfaccia consolidate, uniformando i modelli mentali tra area amministrativa e area utente e chiudendo sistematicamente i golfi di esecuzione e valutazione emersi nell'analisi iniziale.
+
+\section{Mockup}
+
+\subsection{Attività svolta in Figma: dalla baseline al prototipo interattivo}
+
+Il lavoro in Figma è stato organizzato su due pagine distinte all'interno del progetto \emph{Baratto-Manager-UI}:
+
+\begin{itemize}
+    \item \textbf{Pagina \texttt{01\_Original\_UI\_Baseline} ($24$ schermate statiche):} riproduce in Figma l'intera mappa applicativa dell'interfaccia di partenza. I $24$ frame coprono tutti i flussi dei due attori:
+    \begin{itemize}
+        \item \emph{Accesso e onboarding} (frame $01$--$06$): schermata di benvenuto, login utente, registrazione, cambio password obbligatorio, errore di autenticazione e conferma registrazione;
+        \item \emph{Area Fruitore} (frame $07$--$15$): home fruitore, visualizzazione categorie, visualizzazione incontri, i miei articoli, form nuovo articolo, store articoli, proposta di scambio in due step (selezione articolo e selezione incontro) e i miei scambi;
+        \item \emph{Area Configuratore} (frame $16$--$24$): home configuratore, configurazione categorie con finestre di dialogo per aggiunta categoria/campo, configurazione incontri e dialogo nuovo incontro, registrazione configuratore, visualizzazione offerte e caricamento JSON.
+    \end{itemize}
+    Già in questa fase di formalizzazione grafica è stato effettuato un primo riordino visivo (sostituendo ad esempio le liste gerarchiche più grezze con tabelle e card essenziali), ma la struttura di navigazione a schermate isolate, priva di intestazione persistente, aiuto globale, ricerca e feedback sistematico, manteneva irrisolti gran parte dei problemi euristici.
+    \item \textbf{Pagina \texttt{02\_Aura\_Redesign\_UI\_Patterns} (prototipo interattivo):} contiene la nuova interfaccia riprogettata come prototipo interattivo (\emph{Code Layer} denominato \emph{``Applicazione''}). Questa scelta ha consentito di superare i limiti delle schermate statiche, permettendo di navigare e validare in prima persona i flussi completi di autenticazione, registrazione, gestione catalogo, wizard di proposta baratto, configurazione della tassonomia, monitoraggio degli scambi e importazione JSON.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.46\textwidth}
+        \vspace{0pt}
+        \centering
+        \includegraphics[width=\linewidth]{figures/riprogettazione/baseline_welcome.png}
+        \caption*{\centering\footnotesize (a) Mockup iniziale (\texttt{01\_Original\_UI\_Baseline})}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.50\textwidth}
+        \vspace{0pt}
+        \centering
+        \includegraphics[width=\linewidth]{figures/riprogettazione/redesign_welcome.png}
+        \caption*{\centering\footnotesize (b) Riprogettazione (\texttt{02\_Aura\_Redesign\_UI\_Patterns})}
+    \end{minipage}
+    \caption{Confronto in Figma tra la schermata iniziale di baseline (a) e la nuova schermata di benvenuto riprogettata secondo i design pattern (b).}
+    \label{fig:figma-welcome-compare}
+\end{figure}
+
+Come illustrato in Figura~\ref{fig:figma-welcome-compare}, il passaggio dalla baseline alla versione riprogettata elimina la cornice desktop legacy e la barra grigia inferiore della versione, introducendo un'intestazione applicativa pulita con accesso diretto alla guida contestuale e un ingresso orientato allo scopo dell'utente.
+
+\begin{figure}[H]
+    \centering
+    \begin{minipage}[t]{0.48\textwidth}
+        \vspace{0pt}
+        \centering
+        \includegraphics[width=\linewidth]{figures/riprogettazione/baseline_store.png}
+        \caption*{(a) Store Articoli nella baseline}
+    \end{minipage}
+    \hfill
+    \begin{minipage}[t]{0.48\textwidth}
+        \vspace{0pt}
+        \centering
+        \includegraphics[width=\linewidth]{figures/riprogettazione/baseline_categorie.png}
+        \caption*{(b) Configura Categorie nella baseline}
+    \end{minipage}
+    \caption{Esempi di schermate dalla pagina \texttt{01\_Original\_UI\_Baseline}: assenza di intestazione globale persistente, barra di versione inferiore invasiva, mancanza di filtri e azioni non sempre contestuali al singolo elemento.}
+    \label{fig:figma-baseline-samples}
+\end{figure}
+
+\subsection{Modifiche progettuali effettuate}
+
+A partire dalla baseline e dalle risultanze dell'ispezione euristica, sono stati introdotti cinque interventi strutturali principali:
+
+\subsubsection{1. Pulizia visiva e nuova architettura di navigazione globale}
+\begin{itemize}
+    \item \textbf{Rimozione della barra tecnica inferiore:} la fascia grigia a tutta larghezza che riportava esclusivamente \emph{``Versione: 5.0.0 $\sim$ 2''} (Problema~1) è stata eliminata, recuperando spazio verticale utile e riducendo il rumore visivo.
+    \item \textbf{Intestazione persistente e unificata:} tutte le viste autenticate condividono la stessa barra superiore, risolvendo l'incoerenza strutturale tra area Configuratore e area Fruitore (Problema~29). La barra integra il logo cliccabile per tornare alla dashboard del proprio ruolo, le schede orizzontali di navigazione contestuali al profilo, il pulsante persistente \emph{``? Guida \& Regole''} (Problemi~2, 13, 28 e~37), il menu del profilo con indicazione esplicita dell'utente connesso (Problema~14) e il comando sempre visibile di disconnessione \emph{``Esci''} (Problemi~12 e~28).
+\end{itemize}
+
+\subsubsection{2. Semplificazione dell'onboarding e sicurezza dell'account}
+\begin{itemize}
+    \item \textbf{Registrazione in un unico passaggio:} il vecchio flusso che assegnava la password fissa \emph{``123''} e bloccava l'utente al primo ingresso con un popup di cambio forzato (Problema~9) è stato sostituito da un modulo unico (\emph{``Registrati in 30 secondi''}) con scelta immediata della password personale e relativa conferma.
+    \item \textbf{Supporto all'accesso e recupero credenziali:} sono stati aggiunti il toggle di visibilità della password \emph{``Mostra''}/\emph{``Nascondi''} in tutti i moduli di autenticazione e gestione credenziali (Problema~7), il collegamento \emph{``Password dimenticata?''} per il recupero sicuro (Problema~5), il suggerimento esplicito sull'uso del tasto \emph{Invio} per velocizzare l'accesso (Problema~3) e l'eliminazione dell'iconografia incoerente sul pulsante \emph{``Annulla''} (Problema~6).
+    \item \textbf{Cambio password e modifica profilo guidati:} accessibili rapidamente dal menu del profilo, presentano i requisiti minimi verificati in tempo reale, il campo di conferma password (Problemi~10 e~11) e i dati correnti già precompilati.
+\end{itemize}
+
+\subsubsection{3. Riprogettazione dell'esperienza Fruitore}
+\begin{itemize}
+    \item \textbf{Dashboard riepilogativa e linguaggio coerente:} al posto della sola lista di pulsanti verticali, il Fruitore accede a una dashboard con indicatori sintetici (articoli attivi, proposte in corso, offerte nel catalogo) e attività recenti. Tutta la terminologia è stata uniformata in italiano naturale (es.\ \emph{``Catalogo''}/\emph{``Catalogo Store''}, \emph{``I miei articoli''}, \emph{``I miei scambi''}, \emph{``Chiuso''}), eliminando le discrepanze tra verbi come \emph{``Mostra''} e \emph{``Visualizza''} (Problemi~4, 15, 16 e~W3).
+    \item \textbf{Eliminazione dei \texttt{JTree} e dei dati tecnici interni:} negli elenchi e nel catalogo non vengono più esposti alberi gerarchici né campi tecnici come \texttt{UUID} o nodi di \texttt{Log} (Problemi~19 e~W4). Gli articoli del catalogo sono presentati come \emph{card} leggibili con campi essenziali e stato immediato.
+    \item \textbf{Azioni contestuali dirette e stato protetto:} l'azione \emph{``Proponi Scambio''} è collocata direttamente su ogni card del catalogo (risolvendo l'abbandono forzato verso il menu superiore, Problemi~18, W1 e~W5). Analogamente, in \emph{``I miei articoli''} le azioni \emph{``Modifica''} ed \emph{``Elimina''} sono inline per riga, mentre sugli articoli già impegnati in una trattativa i comandi distruttivi risultano disabilitati e contrassegnati da un badge di stato (Problemi~17 e~21).
+    \item \textbf{Wizard di scambio in $4$ fasi con riepilogo finale:} la proposta di baratto è stata trasformata in una procedura guidata passo-passo (articolo desiderato, articolo offerto, luogo d'incontro, riepilogo e conferma) con schermata riepilogativa prima dell'invio definitivo (Problemi~25 e~W6).
+    \item \textbf{Validazione e prevenzione errori nei form:} il caricamento di un nuovo articolo in finestra modale evidenzia chiaramente i campi obbligatori con asterisco e legenda dedicata, impedendo l'inserimento di record incompleti o anomali come accadeva in precedenza (Problemi~23 e~26).
+\end{itemize}
+
+\subsubsection{4. Riprogettazione dell'area Configuratore}
+\begin{itemize}
+    \item \textbf{Dashboard amministrativa:} organizza in card di sintesi le cinque aree operative (\emph{Categorie}, \emph{Incontri}, \emph{Scambi}, \emph{Configuratori}, \emph{JSON}) offrendo accesso diretto sia dalle card sia dai tab superiori.
+    \item \textbf{Gestione tassonomia master-detail:} nella sezione \emph{Categorie} l'albero espandibile della tassonomia è affiancato da un pannello di dettaglio che mostra il nodo selezionato, lo stato di abilitazione delle azioni e la tabella dei campi associati con indicazione esplicita di obbligatorietà (Problemi~31, 32 e~W8). L'inserimento di categorie radice, sottocategorie e campi avviene tramite finestre modali con validazione, suggerimenti contestuali e conferma visiva immediata (Problemi~30, 33, W7 e~W9).
+    \item \textbf{Monitoraggio scambi con filtri combinati:} alla tabella degli scambi nel sistema sono stati aggiunti contatori di stato, ricerca testuale e filtri per stato e categoria con aggiornamento istantaneo (Problema~20).
+    \item \textbf{Gestione incontri, configuratori e importazione JSON:} il modulo per creare nuovi configuratori corregge l'etichetta errata del pulsante di invio (\emph{``Registra Configuratore''} al posto di \emph{``registrami''}, Problema~34) e suggerisce un formato di username valido; l'inserimento di nuovi luoghi di incontro usa valori predefiniti e controlli sugli orari (Problema~36); la sezione \emph{JSON} integra selezione file, controllo di validazione e scheda di riepilogo prima dell'applicazione definitiva (Problema~35).
+\end{itemize}
+
+\subsubsection{5. Feedback sistematico e prevenzione delle azioni distruttive}
+\begin{itemize}
+    \item \textbf{Notifiche globali (\emph{toast}) e stati di successo:} ogni operazione rilevante (login, logout, registrazione, pubblicazione articolo, creazione categorie/campi/incontri, invio o accettazione scambio, importazione JSON, errori di compilazione) produce un riscontro visivo immediato e non ambiguo (Problemi~8, 24, W2, W6, W7 e~W9).
+    \item \textbf{Conferme esplicite per eliminazioni:} la rimozione di articoli e luoghi di incontro richiede una conferma esplicita prima di rendere definitiva l'operazione (Problema~27).
+\end{itemize}
+
+\subsection{Design Pattern applicati (UI-Patterns.com) e problemi risolti}
+
+Durante la riprogettazione su Figma sono stati applicati sistematicamente i pattern documentati su \href{https://ui-patterns.com/}{UI-Patterns.com}. Di seguito sono descritti i pattern adottati, raggruppati per area funzionale, specificando per ciascuno la realizzazione concreta nel mockup e i problemi risolti.
+
+\subsubsection{Navigazione e struttura}
+\begin{itemize}
+    \item \textbf{\href{https://ui-patterns.com/patterns/NavigationTabs}{Navigation Tabs}:} organizza le sezioni primarie di pari livello in schede orizzontali persistenti nell'intestazione, adattate al ruolo (\emph{I miei articoli}, \emph{Catalogo}, \emph{Scambi}, \emph{Incontri} per il Fruitore; \emph{Categorie}, \emph{Incontri}, \emph{Scambi}, \emph{Configuratori}, \emph{JSON} per il Configuratore), evidenziando sempre il tab attivo. \emph{Risolve:} inconsistenze tra menù a tendina nascosti e bottoni sparsi (\textbf{P18}, \textbf{P29}, \textbf{W1}) e disorientamento sulla posizione corrente.
+    \item \textbf{\href{https://ui-patterns.com/patterns/HomeLink}{Home Link}:} il logo \emph{Baratto Manager} nell'angolo in alto a sinistra riporta in ogni momento alla dashboard specifica del ruolo autenticato (o alla schermata iniziale se non autenticati). \emph{Risolve:} assenza di un punto di rientro rapido e uniforme (\textbf{P12}, \textbf{P28}, \textbf{P29}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/ShortcutDropdown}{Shortcut Dropdown}:} il menu associato all'indicatore dell'account nell'intestazione consente l'accesso rapido a \emph{Modifica profilo} e \emph{Modifica password} da qualsiasi sezione senza appesantire i tab principali. \emph{Risolve:} visibilità dell'utente autenticato (\textbf{P14}) e accessibilità costante alle impostazioni personali (\textbf{P10}, \textbf{P11}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/modal-windows}{Modal}:} tutte le operazioni contestuali (pubblicazione articolo, modifica profilo e password, creazione configuratore, creazione luogo d'incontro, creazione di categorie, sottocategorie e campi, finestra \emph{Guida \& Regole}) si aprono in sovrimpressione senza far perdere all'utente il contesto della schermata sottostante. \emph{Risolve:} navigazioni frammentate tra finestre isolate, perdita di stato nei form (\textbf{P36}) e mancanza di una guida sempre richiamabile (\textbf{P2}, \textbf{P13}, \textbf{P28}, \textbf{P37}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/ProgressiveDisclosure}{Progressive Disclosure}:} mostra inizialmente solo le informazioni e i comandi essenziali, svelando su richiesta i contenuti secondari (menu dell'account, finestre modali, rami della tassonomia, scheda di anteprima dopo la selezione del file JSON). \emph{Risolve:} sovraccarico cognitivo e presenza di dettagli tecnici superflui nelle viste principali (\textbf{P19}, \textbf{P35}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/AccordionMenu}{Accordion Menu}:} l'albero della tassonomia nell'area Configuratore consente di espandere e comprimere i rami delle categorie e sottocategorie (tecnicamente un \emph{tree view}, riconducibile al comportamento di espansione/compressione di \emph{Accordion Menu} nel catalogo UI Patterns). \emph{Risolve:} difficoltà di esplorazione e gestione della gerarchia rispetto al vecchio \texttt{JTree} (\textbf{P30}, \textbf{P32}, \textbf{W8}).
+\end{itemize}
+
+\subsubsection{Inserimento e validazione dei dati}
+\begin{itemize}
+    \item \textbf{\href{https://ui-patterns.com/patterns/InputPrompt}{Input Prompt}:} tutti i moduli (registrazione, articolo, categorie e campi, luoghi, configuratori) affiancano a etichette chiare placeholder ed esempi concreti di compilazione. \emph{Risolve:} incertezza sul formato atteso nei campi (\textbf{P10}, \textbf{P23}, \textbf{P30}, \textbf{P36}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/InputFeedback}{Input Feedback}:} fornisce riscontro immediato o contestuale all'invio su errori e conferme (password non coincidenti, username duplicato, categoria già presente, orari non validi, giorno non selezionato, conferma di creazione/modifica/eliminazione). \emph{Risolve:} messaggi di errore generici o assenti e salvataggi silenziosi di dati invalidi (\textbf{P8}, \textbf{P26}, \textbf{P32}, \textbf{P36}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/PasswordStrengthMeter}{Password Strength Meter}:} nella modale di cambio password verifica in tempo reale, tramite una checklist dinamica, il soddisfacimento di tutti i vincoli (minimo $8$ caratteri, almeno una lettera, almeno un numero e corrispondenza con la conferma). \emph{Risolve:} assenza di indicazioni sui requisiti di sicurezza e mancanza della conferma password (\textbf{P10}, \textbf{P11}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/GoodDefaults}{Good Defaults}:} precompila valori iniziali sensati per ridurre l'attrito d'inserimento (credenziali demo per i test, username suggerito per il nuovo configuratore, valori preselezionati nelle select come lo stato d'uso dell'articolo e i parametri preimpostati dei luoghi, dati attuali precaricati nella modifica profilo). \emph{Risolve:} compilazione lenta e ripetitiva dei moduli (\textbf{P36}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/inline-hints}{Inline Hints}:} posiziona suggerimenti contestuali sotto ai campi critici (requisiti della password in registrazione, limite massimo di $240$ caratteri nelle descrizioni, indicazione sul tasto \emph{Invio} al login, spiegazioni sui campi amministrativi e sul cambio password al primo accesso). \emph{Risolve:} carenza di istruzioni contestuali e mancata evidenza degli acceleratori da tastiera (\textbf{P3}, \textbf{P10}, \textbf{P23}, \textbf{P30}, \textbf{P36}).
+    \item \textbf{Conferma delle azioni distruttive (variante di \href{https://ui-patterns.com/patterns/modal-windows}{Modal}):} l'eliminazione di articoli e luoghi di incontro richiede una conferma esplicita prima dell'esecuzione. Pur non avendo una scheda autonoma su UI Patterns, applica il pattern \emph{Modal} alla prevenzione degli errori irreversibili. \emph{Risolve:} cancellazioni accidentali prive di paracadute (\textbf{P27}).
+\end{itemize}
+
+\subsubsection{Processi guidati}
+\begin{itemize}
+    \item \textbf{\href{https://ui-patterns.com/patterns/Wizard}{Wizard}:} scompone la proposta di baratto in un flusso sequenziale guidato articolato in quattro passaggi: scelta articolo desiderato, scelta articolo offerto, selezione luogo e orario di incontro, riepilogo e conferma. \emph{Risolve:} flusso frammentato in finestre di dialogo scollegate e mancanza di un controllo pre-invio (\textbf{P25}, \textbf{W5}, \textbf{W6}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/StepsLeft}{Steps Left}:} lo \emph{stepper} nella parte superiore del wizard mostra tutte le fasi complessive, quelle già completate, la fase attiva e i passi residui prima dell'invio della proposta. \emph{Risolve:} perdita di orientamento durante la sequenza di scambio (\textbf{P25}, \textbf{W6}).
+\end{itemize}
+
+\subsubsection{Visualizzazione e gestione dei dati}
+\begin{itemize}
+    \item \textbf{\href{https://ui-patterns.com/patterns/dashboard}{Dashboard}:} introduce due viste principali differenziate per ruolo che aggregano in un unico pannello indicatori numerici, attività recenti e collegamenti diretti alle sezioni operative (\emph{Fruitore}: articoli, proposte, scambi e notifiche recenti; \emph{Configuratore}: riepilogo delle cinque aree amministrative). \emph{Risolve:} home page spoglie costituite da soli pulsanti privi di stato del sistema (\textbf{P14}, \textbf{P18}, \textbf{P29}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/cards}{Cards}:} incapsula in contenitori modulari i prodotti del catalogo, le statistiche delle dashboard, le proposte di scambio e le azioni principali di accesso/registrazione. \emph{Risolve:} esposizione di informazioni grezze in \texttt{JTree} e separazione tra oggetto e azione associata (\textbf{P18}, \textbf{P19}, \textbf{W4}, \textbf{W5}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/categorization}{Categorization}:} organizza i beni del catalogo secondo categorie e sottocategorie definite nella tassonomia amministrativa, consentendo al Configuratore di governare categorie, sottocategorie e campi nativi associati e al Fruitore di consultarle in modo leggibile. \emph{Risolve:} confusione nella lettura della struttura categorie-campi (\textbf{P19}, \textbf{P30}, \textbf{P32}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/TableFilter}{Table Filter}, \href{https://ui-patterns.com/patterns/LiveFilter}{Search Filters} e \emph{Live filtering}:} nella vista di monitoraggio degli scambi la ricerca testuale viene combinata con filtri a selezione per stato e categoria, aggiornando dinamicamente i risultati e il contatore dei record durante la digitazione senza ricaricamenti o invii espliciti. \emph{Risolve:} impossibilità di filtrare e ricercare rapidamente articoli e trattative (\textbf{P20}, \textbf{P37}).
+    \item \textbf{Status indicators (pattern complementare):} badge cromatici ed etichette semantiche (\emph{``Disponibile''}, \emph{``In Trattativa''}, \emph{``Chiuso''}, \emph{``Attivo''}, \emph{``Obbligatorio''}) rendono immediatamente riconoscibile lo stato di articoli, trattative, configuratori e campi senza dover interpretare gerarchie o log testuali. \emph{Risolve:} scarsa visibilità dello stato del sistema e attivazione indebita di comandi su record bloccati (\textbf{P17}, \textbf{P19}, \textbf{P21}, \textbf{P23}, \textbf{P37}).
+\end{itemize}
+
+\subsubsection{Onboarding, personalizzazione e feedback del sistema}
+\begin{itemize}
+    \item \textbf{\href{https://ui-patterns.com/patterns/AccountRegistration}{Account Registration}:} struttura l'iscrizione in un flusso chiaro e lineare (username, email, password, conferma password, validazione immediata, feedback di successo e ritorno al login). \emph{Risolve:} procedura di registrazione macchinosa con password predefinita e cambio forzato al primo accesso (\textbf{P9}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/WelcomeScreen}{Welcome Screen} (applicazione parziale):} la schermata iniziale accoglie l'utente spiegando brevemente lo scopo della piattaforma e proponendo i due percorsi principali (\emph{Accedi} / \emph{Registrati}). Come discusso nella sottosezione finale, si tratta di una landing d'ingresso pre-registrazione e non dell'onboarding post-registrazione descritto dal pattern ufficiale. \emph{Risolve:} schermata iniziale spoglia e priva di contesto sul servizio.
+    \item \textbf{\href{https://ui-patterns.com/patterns/Tailoring}{Tailoring}:} adatta interamente l'interfaccia al ruolo autenticato, variando tab di navigazione, destinazione del logo home, dashboard e azioni consentite tra Fruitore e Configuratore. \emph{Risolve:} esposizione di comandi non pertinenti o disallineamenti tra viste dei due ruoli (\textbf{P18}, \textbf{P29}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/notifications}{Notifications}:} introduce notifiche \emph{toast} non bloccanti per comunicare operazioni riuscite, errori di validazione, eliminazioni, login/logout e invio o accettazione delle proposte. \emph{Risolve:} assenza sistematica di feedback sulle operazioni completate (\textbf{P8}, \textbf{P24}, \textbf{P33}, \textbf{W2}, \textbf{W6}, \textbf{W7}, \textbf{W9}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/SuccessState}{Success State}:} al termine dei flussi chiave conferma esplicitamente l'esito positivo e accompagna l'utente al passo successivo (registrazione completata $\rightarrow$ login; articolo pubblicato $\rightarrow$ elenco articoli; proposta inviata $\rightarrow$ sezione scambi; configurazione JSON importata $\rightarrow$ dashboard amministrativa). \emph{Risolve:} ritorni improvvisi alle schermate precedenti senza ricevuta d'esito (\textbf{P9}, \textbf{P24}, \textbf{W2}, \textbf{W6}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/BlankSlate}{Blank Slate} (applicazione parziale come \emph{empty state}):} le tabelle senza corrispondenze o dati mostrano messaggi dedicati (es.\ \emph{``Nessuno scambio corrisponde ai filtri selezionati''} o \emph{``Nessun luogo configurato''}) evitando la selezione di nodi vuoti. \emph{Risolve (parzialmente):} schermate vuote con alberi ancora cliccabili e comandi attivi (\textbf{P17}, \textbf{P21}, \textbf{P22}).
+\end{itemize}
+
+\subsubsection{Importazione dati}
+\begin{itemize}
+    \item \textbf{\href{https://ui-patterns.com/patterns/DataImport}{Data Import}:} consente al Configuratore di selezionare un file JSON tramite file picker, visualizzarne nome e dimensione, ottenere un esito esplicito di validazione sintattica e applicare la configurazione al sistema in sicurezza. \emph{Risolve:} caricamento cieco e privo di controllo preliminare sui file di configurazione (\textbf{P35}, \textbf{P36}).
+    \item \textbf{\href{https://ui-patterns.com/patterns/LivePreview}{Preview} e \href{https://ui-patterns.com/patterns/drag-and-drop}{Drag and Drop} (applicazioni parziali):} dopo la selezione del JSON compare una scheda di anteprima con l'esito della validazione, mentre l'area di caricamento invita graficamente al trascinamento del file (pur richiedendo al momento il file picker nel codice del prototipo).
+\end{itemize}
+
+\subsubsection{Matrice di tracciabilità Pattern--Problemi}
+
+Le Tabelle~\ref{tab:pattern-matrix-1} e~\ref{tab:pattern-matrix-2} sintetizzano il legame diretto tra i design pattern di UI Patterns applicati nel mockup Figma, i problemi euristici (\textbf{P1}--\textbf{P37}) e di walkthrough (\textbf{W1}--\textbf{W9}) risolti e i principi di Nielsen principalmente supportati.
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.28}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} X >{\raggedright\arraybackslash}p{3.0cm} >{\centering\arraybackslash}p{1.6cm}@{}}
+        \toprule
+        \rowcolor{headerBg}
+        \textbf{Design Pattern} & \textbf{Applicazione nel Mockup Figma} & \textbf{Problemi risolti} & \textbf{Principi Nielsen} \\
+        \midrule
+        \textbf{Navigation Tabs} & Tab orizzontali persistenti differenziati per Fruitore e Configuratore con stato attivo evidente. & P16, P18, P29, W1 & 4, 5, 6 \\
+        \rowcolor{cellFound!35}
+        \textbf{Home Link} & Logo \emph{Baratto Manager} sempre cliccabile per tornare alla dashboard del ruolo o all'ingresso. & P12, P28, P29 & 3, 4 \\
+        \textbf{Shortcut Dropdown} & Menu rapido sul badge utente per accedere a modifica profilo e modifica password. & P10, P11, P14 & 1, 6, 7 \\
+        \rowcolor{cellFound!35}
+        \textbf{Modal} & Finestre sovrapposte per form (articoli, profilo, password, categorie, luoghi, configuratori) e \emph{Guida \& Regole}. & P2, P13, P28, P30, P36, P37 & 3, 7, 10 \\
+        \textbf{Progressive Disclosure} & Rivelazione su richiesta di menu account, modali, rami tassonomia e anteprima JSON. & P19, P35, W4 & 7 \\
+        \rowcolor{cellFound!35}
+        \textbf{Accordion Menu} & Albero espandibile e comprimibile per navigare categorie e sottocategorie nel pannello Configuratore. & P30, P32, W8 & 5, 7 \\
+        \textbf{Input Prompt} & Etichette chiare, placeholder ed esempi nei form di registrazione, articoli, categorie, luoghi e configuratori. & P10, P23, P30, P36 & 2, 8, 10 \\
+        \rowcolor{cellFound!35}
+        \textbf{Input Feedback} & Validazione su campi obbligatori, duplicati, orari, giorni mancanti e corrispondenza password. & P8, P26, P32, P36 & 1, 8, 9 \\
+        \textbf{Password Strength Meter} & Checklist dinamica in tempo reale (lunghezza $\ge 8$, lettera, numero, conferma) nel cambio password. & P10, P11 & 8, 9, 10 \\
+        \rowcolor{cellFound!35}
+        \textbf{Good Defaults} & Credenziali demo, username suggerito per configuratori, opzioni predefinite nelle select e dati precompilati nel profilo. & P34, P36 & 6, 8 \\
+        \textbf{Inline Hints} & Suggerimenti contestuali sotto i campi (regole password, max $240$ caratteri, tasto \emph{Invio}, note admin). & P3, P10, P23, P30, P36 & 6, 8, 10 \\
+        \rowcolor{cellFound!35}
+        \textbf{Conferma azioni distruttive} (Modal) & Richiesta esplicita di conferma prima di eliminare articoli o luoghi di incontro. & P27 & 3, 8 \\
+        \textbf{Wizard} \& \textbf{Steps Left} & Procedura in $4$ fasi con stepper di avanzamento e schermata finale di riepilogo/conferma per la proposta di baratto. & P25, W5, W6 & 1, 5, 8 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Tracciabilità tra design pattern applicati nel mockup e problemi risolti (Parte~1: Navigazione, Form e Processi guidati).}
+    \label{tab:pattern-matrix-1}
+\end{table}
+
+\begin{table}[H]
+    \centering
+    \scriptsize
+    \renewcommand{\arraystretch}{1.28}
+    \begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{2.9cm} X >{\raggedright\arraybackslash}p{3.0cm} >{\centering\arraybackslash}p{1.6cm}@{}}
+        \toprule
+        \rowcolor{headerBg}
+        \textbf{Design Pattern} & \textbf{Applicazione nel Mockup Figma} & \textbf{Problemi risolti} & \textbf{Principi Nielsen} \\
+        \midrule
+        \textbf{Dashboard} & Due dashboard per ruolo con metriche sintetiche, attività recenti e collegamenti alle aree operative. & P14, P18, P29 & 1, 5, 7 \\
+        \rowcolor{cellFound!35}
+        \textbf{Cards} & Contenitori modulari per articoli del catalogo, KPI, proposte di scambio e azioni di ingresso, con pulsanti contestuali. & P18, P19, W4, W5 & 4, 5, 7 \\
+        \textbf{Categorization} & Organizzazione gerarchica dei beni per categorie, sottocategorie e campi nativi gestibile dal Configuratore. & P19, P30, P32 & 2, 5 \\
+        \rowcolor{cellFound!35}
+        \textbf{Table Filter}, \textbf{Search Filters} \& \emph{Live filtering} & Ricerca testuale e filtri per stato e categoria con aggiornamento istantaneo nel monitoraggio scambi. & P20, P37 & 6, 7 \\
+        \textbf{Status indicators} (supporto) & Badge di stato (\emph{Disponibile}, \emph{In Trattativa}, \emph{Chiuso}, \emph{Attivo}, \emph{Obbligatorio}) e blocco comandi su record non modificabili. & P17, P19, P21, P23, P31 & 1, 8 \\
+        \rowcolor{cellFound!35}
+        \textbf{Account Registration} & Flusso lineare in un unico passaggio con password personalizzata, validazione e ritorno al login. & P9 & 6, 8 \\
+        \textbf{Welcome Screen} (parziale) & Landing d'ingresso con presentazione del servizio e due percorsi chiari (\emph{Accedi} / \emph{Registrati}). & P4, P6 & 2, 4 \\
+        \rowcolor{cellFound!35}
+        \textbf{Tailoring} & Adattamento completo dell'interfaccia (tab, dashboard, link home, comandi) al ruolo Fruitore o Configuratore. & P18, P29 & 4, 7 \\
+        \textbf{Notifications} & Toast di sistema per operazioni riuscite, errori, eliminazioni, login/logout e stato proposte. & P8, P24, P33, W2, W6, W7, W9 & 1, 9 \\
+        \rowcolor{cellFound!35}
+        \textbf{Success State} & Conferme di completamento che indirizzano al passo successivo (registrazione, articolo, scambio, JSON). & P9, P24, W2, W6 & 1 \\
+        \textbf{Blank Slate} (parziale) & Messaggi espliciti di stato vuoto nelle tabelle prive di dati o risultati filtrati, evitando nodi selezionabili. & P17, P21, P22 & 1, 8 \\
+        \rowcolor{cellFound!35}
+        \textbf{Data Import} & Selezione file JSON con nome/dimensione, validazione sintattica esplicita e conferma prima dell'applicazione. & P35, P36 & 1, 8, 9 \\
+        \textbf{Preview} \& \textbf{Drag and Drop} (parziali) & Scheda di riepilogo post-selezione JSON e area con invito al trascinamento (attualmente attiva via file picker). & P35 & 1, 6 \\
+        \bottomrule
+    \end{tabularx}
+    \caption{Tracciabilità tra design pattern applicati nel mockup e problemi risolti (Parte~2: Dati, Onboarding, Feedback e Importazione).}
+    \label{tab:pattern-matrix-2}
+\end{table}
+
+\noindent\textbf{Copertura degli altri interventi puntuali:} oltre ai pattern strutturali elencati nelle Tabelle~\ref{tab:pattern-matrix-1} e~\ref{tab:pattern-matrix-2}, il mockup risolve in modo mirato il Problema~\textbf{1} (rimozione della barra tecnica inferiore), il Problema~\textbf{4}, \textbf{15}, \textbf{16} e~\textbf{W3} (uniformazione lessicale in italiano e coerenza dei verbi, salvo il solo residuo marginale \emph{``Catalogo Store''}), il Problema~\textbf{5} (inserimento di \emph{``Password dimenticata?''} con notifica di recupero), il Problema~\textbf{6} (rimozione dell'iconografia incoerente su \emph{``Annulla''}), il Problema~\textbf{7} (pulsante \emph{``Mostra''}/\emph{``Nascondi''} sui campi password) e il Problema~\textbf{34} (correzione dell'etichetta \emph{``Registra Configuratore''}).

@@ -1,0 +1,11 @@
+
+
+Attivita che l'utente (fruitore) deve fare:
+1) Registrazione e accesso al portale.
+2) Creare un articolo specificato.
+3) Cercare un articolo e proporre uno scambio.
+
+Attivita che l'utente (configurator) deve fare:
+1) Accedere con credenziali date.
+2) Aggiungere un luogo di incontro.
+3) Aggiungere una categoria radice data, una sotto-categoria data e un campo dato.
